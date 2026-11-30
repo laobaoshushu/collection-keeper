@@ -56,6 +56,13 @@
   .side-tools{margin-top:24px;padding:0 4px;display:flex;flex-direction:column;gap:8px}
   .side-tools button{text-align:left;font-size:13px;color:var(--ink-2);padding:8px 10px;border-radius:8px}
   .side-tools button:hover{background:var(--bg)}
+  .admin-user{font-size:12px;color:var(--brand);padding:0 10px 4px}
+  .login-tip{font-size:12px;color:var(--ink-3);line-height:1.6;margin-bottom:12px}
+  #tokenInput{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:monospace;box-sizing:border-box}
+  .card-note{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  /* 游客（未登录）隐藏所有写操作入口 */
+  body:not(.is-admin) .card-actions,
+  body:not(.is-admin) .history-del{display:none !important}
 
   /* ===== 星级筛选栏 ===== */
   .rating-cloud{margin-top:22px;padding:0 4px}
@@ -228,7 +235,13 @@
     </div>
     <div class="side-tools">
       <button id="exportBtn">⬇ 导出备份（JSON）</button>
-      <button id="importBtn">⬆ 导入备份</button>
+      <button id="importBtn" class="admin-only">⬆ 导入备份</button>
+      <button id="loginBtn">🔑 管理员登录</button>
+      <div id="adminBox" hidden>
+        <div class="admin-user" id="adminUser"></div>
+        <button id="syncBtn">☁ 同步评级到 GitHub</button>
+        <button id="logoutBtn">🚪 退出登录</button>
+      </div>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
   </aside>
@@ -311,8 +324,8 @@
           <div class="rate-hint">点击星星打分（1–5）</div>
         </div>
         <div class="field full">
-          <label>使用评论 / 备注</label>
-          <textarea id="fComment" placeholder="使用感受、优缺点、是否推荐…"></textarea>
+          <label>我的评语（使用感受、优缺点、是否推荐…）</label>
+          <textarea id="fComment" placeholder="仅自己的评价，不同步订单备注…"></textarea>
         </div>
       </div>
     </div>
@@ -324,6 +337,24 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- ===== 管理员登录弹窗 ===== -->
+<div class="mask" id="loginMask" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>管理员登录</h3>
+      <button class="modal-close" id="loginClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="login-tip">粘贴具有本仓库读写权限的 GitHub 个人访问令牌（PAT）。令牌只保存在本机浏览器，不会写入页面或上传到仓库；未登录时为只读浏览。</p>
+      <input id="tokenInput" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-ghost" id="loginCancel">取消</button>
+      <button class="btn-primary" id="loginConfirm">校验并登录</button>
+    </div>
+  </div>
+</div>
 <button class="back-top" id="backTop" title="回到顶端" hidden>↑</button>
 
 <script>
@@ -10064,6 +10095,7 @@ function renderGrid(){
           ${starsHtml(it.rating || 0)}
         </div>
         <div class="card-date">${esc(it.purchaseDate || '未填日期')}</div>
+        ${it.myNote ? `<div class="card-note">${esc(it.myNote)}</div>` : ''}
         ${it.expiryDate ? `<div class="card-expiry ${daysBetween(it.expiryDate, today) > 0 ? 'expired' : ''}">到期 ${esc(it.expiryDate)}</div>` : ''}
         ${historyHtml}
       </div>
@@ -10111,6 +10143,7 @@ async function removeCat(c){
 }
 
 $('addCatBtn').addEventListener('click', ()=>{
+  if(!isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   const v = $('newCat').value.trim();
   if(!v) return;
   if(cats.includes(v)){ toast('分类已存在'); return; }
@@ -10153,6 +10186,7 @@ function resetForm(){
 }
 
 function openModal(id){
+  if(!isAdmin()){ toast('游客只读，请登录管理员后修改'); return; }
   resetForm();
   const it = items.find(x=> x.id === id);
   if(it){
@@ -10164,7 +10198,7 @@ function openModal(id){
     $('fDate').value = it.purchaseDate || '';
     $('fExpiry').value = it.expiryDate || defaultExpiry(it.purchaseDate) || '';
     $('fStatus').value = it.status || '全新';
-    $('fComment').value = it.comment || '';
+    $('fComment').value = it.myNote || '';
     $('fCategory').value = it.category || cats[cats.length-1];
     form.rating = it.rating || 0;
     form.imgProduct = it.imgProduct || null;
@@ -10202,6 +10236,7 @@ $('mask').addEventListener('click', e=>{ if(e.target === $('mask')) closeModal()
 $('saveBtn').addEventListener('click', async ()=>{
   const name = $('fName').value.trim();
   if(!name){ toast('请填写物品名称'); return; }
+  const old = editingId ? items.find(x=> x.id === editingId) : null;
   const record = {
     id: editingId || uid(),
     name,
@@ -10212,7 +10247,8 @@ $('saveBtn').addEventListener('click', async ()=>{
     status: $('fStatus').value,
     category: $('fCategory').value,
     rating: form.rating,
-    comment: $('fComment').value.trim(),
+    comment: old ? (old.comment || '') : '',
+    myNote: $('fComment').value.trim(),
     imgProduct: form.imgProduct,
     updatedAt: Date.now()
   };
@@ -10224,6 +10260,7 @@ $('saveBtn').addEventListener('click', async ()=>{
 });
 
 async function removeItem(id){
+  if(!isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   const it = items.find(i=> i.id === id);
   if(!confirm(`删除「${it?.name || '该物品'}」？此操作不可恢复。`)) return;
   await dbDel(id);
@@ -10241,6 +10278,92 @@ function persist(){
   localStorage.setItem('collection_cats', JSON.stringify(cats));
 }
 
+/* ============================================================
+ * 管理员鉴权 + 评级云端同步（GitHub Contents API）
+ * ============================================================ */
+const REPO = 'laobaoshushu/collection-keeper';
+const RATINGS_PATH = 'data/ratings.json';
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
+const API_BASE = `https://api.github.com/repos/${REPO}/contents/${RATINGS_PATH}`;
+
+const getToken = ()=> localStorage.getItem('ck_token') || '';
+const getUser  = ()=> localStorage.getItem('ck_user') || '';
+const isAdmin  = ()=> !!getToken();
+
+function applyAuthUI(){
+  const admin = isAdmin();
+  document.body.classList.toggle('is-admin', admin);
+  $('loginBtn').hidden = admin;
+  $('adminBox').hidden = !admin;
+  $('adminUser').textContent = admin ? `已登录：${esc(getUser())}` : '';
+  $('addBtn').style.display = admin ? '' : 'none';
+  $('importBtn').style.display = admin ? '' : 'none';
+  $('addCatBtn').style.display = admin ? '' : 'none';
+  $('newCat').style.display = admin ? '' : 'none';
+}
+
+async function loginWithToken(token){
+  const r = await fetch('https://api.github.com/user', {
+    headers:{ Authorization:`Bearer ${token}`, Accept:'application/vnd.github+json' }
+  });
+  if(!r.ok) throw new Error('令牌无效或无网络（HTTP '+r.status+'）');
+  const u = await r.json();
+  localStorage.setItem('ck_token', token);
+  localStorage.setItem('ck_user', u.login || '管理员');
+}
+
+function logout(){
+  localStorage.removeItem('ck_token');
+  localStorage.removeItem('ck_user');
+  applyAuthUI(); render(); toast('已退出登录，当前为只读浏览');
+}
+
+// 拉取云端评级/评语，合并进本地条目（不覆盖基线清单字段）
+async function pullRatings(){
+  try{
+    const r = await fetch(`${RAW_BASE}/${RATINGS_PATH}?t=${Date.now()}`);
+    if(r.status === 404 || !r.ok) return;
+    const data = await r.json();
+    const entries = data.entries || {};
+    let changed = 0;
+    for(const it of items){
+      const e = entries[it.id];
+      if(!e) continue;
+      let touch = false;
+      if(e.rating != null && Number(e.rating) !== Number(it.rating || 0)){ it.rating = Number(e.rating); touch = true; }
+      if(e.myNote != null && (it.myNote || '') !== e.myNote){ it.myNote = e.myNote; touch = true; }
+      if(touch){ await dbPut(it); changed++; }
+    }
+    if(changed) render();
+  }catch(err){ /* 离线或拉取失败不影响本地浏览 */ }
+}
+
+// 把本地评级/评语推送到仓库 ratings.json
+async function pushRatings(){
+  if(!isAdmin()){ toast('请先登录管理员'); return; }
+  const entries = {};
+  for(const it of items){
+    const rating = Number(it.rating) || 0;
+    const myNote = (it.myNote || '').trim();
+    if(rating > 0 || myNote) entries[it.id] = { rating, myNote };
+  }
+  const body = { version:1, updatedAt:new Date().toISOString(), entries };
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2))));
+  let sha;
+  try{
+    const g = await fetch(API_BASE, { headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json' }});
+    if(g.ok){ const gj = await g.json(); sha = gj.sha; }
+  }catch(e){}
+  const payload = { message:'sync: 评级与评语更新', content, ...(sha ? { sha } : {}) };
+  const r = await fetch(API_BASE, {
+    method:'PUT',
+    headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if(!r.ok){ throw new Error('同步失败 HTTP '+r.status); }
+  toast('已同步到 GitHub');
+}
+
 $('exportBtn').addEventListener('click', ()=>{
   const payload = { version:1, exportedAt:new Date().toISOString(), cats, items };
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
@@ -10250,8 +10373,26 @@ $('exportBtn').addEventListener('click', ()=>{
   a.click(); URL.revokeObjectURL(a.href);
 });
 
-$('importBtn').addEventListener('click', ()=> $('importFile').click());
+$('loginBtn').addEventListener('click', ()=>{ $('tokenInput').value=''; $('loginMask').hidden = false; });
+$('loginClose').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
+$('loginCancel').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
+$('loginMask').addEventListener('click', e=>{ if(e.target === $('loginMask')) $('loginMask').hidden = true; });
+$('loginConfirm').addEventListener('click', async ()=>{
+  const token = $('tokenInput').value.trim();
+  if(!token){ toast('请粘贴访问令牌'); return; }
+  try{
+    await loginWithToken(token);
+    $('loginMask').hidden = true;
+    applyAuthUI(); render();
+    toast('登录成功，已可编辑');
+  }catch(err){ toast(err.message || '登录失败'); }
+});
+$('syncBtn').addEventListener('click', pushRatings);
+$('logoutBtn').addEventListener('click', logout);
+
+$('importBtn').addEventListener('click', ()=>{ if(!isAdmin()){ toast('请先登录管理员'); return; } $('importFile').click(); });
 $('importFile').addEventListener('change', async e=>{
+  if(!isAdmin()){ e.target.value=''; toast('请先登录管理员'); return; }
   const f = e.target.files[0];
   if(!f) return;
   try{
@@ -10318,7 +10459,9 @@ window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar
   items = existing;
   items.sort((a,b)=> (b.updatedAt||0) - (a.updatedAt||0));
   fillCategorySelect();
+  applyAuthUI();
   render();
+  await pullRatings();
 })();
 </script>
 </body>
