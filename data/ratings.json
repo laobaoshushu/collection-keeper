@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T09:13:40.521Z",
+  "updatedAt": "2026-12-02T09:19:54.897Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -82,6 +82,10 @@
       "rating": 1,
       "myNote": "便宜无好货"
     },
+    "seed_new_010": {
+      "rating": 1,
+      "myNote": "便宜无好货"
+    },
     "seed_new_035": {
       "rating": 3,
       "myNote": "挺轻便的"
@@ -97,10 +101,6 @@
     "seed_new_006": {
       "rating": 1,
       "myNote": "没啥用，丢了"
-    },
-    "seed_new_010": {
-      "rating": 1,
-      "myNote": "便宜无好货"
     }
   }
 }
