@@ -167,6 +167,16 @@
   .field textarea{resize:vertical;min-height:72px}
 
   .img-row{display:grid;grid-template-columns:1fr;gap:14px;margin:6px 0 4px}
+
+  /* ===== 详情页大图 ===== */
+  .detail-hero{display:flex;align-items:center;justify-content:center;width:100%;height:min(46vh,430px);min-height:220px;background:#f7f8fa;border-radius:16px;overflow:hidden;margin-bottom:16px}
+  .detail-hero img{display:block;width:100%;height:100%;object-fit:contain}
+  .detail-hero .ph{font-size:13px;color:var(--ink-3)}
+  .detail-hero[hidden]{display:none}
+  /* 访客只读：输入框保持正常对比度，不被置灰 */
+  #mask.readonly input,#mask.readonly textarea{color:var(--ink);background:#fafbfc;cursor:default}
+  #mask.readonly select{color:var(--ink);background:#fafbfc;opacity:1;cursor:default}
+  #fRate.readonly{cursor:default}
   .img-slot{border:1.5px dashed var(--line);border-radius:14px;padding:12px;text-align:center;transition:border-color .15s}
   .img-slot.has{border-style:solid;border-color:var(--line)}
   .img-slot label{font-size:13px;color:var(--ink-2);font-weight:500;display:block;margin-bottom:8px}
@@ -271,9 +281,13 @@
       <button class="modal-close" id="modalClose">✕</button>
     </div>
     <div class="modal-body">
-      <div class="img-row">
+      <div class="detail-hero" id="detailHero">
+        <img id="detailHeroImg" alt="" hidden>
+        <span class="ph" id="detailHeroPh">暂无物品图片</span>
+      </div>
+      <div class="img-row" id="uploadRow" hidden>
         <div class="img-slot" id="slotProduct">
-          <label>商品页截图</label>
+          <label>更换商品图</label>
           <div class="preview" id="previewProduct"><span class="ph">上传商品页图片</span></div>
           <label class="pick" for="fileProduct">选择图片</label>
           <input type="file" id="fileProduct" accept="image/*">
@@ -287,7 +301,7 @@
         </div>
 
         <div class="field">
-          <label>物品名称 *</label>
+          <label id="lblName">物品名称 *</label>
           <input id="fName" placeholder="商品名称">
         </div>
         <div class="field">
@@ -321,7 +335,7 @@
         <div class="field">
           <label>我的评级</label>
           <div class="rate" id="fRate"></div>
-          <div class="rate-hint">点击星星打分（1–5）</div>
+          <div class="rate-hint" id="rateHint">点击星星打分（1–5）</div>
         </div>
         <div class="field full">
           <label>我的评语（使用感受、优缺点、是否推荐…）</label>
@@ -9932,7 +9946,7 @@ function filteredItems(){
     }
     if(activeRating && (it.rating || 0) !== activeRating) return false;
     if(keyword){
-      const hay = `${it.name} ${it.brand} ${it.comment}`.toLowerCase();
+      const hay = `${it.name} ${it.brand} ${it.comment} ${it.myNote || ''}`.toLowerCase();
       if(!hay.includes(keyword.toLowerCase())) return false;
     }
     return true;
@@ -10157,6 +10171,8 @@ function renderRate(){
   $('fRate').innerHTML = [1,2,3,4,5].map(i=>
     `<span data-v="${i}" class="${i<=form.rating?'on':''}">★</span>`).join('');
   const spans = [...$('fRate').querySelectorAll('span')];
+  $('fRate').classList.toggle('readonly', modalReadonly);
+  if(modalReadonly) return;
   spans.forEach(s=>{
     s.addEventListener('click', ()=>{
       const v = Number(s.dataset.v);
@@ -10168,6 +10184,31 @@ function renderRate(){
 
 function fillCategorySelect(){
   $('fCategory').innerHTML = cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+}
+
+function setHero(src){
+  const img = $('detailHeroImg'), ph = $('detailHeroPh');
+  if(src){ img.src = src; img.hidden = false; ph.hidden = true; }
+  else { img.removeAttribute('src'); img.hidden = true; ph.hidden = false; }
+}
+
+let modalReadonly = false;
+
+// 只读（访客）与可编辑（管理员）切换
+function setModalMode(readonly){
+  modalReadonly = readonly;
+  ['fName','fBrand','fPrice','fDate','fExpiry','fComment'].forEach(k=>{
+    const el = $(k); if(!el) return;
+    el.readOnly = readonly;
+  });
+  ['fStatus','fCategory'].forEach(k=>{ const el = $(k); if(el) el.disabled = readonly; });
+  $('uploadRow').hidden = readonly;
+  $('saveBtn').hidden = readonly;
+  $('cancelBtn').textContent = readonly ? '关闭' : '取消';
+  $('rateHint').hidden = readonly;
+  $('lblName').textContent = readonly ? '物品名称' : '物品名称 *';
+  $('fComment').placeholder = readonly ? '暂无评语' : '仅自己的评价，不同步订单备注…';
+  $('mask').classList.toggle('readonly', readonly);
 }
 
 function resetForm(){
@@ -10182,16 +10223,20 @@ function resetForm(){
   $('statusProduct').textContent = '';
   $('statusProduct').className = 'img-status';
   $('ocrBanner').hidden = true;
+  setHero('');
   renderRate(); fillCategorySelect();
 }
 
 function openModal(id){
-  if(!isAdmin()){ toast('游客只读，请登录管理员后修改'); return; }
+  if(!id && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
+  const admin = isAdmin();
+  setModalMode(!admin);
   resetForm();
   const it = items.find(x=> x.id === id);
   if(it){
     editingId = it.id;
-    $('modalTitle').textContent = '编辑收藏';
+    $('modalTitle').textContent = admin ? '物品修改' : '物品详情';
+    setHero(it.imgCover || it.imgProduct || '');
     $('fName').value = it.name || '';
     $('fBrand').value = it.brand || '';
     $('fPrice').value = it.price ?? '';
@@ -10218,6 +10263,7 @@ async function handleFile(file){
   if(!dataUrl){ toast('图片读取失败'); return; }
   form.imgProduct = dataUrl;
   $('previewProduct').innerHTML = `<img src="${dataUrl}">`;
+  setHero(dataUrl);
   // 触发 OCR
   if(typeof Tesseract === 'undefined'){
     $('statusProduct').className = 'img-status err';
@@ -10250,6 +10296,8 @@ $('saveBtn').addEventListener('click', async ()=>{
     comment: old ? (old.comment || '') : '',
     myNote: $('fComment').value.trim(),
     imgProduct: form.imgProduct,
+    imgCover: old ? (old.imgCover || null) : null,
+    createdAt: old ? (old.createdAt || new Date().toISOString().slice(0,10)) : new Date().toISOString().slice(0,10),
     updatedAt: Date.now()
   };
   await dbPut(record);
