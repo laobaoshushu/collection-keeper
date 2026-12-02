@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T06:23:06.506Z",
+  "updatedAt": "2026-12-02T09:13:40.521Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -78,6 +78,10 @@
       "rating": 4,
       "myNote": "签字很实用，复购。"
     },
+    "seed_new_001": {
+      "rating": 1,
+      "myNote": "便宜无好货"
+    },
     "seed_new_035": {
       "rating": 3,
       "myNote": "挺轻便的"
@@ -93,6 +97,10 @@
     "seed_new_006": {
       "rating": 1,
       "myNote": "没啥用，丢了"
+    },
+    "seed_new_010": {
+      "rating": 1,
+      "myNote": "便宜无好货"
     }
   }
 }
