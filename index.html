@@ -10325,13 +10325,26 @@ $('saveBtn').addEventListener('click', async ()=>{
   toast(editingId ? '已更新' : '已加入收藏');
 });
 
+/* 删除墓碑：记录被删条目，防止 init 从种子补回，并随评级一起同步到云端 */
+const DEL_KEY = 'ck_deleted';
+function getDelSet(){
+  try{ return new Set(JSON.parse(localStorage.getItem(DEL_KEY) || '[]').map(String)); }catch(e){ return new Set(); }
+}
+function saveDelSet(set){
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify([...set])); }catch(e){}
+}
+function addDel(id){
+  const s = getDelSet(); s.add(String(id)); saveDelSet(s);
+}
+
 async function removeItem(id){
   if(!isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   const it = items.find(i=> i.id === id);
   if(!confirm(`删除「${it?.name || '该物品'}」？此操作不可恢复。`)) return;
   await dbDel(id);
+  addDel(id);
   items = items.filter(i=> i.id !== id);
-  persist(); render(); toast('已删除');
+  persist(); render(); toast('已删除；点绿色同步按钮可让其他设备也同步删除');
 }
 
 // OCR 进行中的任务计数，控制横幅显隐
@@ -10392,9 +10405,19 @@ async function pullRatings(){
     const data = await r.json();
     const entries = data.entries || {};
     let changed = 0;
+    // 云端标记为删除的条目：本地一并移除并记入墓碑，避免下次 init 又补回
+    const delSet = getDelSet();
+    let tomb = false;
+    for(const [id, e] of Object.entries(entries)){
+      if(!e || !e.deleted) continue;
+      if(!delSet.has(String(id))){ delSet.add(String(id)); tomb = true; }
+      if(items.some(i=> String(i.id) === String(id))){ await dbDel(id); changed++; }
+    }
+    if(tomb) saveDelSet(delSet);
+    if(changed) items = items.filter(i=> !delSet.has(String(i.id)));
     for(const it of items){
       const e = entries[it.id];
-      if(!e) continue;
+      if(!e || e.deleted) continue;
       let touch = false;
       if(e.rating != null && Number(e.rating) !== Number(it.rating || 0)){ it.rating = Number(e.rating); touch = true; }
       if(e.myNote != null && (it.myNote || '') !== e.myNote){ it.myNote = e.myNote; touch = true; }
@@ -10425,6 +10448,8 @@ async function pushRatings(){
     const myNote = (it.myNote || '').trim();
     if(rating > 0 || myNote) entries[it.id] = { rating, myNote };
   }
+  // 被删除的条目以墓碑形式上传，其他设备拉到后可同步移除
+  for(const id of getDelSet()){ entries[id] = { deleted: true }; }
   const body = { version:1, updatedAt:new Date().toISOString(), entries };
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2))));
   let sha;
@@ -10487,10 +10512,13 @@ $('importFile').addEventListener('change', async e=>{
     const data = JSON.parse(await f.text());
     if(!Array.isArray(data.items)) throw new Error('格式不正确');
     if(data.cats) cats = [...new Set([...data.cats, ...DEFAULT_CATS])];
+    const ds = getDelSet();
     for(const it of data.items){
       if(!it.id) it.id = uid();
+      ds.delete(String(it.id));   // 导入即视为恢复，清掉删除墓碑
       await dbPut(it);
     }
+    saveDelSet(ds);
     items = await dbAll();
     persist(); render();
     toast(`已导入 ${data.items.length} 件物品`);
@@ -10529,15 +10557,17 @@ window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar
   await openDB();
   let existing = await dbAll();
   const seedIds = new Set(SEED.items.map(i=> i.id));
+  const delSet = getDelSet();
   // 同步：旧种子里有、新种子已移除的种子条目从本地库删除；用户自建(it_ 前缀)与本地编辑保留
   for(const it of existing){
     if(String(it.id).startsWith('seed_') && !seedIds.has(it.id)){ await dbDel(it.id); }
+    else if(delSet.has(String(it.id))){ await dbDel(it.id); }
   }
   existing = await dbAll();
   const existIds = new Set(existing.map(i=> i.id));
-  // 仅补缺：种子里有而本地库没有的记录写入，不覆盖用户已编辑的内容
+  // 仅补缺：种子里有、本地库没有且未被删除的记录写入，不覆盖用户已编辑的内容
   for(const it of SEED.items){
-    if(!existIds.has(it.id)){ await dbPut(it); existIds.add(it.id); }
+    if(!existIds.has(String(it.id)) && !delSet.has(String(it.id))){ await dbPut(it); existIds.add(String(it.id)); }
   }
   existing = await dbAll();
   const savedCats = localStorage.getItem('collection_cats');
