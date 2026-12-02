@@ -1,5 +1,34 @@
 {
   "version": 1,
-  "updatedAt": "",
-  "entries": {}
+  "updatedAt": "2026-12-02T03:58:52.781Z",
+  "entries": {
+    "seed_197": {
+      "rating": 4,
+      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
+    },
+    "seed_199": {
+      "rating": 3,
+      "myNote": "穿起来跑步还不错，轻薄舒适"
+    },
+    "seed_203": {
+      "rating": 3,
+      "myNote": "用起来还可以"
+    },
+    "seed_205": {
+      "rating": 3,
+      "myNote": "开起来感觉车轻快了很多"
+    },
+    "seed_213": {
+      "rating": 2,
+      "myNote": "没啥用，也太粗糙了"
+    },
+    "seed_new_011": {
+      "rating": 3,
+      "myNote": "很精美"
+    },
+    "seed_new_006": {
+      "rating": 1,
+      "myNote": "没啥用，丢了"
+    }
+  }
 }
