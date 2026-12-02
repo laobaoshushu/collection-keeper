@@ -57,6 +57,19 @@
   .side-tools button{text-align:left;font-size:13px;color:var(--ink-2);padding:8px 10px;border-radius:8px}
   .side-tools button:hover{background:var(--bg)}
   .admin-user{font-size:12px;color:var(--brand);padding:0 10px 4px}
+  .admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #adminBox > #logoutBtn{margin-top:8px}
+  #syncBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;padding:0;flex:0 0 auto;border-radius:50%;border:1.5px solid #17a34a;background:#fff;color:#17a34a;line-height:1;cursor:pointer;transition:background .18s,color .18s,transform .12s,border-color .18s}
+  #syncBtn svg{width:17px;height:17px;display:block;flex:0 0 auto}
+  #syncBtn .ic-done{display:none}
+  #syncBtn:hover{background:#17a34a;border-color:#17a34a;color:#fff}
+  #syncBtn:active{transform:scale(.94)}
+  #syncBtn.syncing,#syncBtn.syncing:hover{pointer-events:none;background:#f1fbf5;color:#17a34a;border-color:#17a34a}
+  #syncBtn.syncing svg{animation:syncspin .9s linear infinite}
+  #syncBtn.done,#syncBtn.done:hover{background:#17a34a;border-color:#17a34a;color:#fff}
+  #syncBtn.done .ic-sync{display:none}
+  #syncBtn.done .ic-done{display:block}
+  @keyframes syncspin{to{transform:rotate(360deg)}}
   .login-tip{font-size:12px;color:var(--ink-3);line-height:1.6;margin-bottom:12px}
   #tokenInput{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:monospace;box-sizing:border-box}
   .card-note{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -248,8 +261,13 @@
       <button id="importBtn" class="admin-only">⬆ 导入备份</button>
       <button id="loginBtn">🔑 管理员登录</button>
       <div id="adminBox" hidden>
-        <div class="admin-user" id="adminUser"></div>
-        <button id="syncBtn">☁ 同步评级到 GitHub</button>
+        <div class="admin-row">
+          <div class="admin-user" id="adminUser"></div>
+          <button id="syncBtn" title="同步评级到 GitHub" aria-label="同步评级到 GitHub">
+            <svg class="ic-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 4 22 9.5 16.5 9.5"/><polyline points="2 19.5 2 14 7.5 14"/><path d="M4.2 9a9 9 0 0 1 14.6-3.2L22 9.5"/><path d="M2 14l3.6 3.8A9 9 0 0 0 19.8 15"/></svg>
+            <svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
+          </button>
+        </div>
         <button id="logoutBtn">🚪 退出登录</button>
       </div>
       <input type="file" id="importFile" accept="application/json" hidden>
@@ -10387,8 +10405,20 @@ async function pullRatings(){
 }
 
 // 把本地评级/评语推送到仓库 ratings.json
+let syncDoneTimer = null;
 async function pushRatings(){
+  const btn = $('syncBtn');
   if(!isAdmin()){ toast('请先登录管理员'); return; }
+  if(btn.classList.contains('syncing')) return;
+  clearTimeout(syncDoneTimer);
+  btn.classList.remove('done');
+  btn.classList.add('syncing');
+  btn.title = '正在同步…';
+  const fail = msg => {
+    btn.classList.remove('syncing','done');
+    btn.title = '同步评级到 GitHub';
+    toast(msg);
+  };
   const entries = {};
   for(const it of items){
     const rating = Number(it.rating) || 0;
@@ -10403,12 +10433,22 @@ async function pushRatings(){
     if(g.ok){ const gj = await g.json(); sha = gj.sha; }
   }catch(e){}
   const payload = { message:'sync: 评级与评语更新', content, ...(sha ? { sha } : {}) };
-  const r = await fetch(API_BASE, {
-    method:'PUT',
-    headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' },
-    body: JSON.stringify(payload)
-  });
-  if(!r.ok){ throw new Error('同步失败 HTTP '+r.status); }
+  let r;
+  try{
+    r = await fetch(API_BASE, {
+      method:'PUT',
+      headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' },
+      body: JSON.stringify(payload)
+    });
+  }catch(e){ return fail('同步失败：网络异常'); }
+  if(!r.ok){ return fail('同步失败 HTTP '+r.status); }
+  btn.classList.remove('syncing');
+  btn.classList.add('done');
+  btn.title = '已同步';
+  syncDoneTimer = setTimeout(()=>{
+    btn.classList.remove('done');
+    btn.title = '同步评级到 GitHub';
+  }, 2600);
   toast('已同步到 GitHub');
 }
 
