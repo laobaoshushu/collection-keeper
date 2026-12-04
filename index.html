@@ -98,9 +98,12 @@
   /* ===== 顶栏 ===== */
   .topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:sticky;top:0;z-index:30;background:var(--card);padding:12px 14px;border-radius:14px;box-shadow:var(--shadow)}
   .search{flex:1;max-width:420px;position:relative}
-  .search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 14px 11px 38px;outline:none;box-shadow:var(--shadow)}
+  .search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 40px 11px 38px;outline:none;box-shadow:var(--shadow)}
   .search input:focus{border-color:var(--brand)}
   .search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+  .search-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#eef1f5;color:var(--ink-3);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .search-clear:hover{background:#e2e7ee;color:var(--ink)}
+  .search-clear[hidden]{display:none!important}
   .topbar .spacer{flex:1}
   .btn-primary{background:var(--brand);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
   .btn-primary:hover{filter:brightness(1.06)}
@@ -281,7 +284,8 @@
       <button class="menu-toggle" id="menuBtn" aria-label="打开筛选菜单">☰</button>
       <div class="search">
         <span class="icon">🔍</span>
-        <input id="searchInput" placeholder="搜索名称、品牌、评论…">
+        <input id="searchInput" placeholder="搜索名称、品牌、评论…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button class="search-clear" id="searchClear" aria-label="清空搜索" title="清空搜索" hidden>✕</button>
       </div>
       <div class="spacer"></div>
       <button class="btn-primary" id="addBtn">＋ 添加收藏</button>
@@ -10352,7 +10356,27 @@ $('importFile').addEventListener('change', async e=>{
 /* ============================================================
  * 搜索 / 启动
  * ============================================================ */
-$('searchInput').addEventListener('input', e=>{ keyword = e.target.value.trim(); renderGrid(); });
+/* 搜索框：输入即筛选 + 一键清空（防止浏览器/输入法残留值清不掉） */
+let searchTouched = false;
+const searchEl = $('searchInput');
+const clearBtnEl = $('searchClear');
+function syncClearBtn(){ if(clearBtnEl) clearBtnEl.hidden = !searchEl.value; }
+function clearSearch(doRender){
+  if(!searchEl) return;
+  const had = searchEl.value.length > 0;
+  searchEl.value = ''; keyword = '';
+  syncClearBtn();
+  if(had && doRender !== false) renderGrid();
+}
+['pointerdown','touchstart','keydown','input'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ searchTouched = true; }, {passive:true}));
+searchEl.addEventListener('input', e=>{ keyword = e.target.value.trim(); syncClearBtn(); renderGrid(); });
+searchEl.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.preventDefault(); clearSearch(); } });
+clearBtnEl.addEventListener('click', ()=>{ searchTouched = true; clearSearch(); searchEl.focus(); });
+syncClearBtn();
+/* 页面载入后被浏览器/输入法自动塞入的值：用户还没碰过搜索框就清掉 */
+function killGhostSearch(){ if(!searchTouched && searchEl.value) clearSearch(); }
+window.addEventListener('pageshow', ()=>{ searchTouched = false; setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 500); });
+setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 800);
 $('fDate').addEventListener('change', ()=>{
   const d = $('fDate').value;
   $('fExpiry').value = d ? defaultExpiry(d) : '';
