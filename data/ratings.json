@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T00:43:35.996Z",
+  "updatedAt": "2026-12-08T06:54:15.657Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -21,6 +21,10 @@
     "seed_213": {
       "rating": 2,
       "myNote": "没啥用，也太粗糙了"
+    },
+    "seed_219": {
+      "rating": 3,
+      "myNote": "质感很好，就是太软了，不太实用。"
     },
     "seed_254": {
       "rating": 3,
