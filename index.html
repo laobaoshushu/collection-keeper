@@ -200,7 +200,8 @@
   .img-slot .preview img{width:100%;height:100%;object-fit:contain}
   .img-slot .preview .ph{font-size:12px;color:var(--ink-3)}
   .img-slot input[type=file]{display:none}
-  .img-slot .pick{display:inline-block;font-size:12px;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:7px 14px}
+  .img-slot .pick{display:inline-block;font-size:12px;font-family:inherit;color:var(--brand);background:var(--brand-soft);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+  .paste-hint{font-size:11px;color:var(--ink-3);margin-top:6px}
   .img-status{font-size:12px;color:var(--ink-3);margin-top:6px;min-height:16px}
   .img-status.doing{color:var(--brand)}
   .img-status.done{color:#2ea121}
@@ -313,8 +314,9 @@
         <div class="img-slot" id="slotProduct">
           <label>更换商品图</label>
           <div class="preview" id="previewProduct"><span class="ph">上传商品页图片</span></div>
-          <label class="pick" for="fileProduct">选择图片</label>
+          <button type="button" class="pick" id="pickProduct" title="优先读取剪贴板图片；也可在修改页直接粘贴图片">选择图片</button>
           <input type="file" id="fileProduct" accept="image/*">
+          <div class="paste-hint">支持截图后直接粘贴图片</div>
           <div class="img-status" id="statusProduct"></div>
         </div>
       </div>
@@ -9502,7 +9504,7 @@ function renderRatings(){
   const wrap = $('ratingList');
   const base = items.filter(i=> activeCat === '全部' || i.category === activeCat);
   const counts = {5:0,4:0,3:0,2:0,1:0};
-  const desc = {5:'非常值得推荐的好东西。',4:'用着不错，值得推荐。',3:'用着不错。',2:'能用，说不上好。',1:'不推荐。'};
+  const desc = {5:'非常值得推荐的好东西',4:'用着不错，值得推荐',3:'用着不错',2:'能用，说不上好',1:'不推荐'};
   base.forEach(i=>{ const r = i.rating || 0; if(counts[r] !== undefined) counts[r]++; });
   wrap.innerHTML = [5,4,3,2,1].map(n=>`
     <div class="rate-item ${n===activeRating?'active':''}" data-rate="${n}">
@@ -9759,7 +9761,53 @@ async function handleFile(file){
   await runOcr(dataUrl);
 }
 
+async function readClipboardImage(){
+  if(!window.isSecureContext || !navigator.clipboard || !navigator.clipboard.read) return null;
+  const entries = await navigator.clipboard.read();
+  for(const entry of entries){
+    const type = (entry.types || []).find(t=> t.startsWith('image/'));
+    if(!type) continue;
+    const blob = await entry.getType(type);
+    const ext = (type.split('/')[1] || 'png').replace(/[^a-z0-9]/gi, '') || 'png';
+    return new File([blob], `clipboard-${Date.now()}.${ext}`, {type});
+  }
+  return null;
+}
+
+async function chooseProductImage(){
+  const statusEl = $('statusProduct');
+  statusEl.className = 'img-status doing';
+  statusEl.textContent = '正在读取剪贴板…';
+  try{
+    const file = await readClipboardImage();
+    if(file){
+      toast('已读取剪贴板图片');
+      await handleFile(file);
+      return;
+    }
+  }catch(err){
+    // 浏览器未授权或不支持读取剪贴板时，回退到本地文件选择。
+  }
+  statusEl.className = 'img-status';
+  statusEl.textContent = '剪贴板暂无图片，请直接粘贴或选择本地文件';
+  $('fileProduct').value = '';
+  $('fileProduct').click();
+}
+
+$('pickProduct').addEventListener('click', chooseProductImage);
 $('fileProduct').addEventListener('change', e=> handleFile(e.target.files[0]));
+
+document.addEventListener('paste', e=>{
+  if($('mask').hidden || $('uploadRow').hidden) return;
+  const clipboard = e.clipboardData;
+  if(!clipboard) return;
+  const item = [...(clipboard.items || [])].find(x=> x.kind === 'file' && x.type.startsWith('image/'));
+  const file = item ? item.getAsFile() : [...(clipboard.files || [])].find(f=> f.type.startsWith('image/'));
+  if(!file) return;
+  e.preventDefault();
+  toast('已粘贴剪贴板图片');
+  handleFile(file);
+});
 
 $('modalClose').addEventListener('click', closeModal);
 $('cancelBtn').addEventListener('click', closeModal);
