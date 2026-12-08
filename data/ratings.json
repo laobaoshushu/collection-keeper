@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T06:54:15.657Z",
+  "updatedAt": "2026-12-08T06:56:00.003Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -21,6 +21,10 @@
     "seed_213": {
       "rating": 2,
       "myNote": "没啥用，也太粗糙了"
+    },
+    "seed_215": {
+      "rating": 2,
+      "myNote": "看起来很专业，容量太小。"
     },
     "seed_219": {
       "rating": 3,
