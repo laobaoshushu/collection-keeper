@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T06:56:00.003Z",
+  "updatedAt": "2026-12-08T06:59:40.531Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -29,6 +29,22 @@
     "seed_219": {
       "rating": 3,
       "myNote": "质感很好，就是太软了，不太实用。"
+    },
+    "seed_223": {
+      "rating": 4,
+      "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
+    },
+    "seed_227": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_243": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_250": {
+      "rating": 3,
+      "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
     },
     "seed_254": {
       "rating": 3,
@@ -105,6 +121,10 @@
     "seed_new_006": {
       "rating": 1,
       "myNote": "没啥用，丢了"
+    },
+    "seed_new_027": {
+      "rating": 3,
+      "myNote": "很实用，解决了蒸东西的痛点。"
     },
     "seed_new_002": {
       "deleted": true
