@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T07:21:46.813Z",
+  "updatedAt": "2026-12-08T07:25:07.402Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -166,6 +166,10 @@
       "rating": 3,
       "myNote": "高颜值，实用"
     },
+    "seed_411": {
+      "rating": 4,
+      "myNote": "多次复购"
+    },
     "seed_new_001": {
       "rating": 1,
       "myNote": "便宜无好货"
@@ -253,6 +257,10 @@
     "seed_new_222": {
       "rating": 3,
       "myNote": ""
+    },
+    "seed_new_516": {
+      "rating": 4,
+      "myNote": "高品质衬衣。"
     },
     "seed_new_002": {
       "deleted": true
