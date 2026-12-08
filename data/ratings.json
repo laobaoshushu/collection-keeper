@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T06:59:40.531Z",
+  "updatedAt": "2026-12-08T07:04:43.661Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -50,9 +50,17 @@
       "rating": 3,
       "myNote": "终于实现carplay了"
     },
+    "seed_258": {
+      "rating": 1,
+      "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
+    },
     "seed_270": {
       "rating": 3,
       "myNote": "好用，第二次买了"
+    },
+    "seed_274": {
+      "rating": 2,
+      "myNote": "外观设计比较粗糙，刷头也比较硬。"
     },
     "seed_343": {
       "rating": 3,
@@ -98,9 +106,25 @@
       "rating": 1,
       "myNote": "折痕没办法压平，纸张铺上去不平，没啥用"
     },
+    "seed_353": {
+      "rating": 3,
+      "myNote": "挺好用。"
+    },
     "seed_355": {
       "rating": 4,
       "myNote": "签字很实用，复购。"
+    },
+    "seed_364": {
+      "rating": 2,
+      "myNote": "太大了，不实用。"
+    },
+    "seed_375": {
+      "rating": 3,
+      "myNote": "好东西，皮实耐用充电快。"
+    },
+    "seed_377": {
+      "rating": 3,
+      "myNote": "非常好用，解决床单总是卷起来的大问题。"
     },
     "seed_new_001": {
       "rating": 1,
@@ -121,6 +145,22 @@
     "seed_new_006": {
       "rating": 1,
       "myNote": "没啥用，丢了"
+    },
+    "seed_new_039": {
+      "rating": 2,
+      "myNote": "太软太脆。"
+    },
+    "seed_new_038": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_032": {
+      "rating": 4,
+      "myNote": "反复复购了，收纳明信片很好用。"
+    },
+    "seed_new_029": {
+      "rating": 2,
+      "myNote": "没啥用，塑料感太重，容积小，不好用。"
     },
     "seed_new_027": {
       "rating": 3,
@@ -145,6 +185,9 @@
       "deleted": true
     },
     "seed_new_015": {
+      "deleted": true
+    },
+    "seed_new_030": {
       "deleted": true
     }
   }
