@@ -10356,10 +10356,12 @@ $('importFile').addEventListener('change', async e=>{
 /* ============================================================
  * 搜索 / 启动
  * ============================================================ */
-/* 搜索框：输入即筛选 + 一键清空（防止浏览器/输入法残留值清不掉） */
+/* 搜索框：输入即筛选 + 一键清空（彻底挡住浏览器/输入法回填的旧搜索词） */
 let searchTouched = false;
 const searchEl = $('searchInput');
 const clearBtnEl = $('searchClear');
+/* 每次载入换一个 name，浏览器就匹配不上上次记住的那条输入历史 */
+searchEl.setAttribute('name', 'q' + Math.random().toString(36).slice(2, 8));
 function syncClearBtn(){ if(clearBtnEl) clearBtnEl.hidden = !searchEl.value; }
 function clearSearch(doRender){
   if(!searchEl) return;
@@ -10368,15 +10370,24 @@ function clearSearch(doRender){
   syncClearBtn();
   if(had && doRender !== false) renderGrid();
 }
-['pointerdown','touchstart','keydown','input'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ searchTouched = true; }, {passive:true}));
+['pointerdown','touchstart','keydown','beforeinput','paste'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ searchTouched = true; }, {passive:true}));
 searchEl.addEventListener('input', e=>{ keyword = e.target.value.trim(); syncClearBtn(); renderGrid(); });
 searchEl.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.preventDefault(); clearSearch(); } });
 clearBtnEl.addEventListener('click', ()=>{ searchTouched = true; clearSearch(); searchEl.focus(); });
+/* 聚焦瞬间被浏览器自动补上的值（并没有真实键入/粘贴）：清掉 */
+let typedSinceFocus = false, valAtTouch = null;
+['keydown','beforeinput','paste'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ typedSinceFocus = true; }, {passive:true}));
+['pointerdown','touchstart'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ valAtTouch = searchEl.value; }, {passive:true}));
+searchEl.addEventListener('focus', ()=>{
+  const v0 = (valAtTouch === null ? searchEl.value : valAtTouch);
+  typedSinceFocus = false; valAtTouch = null;
+  setTimeout(()=>{ if(!typedSinceFocus && !v0 && searchEl.value) clearSearch(); }, 260);
+});
 syncClearBtn();
 /* 页面载入后被浏览器/输入法自动塞入的值：用户还没碰过搜索框就清掉 */
 function killGhostSearch(){ if(!searchTouched && searchEl.value) clearSearch(); }
 window.addEventListener('pageshow', ()=>{ searchTouched = false; setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 500); });
-setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 800);
+setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 800); setTimeout(killGhostSearch, 2000);
 $('fDate').addEventListener('change', ()=>{
   const d = $('fDate').value;
   $('fExpiry').value = d ? defaultExpiry(d) : '';
