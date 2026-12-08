@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T07:04:43.661Z",
+  "updatedAt": "2026-12-08T07:21:46.813Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -61,6 +61,10 @@
     "seed_274": {
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
+    },
+    "seed_304": {
+      "rating": 4,
+      "myNote": "很适合做明信片。"
     },
     "seed_343": {
       "rating": 3,
@@ -126,6 +130,42 @@
       "rating": 3,
       "myNote": "非常好用，解决床单总是卷起来的大问题。"
     },
+    "seed_383": {
+      "rating": 4,
+      "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
+    },
+    "seed_385": {
+      "rating": 2,
+      "myNote": "没啥用"
+    },
+    "seed_387": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_393": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_395": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_396": {
+      "rating": 3,
+      "myNote": "还不错"
+    },
+    "seed_398": {
+      "rating": 3,
+      "myNote": "复古高级感"
+    },
+    "seed_405": {
+      "rating": 2,
+      "myNote": "干的太慢，不太实用"
+    },
+    "seed_409": {
+      "rating": 3,
+      "myNote": "高颜值，实用"
+    },
     "seed_new_001": {
       "rating": 1,
       "myNote": "便宜无好货"
@@ -166,6 +206,54 @@
       "rating": 3,
       "myNote": "很实用，解决了蒸东西的痛点。"
     },
+    "seed_new_016": {
+      "rating": 4,
+      "myNote": "很适合做明信片的纸。"
+    },
+    "seed_new_130": {
+      "rating": 4,
+      "myNote": "很实用的本子，纸张舒适，设计实用。"
+    },
+    "seed_new_131": {
+      "rating": 3,
+      "myNote": "实用小文具"
+    },
+    "seed_new_132": {
+      "rating": 3,
+      "myNote": "可玩性很强"
+    },
+    "seed_new_133": {
+      "rating": 3,
+      "myNote": "性价比很高"
+    },
+    "seed_new_134": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_136": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_137": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_162": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_164": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_194": {
+      "rating": 2,
+      "myNote": "经济实惠，档次低了点"
+    },
+    "seed_new_222": {
+      "rating": 3,
+      "myNote": ""
+    },
     "seed_new_002": {
       "deleted": true
     },
@@ -188,6 +276,39 @@
       "deleted": true
     },
     "seed_new_030": {
+      "deleted": true
+    },
+    "seed_379": {
+      "deleted": true
+    },
+    "seed_new_024": {
+      "deleted": true
+    },
+    "seed_389": {
+      "deleted": true
+    },
+    "seed_400": {
+      "deleted": true
+    },
+    "seed_new_163": {
+      "deleted": true
+    },
+    "seed_402": {
+      "deleted": true
+    },
+    "seed_new_191": {
+      "deleted": true
+    },
+    "seed_new_193": {
+      "deleted": true
+    },
+    "seed_new_198": {
+      "deleted": true
+    },
+    "seed_new_199": {
+      "deleted": true
+    },
+    "seed_new_220": {
       "deleted": true
     }
   }
