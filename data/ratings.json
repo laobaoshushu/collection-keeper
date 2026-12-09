@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:16:03.618Z",
+  "updatedAt": "2026-12-09T07:25:21.612Z",
   "entries": {
     "seed_195": {
       "rating": 3,
@@ -94,6 +94,10 @@
       "rating": 3,
       "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
     },
+    "seed_252": {
+      "rating": 2,
+      "myNote": "看起来行，用起来没啥用。"
+    },
     "seed_254": {
       "rating": 3,
       "myNote": "终于实现carplay了"
@@ -110,6 +114,10 @@
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
     },
+    "seed_284": {
+      "rating": 3,
+      "myNote": "不知道为什么好像不太好买了"
+    },
     "seed_294": {
       "rating": 3,
       "myNote": "日历看起来不错"
@@ -121,6 +129,10 @@
     "seed_304": {
       "rating": 4,
       "myNote": "很适合做明信片，我很喜欢。"
+    },
+    "seed_306": {
+      "rating": 3,
+      "myNote": "臭中带香"
     },
     "seed_308": {
       "rating": 2,
@@ -278,9 +290,17 @@
       "rating": 2,
       "myNote": "没啥用，塑料感太重，容积小，不好用。"
     },
+    "seed_new_031": {
+      "rating": 4,
+      "myNote": "相册厚实，制作软件简单，画质还算不错。"
+    },
     "seed_new_032": {
       "rating": 4,
       "myNote": "反复复购了，收纳明信片很好用。"
+    },
+    "seed_new_034": {
+      "rating": 3,
+      "myNote": "经典"
     },
     "seed_new_035": {
       "rating": 3,
