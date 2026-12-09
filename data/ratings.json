@@ -1,7 +1,51 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T07:25:07.402Z",
+  "updatedAt": "2026-12-09T03:24:42.797Z",
   "entries": {
+    "seed_211": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_207": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_258": {
+      "rating": 1,
+      "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
+    },
+    "seed_250": {
+      "rating": 3,
+      "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
+    },
+    "seed_243": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_227": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_223": {
+      "rating": 4,
+      "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
+    },
+    "seed_215": {
+      "rating": 2,
+      "myNote": "看起来很专业，容量太小。"
+    },
+    "seed_219": {
+      "rating": 3,
+      "myNote": "质感很好，就是太软了，不太实用。"
+    },
+    "seed_254": {
+      "rating": 3,
+      "myNote": "终于实现carplay了"
+    },
+    "seed_213": {
+      "rating": 2,
+      "myNote": "没啥用，也太粗糙了"
+    },
     "seed_197": {
       "rating": 4,
       "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
@@ -18,42 +62,6 @@
       "rating": 3,
       "myNote": "用起来还可以"
     },
-    "seed_213": {
-      "rating": 2,
-      "myNote": "没啥用，也太粗糙了"
-    },
-    "seed_215": {
-      "rating": 2,
-      "myNote": "看起来很专业，容量太小。"
-    },
-    "seed_219": {
-      "rating": 3,
-      "myNote": "质感很好，就是太软了，不太实用。"
-    },
-    "seed_223": {
-      "rating": 4,
-      "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
-    },
-    "seed_227": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
-    "seed_243": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
-    "seed_250": {
-      "rating": 3,
-      "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
-    },
-    "seed_254": {
-      "rating": 3,
-      "myNote": "终于实现carplay了"
-    },
-    "seed_258": {
-      "rating": 1,
-      "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
-    },
     "seed_270": {
       "rating": 3,
       "myNote": "好用，第二次买了"
@@ -62,21 +70,13 @@
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
     },
+    "seed_300": {
+      "rating": 2,
+      "myNote": ""
+    },
     "seed_304": {
       "rating": 4,
       "myNote": "很适合做明信片。"
-    },
-    "seed_343": {
-      "rating": 3,
-      "myNote": "简洁大方，空间也不错，放在客厅很好用，就是安装有点挑战性，也可以说有动手的乐趣。"
-    },
-    "seed_347": {
-      "rating": 3,
-      "myNote": "物美价廉，平时换洗的衣服收回来挂上就行了，省心省事。"
-    },
-    "seed_341": {
-      "rating": 4,
-      "myNote": "小巧，承托感强，办公室午休很好用。"
     },
     "seed_337": {
       "rating": 4,
@@ -94,21 +94,33 @@
       "rating": 3,
       "myNote": "不错，物有所值。"
     },
-    "seed_308": {
-      "rating": 2,
-      "myNote": "太大了，不太实用"
-    },
-    "seed_339": {
-      "rating": 4,
-      "myNote": "颜值和实力并存"
-    },
     "seed_315": {
       "rating": 3,
       "myNote": "保湿能力还不错，就是塑料感太强"
     },
+    "seed_308": {
+      "rating": 2,
+      "myNote": "太大了，不太实用"
+    },
     "seed_312": {
       "rating": 1,
       "myNote": "折痕没办法压平，纸张铺上去不平，没啥用"
+    },
+    "seed_343": {
+      "rating": 3,
+      "myNote": "简洁大方，空间也不错，放在客厅很好用，就是安装有点挑战性，也可以说有动手的乐趣。"
+    },
+    "seed_347": {
+      "rating": 3,
+      "myNote": "物美价廉，平时换洗的衣服收回来挂上就行了，省心省事。"
+    },
+    "seed_341": {
+      "rating": 4,
+      "myNote": "小巧，承托感强，办公室午休很好用。"
+    },
+    "seed_364": {
+      "rating": 2,
+      "myNote": "太大了，不实用。"
     },
     "seed_353": {
       "rating": 3,
@@ -118,37 +130,17 @@
       "rating": 4,
       "myNote": "签字很实用，复购。"
     },
-    "seed_364": {
+    "seed_411": {
+      "rating": 4,
+      "myNote": "多次复购"
+    },
+    "seed_409": {
+      "rating": 3,
+      "myNote": "高颜值，实用"
+    },
+    "seed_405": {
       "rating": 2,
-      "myNote": "太大了，不实用。"
-    },
-    "seed_375": {
-      "rating": 3,
-      "myNote": "好东西，皮实耐用充电快。"
-    },
-    "seed_377": {
-      "rating": 3,
-      "myNote": "非常好用，解决床单总是卷起来的大问题。"
-    },
-    "seed_383": {
-      "rating": 4,
-      "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
-    },
-    "seed_385": {
-      "rating": 2,
-      "myNote": "没啥用"
-    },
-    "seed_387": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_393": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_395": {
-      "rating": 4,
-      "myNote": "品质不错"
+      "myNote": "干的太慢，不太实用"
     },
     "seed_396": {
       "rating": 3,
@@ -158,17 +150,101 @@
       "rating": 3,
       "myNote": "复古高级感"
     },
-    "seed_405": {
-      "rating": 2,
-      "myNote": "干的太慢，不太实用"
-    },
-    "seed_409": {
-      "rating": 3,
-      "myNote": "高颜值，实用"
-    },
-    "seed_411": {
+    "seed_395": {
       "rating": 4,
-      "myNote": "多次复购"
+      "myNote": "品质不错"
+    },
+    "seed_393": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_387": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_385": {
+      "rating": 2,
+      "myNote": "没啥用"
+    },
+    "seed_383": {
+      "rating": 4,
+      "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
+    },
+    "seed_377": {
+      "rating": 3,
+      "myNote": "非常好用，解决床单总是卷起来的大问题。"
+    },
+    "seed_375": {
+      "rating": 3,
+      "myNote": "好东西，皮实耐用充电快。"
+    },
+    "seed_new_222": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_194": {
+      "rating": 2,
+      "myNote": "经济实惠，档次低了点"
+    },
+    "seed_new_164": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_162": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_134": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_137": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_136": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_132": {
+      "rating": 3,
+      "myNote": "可玩性很强"
+    },
+    "seed_new_130": {
+      "rating": 4,
+      "myNote": "很实用的本子，纸张舒适，设计实用。"
+    },
+    "seed_new_133": {
+      "rating": 3,
+      "myNote": "性价比很高"
+    },
+    "seed_new_131": {
+      "rating": 3,
+      "myNote": "实用小文具"
+    },
+    "seed_new_016": {
+      "rating": 4,
+      "myNote": "很适合做明信片的纸。"
+    },
+    "seed_new_038": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_039": {
+      "rating": 2,
+      "myNote": "太软太脆。"
+    },
+    "seed_new_032": {
+      "rating": 4,
+      "myNote": "反复复购了，收纳明信片很好用。"
+    },
+    "seed_new_029": {
+      "rating": 2,
+      "myNote": "没啥用，塑料感太重，容积小，不好用。"
+    },
+    "seed_new_027": {
+      "rating": 3,
+      "myNote": "很实用，解决了蒸东西的痛点。"
     },
     "seed_new_001": {
       "rating": 1,
@@ -186,77 +262,13 @@
       "rating": 4,
       "myNote": "我很喜欢这桌子，厚实好用"
     },
+    "seed_339": {
+      "rating": 4,
+      "myNote": "颜值和实力并存"
+    },
     "seed_new_006": {
       "rating": 1,
       "myNote": "没啥用，丢了"
-    },
-    "seed_new_039": {
-      "rating": 2,
-      "myNote": "太软太脆。"
-    },
-    "seed_new_038": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_032": {
-      "rating": 4,
-      "myNote": "反复复购了，收纳明信片很好用。"
-    },
-    "seed_new_029": {
-      "rating": 2,
-      "myNote": "没啥用，塑料感太重，容积小，不好用。"
-    },
-    "seed_new_027": {
-      "rating": 3,
-      "myNote": "很实用，解决了蒸东西的痛点。"
-    },
-    "seed_new_016": {
-      "rating": 4,
-      "myNote": "很适合做明信片的纸。"
-    },
-    "seed_new_130": {
-      "rating": 4,
-      "myNote": "很实用的本子，纸张舒适，设计实用。"
-    },
-    "seed_new_131": {
-      "rating": 3,
-      "myNote": "实用小文具"
-    },
-    "seed_new_132": {
-      "rating": 3,
-      "myNote": "可玩性很强"
-    },
-    "seed_new_133": {
-      "rating": 3,
-      "myNote": "性价比很高"
-    },
-    "seed_new_134": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_136": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_137": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_162": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_164": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_194": {
-      "rating": 2,
-      "myNote": "经济实惠，档次低了点"
-    },
-    "seed_new_222": {
-      "rating": 3,
-      "myNote": ""
     },
     "seed_new_516": {
       "rating": 4,
