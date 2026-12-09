@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:43:35.615Z",
+  "updatedAt": "2026-12-09T08:44:37.186Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -8048,19 +8048,20 @@
     },
     "seed_new_612": {
       "id": "seed_new_612",
-      "category": "数码电子",
       "name": "Garmin Forerunner 255",
       "brand": "Garmin",
       "price": 1173,
       "purchaseDate": "2026-01-30",
       "expiryDate": "2027-01-30",
       "status": "使用",
-      "rating": 0,
+      "category": "数码电子",
+      "rating": 5,
       "comment": "房间：江畔花园客厅；来源：抖音；规格：专业跑步运动腕表；到货日期：2026-02-01；已拥有 302 天；状态：在用；标签：手表",
+      "myNote": "Garmin的第三块表，功能简洁稳定，信号准。",
       "imgProduct": "index_img/seed_new_612_p.jpg",
       "imgCover": "index_img/seed_new_612_c.jpg",
       "createdAt": "2026-01-30",
-      "updatedAt": "2026-01-30"
+      "updatedAt": 1796805867374
     },
     "seed_new_613": {
       "id": "seed_new_613",
