@@ -9455,7 +9455,13 @@ function skuOf(name){
   const m = (name || '').match(/(?:^|\D)(\d{6,8})(?!\d)/);
   return m ? m[1] : '';
 }
+/* 个别商品标题差异过大、通用规则认不出但确实是同款的，按 id 手动归组（同组条目共用同一个值） */
+const MANUAL_MERGE = {
+  'seed_407':   '得力QH53-230张',
+  'seed_jd_026':'得力QH53-230张',
+};
 function groupKey(it){
+  if(MANUAL_MERGE[it.id]) return 'man|' + MANUAL_MERGE[it.id];
   const norm = s=> (s || '').trim().toLowerCase().replace(/[\s\-—–_·（）()【】\[\]，,。.、/\\:：'"’‘]+/g, '');
   const b = norm(it.brand);
   const sku = b ? skuOf(it.name) : '';
@@ -9491,18 +9497,37 @@ function coverRatio(A, B){
 }
 function statsOf(it, cache){
   if(cache.has(it.id)) return cache.get(it.id);
-  const st = { brand: normBrand(it.brand), specs: specsOf(it.name), bg: bigramSet(mainName(it.name)) };
+  const st = {
+    brand: normBrand(it.brand),
+    specs: specsOf(it.name),
+    nums: numPrint(it.name),
+    bg: bigramSet(mainName(it.name))
+  };
   cache.set(it.id, st);
   return st;
+}
+/* 数字指纹：名称里出现的所有数字（忽略 19xx/20xx 年份），用来区分型号、容量、克重。
+   手机 16e 与 13 mini、金条 50g 与 100g、电池 5 号与 7 号都会因此被分开 */
+function numPrint(name){
+  const out = new Set();
+  for(const m of String(name || '').replace(/[×＊*]/g, 'x').matchAll(/\d+(?:\.\d+)?/g)){
+    const x = m[0];
+    if(x.length === 4 && (x.startsWith('19') || x.startsWith('20'))) continue;
+    out.add(x);
+  }
+  return out;
 }
 function sameProduct(a, b, cache){
   const A = statsOf(a, cache), B = statsOf(b, cache);
   if(!A.brand || A.brand !== B.brand) return false;
-  if(A.specs.size < 2 || B.specs.size < 2) return false;
-  const aInB = [...A.specs].every(x=> B.specs.has(x));
-  const bInA = [...B.specs].every(x=> A.specs.has(x));
-  if(!aInB && !bInA) return false;
-  return Math.max(coverRatio(A.bg, B.bg), coverRatio(B.bg, A.bg)) >= 0.6;
+  const cov = Math.max(coverRatio(A.bg, B.bg), coverRatio(B.bg, A.bg));
+  if(A.specs.size >= 2 && B.specs.size >= 2){
+    const aInB = [...A.specs].every(x=> B.specs.has(x));
+    const bInA = [...B.specs].every(x=> A.specs.has(x));
+    if((aInB || bInA) && cov >= 0.6) return true;
+  }
+  if(A.nums.size === B.nums.size && [...A.nums].every(x=> B.nums.has(x)) && cov >= 0.75) return true;
+  return false;
 }
 // 返回 >0 表示 a 比 b 新（日期兜底 updatedAt）
 function byDateDesc(a, b){
@@ -9534,7 +9559,7 @@ function buildGroups(){
     let g = map.get(k);
     if(g){ absorb(g, it); continue; }
     const st = statsOf(it, cache);
-    if(st.brand && st.specs.size >= 2){
+    if(st.brand){
       for(const cg of (byBrand.get(st.brand) || [])){
         if(sameProduct(it, cg.main, cache)){ g = cg; break; }
       }
