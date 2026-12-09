@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:11:45.109Z",
+  "updatedAt": "2026-12-09T14:12:50.406Z",
   "entries": {
     "seed_new_440": {
       "rating": 4,
@@ -869,6 +869,10 @@
     "seed_new_490": {
       "rating": 4,
       "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
+    },
+    "seed_new_491": {
+      "rating": 3,
+      "myNote": "小朋友玩的"
     },
     "seed_new_495": {
       "rating": 4,
