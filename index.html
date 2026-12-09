@@ -285,7 +285,7 @@
       <button class="menu-toggle" id="menuBtn" aria-label="打开筛选菜单">☰</button>
       <div class="search">
         <span class="icon">🔍</span>
-        <input id="searchInput" placeholder="搜索名称、品牌、评论…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="searchInput" placeholder="搜索名称、品牌、评论…" value="" autocomplete="new-password" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button class="search-clear" id="searchClear" aria-label="清空搜索" title="清空搜索" hidden>✕</button>
       </div>
       <div class="spacer"></div>
@@ -10047,38 +10047,74 @@ $('importFile').addEventListener('change', async e=>{
 /* ============================================================
  * 搜索 / 启动
  * ============================================================ */
-/* 搜索框：输入即筛选 + 一键清空（彻底挡住浏览器/输入法回填的旧搜索词） */
-let searchTouched = false;
+/* 搜索框：真实输入正常筛选，浏览器自动补全一律清空 */
+let searchHasRealInput = false;
 const searchEl = $('searchInput');
 const clearBtnEl = $('searchClear');
-/* 每次载入换一个 name，浏览器就匹配不上上次记住的那条输入历史 */
+/* 随机 name 配合 new-password，避免浏览器沿用旧的输入历史。 */
 searchEl.setAttribute('name', 'q' + Math.random().toString(36).slice(2, 8));
+searchEl.defaultValue = '';
+const AUTO_FILL_INPUT_TYPES = new Set(['insertReplacementText', 'insertFromAutoFill']);
+const isAutoFillInput = e=> AUTO_FILL_INPUT_TYPES.has(e.inputType || '');
 function syncClearBtn(){ if(clearBtnEl) clearBtnEl.hidden = !searchEl.value; }
 function clearSearch(doRender){
-  if(!searchEl) return;
   const had = searchEl.value.length > 0;
+  searchHasRealInput = false;
   searchEl.value = ''; keyword = '';
   syncClearBtn();
   if(had && doRender !== false) renderGrid();
 }
-['pointerdown','touchstart','keydown','beforeinput','paste'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ searchTouched = true; }, {passive:true}));
-searchEl.addEventListener('input', e=>{ keyword = e.target.value.trim(); syncClearBtn(); renderGrid(); });
-searchEl.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.preventDefault(); clearSearch(); } });
-clearBtnEl.addEventListener('click', ()=>{ searchTouched = true; clearSearch(); searchEl.focus(); });
-/* 聚焦瞬间被浏览器自动补上的值（并没有真实键入/粘贴）：清掉 */
-let typedSinceFocus = false, valAtTouch = null;
-['keydown','beforeinput','paste'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ typedSinceFocus = true; }, {passive:true}));
-['pointerdown','touchstart'].forEach(ev=>searchEl.addEventListener(ev, ()=>{ valAtTouch = searchEl.value; }, {passive:true}));
-searchEl.addEventListener('focus', ()=>{
-  const v0 = (valAtTouch === null ? searchEl.value : valAtTouch);
-  typedSinceFocus = false; valAtTouch = null;
-  setTimeout(()=>{ if(!typedSinceFocus && !v0 && searchEl.value) clearSearch(); }, 260);
+searchEl.addEventListener('beforeinput', e=>{
+  if(isAutoFillInput(e)){
+    e.preventDefault();
+    clearSearch();
+    return;
+  }
+  searchHasRealInput = true;
 });
-syncClearBtn();
-/* 页面载入后被浏览器/输入法自动塞入的值：用户还没碰过搜索框就清掉 */
-function killGhostSearch(){ if(!searchTouched && searchEl.value) clearSearch(); }
-window.addEventListener('pageshow', ()=>{ searchTouched = false; setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 500); });
-setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 800); setTimeout(killGhostSearch, 2000);
+searchEl.addEventListener('input', e=>{
+  /* Chrome 选择输入历史时常用 insertReplacementText，不能当成用户键入。 */
+  if(isAutoFillInput(e)){ clearSearch(); return; }
+  searchHasRealInput = true;
+  keyword = e.target.value.trim();
+  if(!searchEl.value) searchHasRealInput = false;
+  syncClearBtn();
+  renderGrid();
+});
+searchEl.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ e.preventDefault(); clearSearch(); } });
+clearBtnEl.addEventListener('click', ()=>{ clearSearch(); searchEl.focus(); });
+
+/* 聚焦后持续看守一段时间，覆盖延迟出现且没有 input 事件的回填。 */
+let searchFocusGuard = 0;
+searchEl.addEventListener('focus', ()=>{
+  const started = Date.now();
+  clearInterval(searchFocusGuard);
+  searchFocusGuard = setInterval(()=>{
+    if(document.activeElement !== searchEl || searchHasRealInput || Date.now() - started > 1800){
+      clearInterval(searchFocusGuard); searchFocusGuard = 0; return;
+    }
+    if(searchEl.value) clearSearch();
+  }, 100);
+});
+searchEl.addEventListener('blur', ()=>{ clearInterval(searchFocusGuard); searchFocusGuard = 0; });
+
+/* 尚未真实输入时，载入后的延迟回填也清掉。 */
+function killGhostSearch(){ if(!searchHasRealInput && searchEl.value) clearSearch(); }
+window.addEventListener('pageshow', ()=>{
+  clearSearch(false);
+  setTimeout(killGhostSearch, 0);
+  setTimeout(killGhostSearch, 400);
+  setTimeout(killGhostSearch, 1200);
+  setTimeout(killGhostSearch, 2500);
+});
+/* 离开前把表单值清空，避免刷新、后退/前进时浏览器恢复旧搜索词。 */
+window.addEventListener('pagehide', ()=>{ searchHasRealInput = false; searchEl.value = ''; keyword = ''; syncClearBtn(); });
+window.addEventListener('beforeunload', ()=>{ searchEl.value = ''; keyword = ''; });
+clearSearch(false);
+setTimeout(killGhostSearch, 0);
+setTimeout(killGhostSearch, 400);
+setTimeout(killGhostSearch, 1200);
+setTimeout(killGhostSearch, 2500);
 $('fDate').addEventListener('change', ()=>{
   const d = $('fDate').value;
   $('fExpiry').value = d ? defaultExpiry(d) : '';
