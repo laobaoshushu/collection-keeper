@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:51:00.579Z",
+  "updatedAt": "2026-12-09T09:12:28.431Z",
   "entries": {
     "seed_new_134": {
       "rating": 3,
@@ -286,6 +286,10 @@
       "rating": 3,
       "myNote": "很实用的小夜灯。"
     },
+    "seed_233": {
+      "rating": 3,
+      "myNote": ""
+    },
     "seed_243": {
       "rating": 3,
       "myNote": "很实用的小夜灯。"
@@ -426,6 +430,18 @@
       "rating": 3,
       "myNote": ""
     },
+    "seed_new_372": {
+      "rating": 4,
+      "myNote": "一直用这款手机壳"
+    },
+    "seed_new_609": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_373": {
+      "rating": 5,
+      "myNote": ""
+    },
     "seed_new_407": {
       "rating": 4,
       "myNote": ""
@@ -437,6 +453,14 @@
     "seed_new_516": {
       "rating": 4,
       "myNote": "高品质衬衣。"
+    },
+    "seed_new_620": {
+      "rating": 5,
+      "myNote": "二手卖掉了"
+    },
+    "seed_new_618": {
+      "rating": 5,
+      "myNote": "给小朋友在用"
     },
     "seed_new_624": {
       "rating": 5,
