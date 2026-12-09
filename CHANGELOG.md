@@ -1,11 +1,11 @@
 # 已购收藏夹完整更新日志
 
-本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到完整物品同步上线的全部 **89 次功能、数据及主要文档提交**。
+本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到编辑页名称前缀复制功能的全部 **136 次功能、数据及主要文档提交**。
 
 ## 记录口径
 
 - **时间**：取自 Git 提交元数据，统一使用北京时间（UTC+8），精确到秒。
-- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:58:11 的完整物品同步清单初始化。
+- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 15:38:43 的编辑页名称前缀复制功能。
 - **提交编号**：短 SHA 可点击，直接跳转到 GitHub 对应提交。
 - **早期提交还原**：对 `Add files via upload` 等无具体标题的提交，额外核对文件变更、物品 ID 和数量后补充说明。
 - **数据同步**：`sync: 评级与评语更新` 单独归类；它们属于用户数据写入，不代表页面功能迭代。
@@ -13,8 +13,9 @@
 
 ## 总体概览
 
-- 记录提交总数：**89 次**。
-- 其中评级与个人评语同步：**30 次**；2026-12-02 引入删除墓碑后，同步数据也支持携带删除标记。
+- 记录提交总数：**136 次**。
+- 其中评级与个人评语同步：**35 次**；2026-12-02 引入删除墓碑后，同步数据也支持携带删除标记。
+- 完整同步上线后：真实上传更新图片 **29 次**，完整物品清单同步 **5 次**，图片清单同步 **5 次**。
 - 图片外链资源上传：**6 次，共 540 张图片**。
 - 首个可运行页面：**117 条物品**。
 - 早期最大单次批量导入：**新增 492 条，117 → 609**。
@@ -169,6 +170,53 @@
 | 14:46:51 | 文档 | 校正图片清单初始化说明，明确初始为空、首次更新图片时写入关联。 | [`061ad0c`](https://github.com/laobaoshushu/collection-keeper/commit/061ad0caa1738d3ce35c2da4ea366a8b915c8cc2) |
 | 14:57:11 | 功能 | 实现完整物品增删改同步与恢复：data/items.json 全字段备份、分类同步、删除时间墓碑、最后写入优先、未同步修改保护、历史 Base64 图片上传、无 JSON 云端恢复及旧评级兼容；16 项模拟场景通过。 | [`6a948af`](https://github.com/laobaoshushu/collection-keeper/commit/6a948affed8ce47c80cec98924ba0913c451a3c7) |
 | 14:58:11 | 功能 | 初始化完整物品同步清单 data/items.json，包含分类、分类修改时间和物品 entries 数据结构。 | [`ef8d12b`](https://github.com/laobaoshushu/collection-keeper/commit/ef8d12b5322bcfbec0a30aad8cdbbf7dfa82a282) |
+| 14:59:52 | 文档 | 使用说明加入完整同步、无 JSON 恢复、Fine-grained PAT 创建教程、安全排错及豆包开发与 Token 统计限制说明。 | [`3620417`](https://github.com/laobaoshushu/collection-keeper/commit/3620417db439740470a165c1b20e1f8762611e16) |
+| 15:00:51 | 文档 | README 升级为完整物品增删改同步与恢复口径，补充 PAT 教程入口和隐私边界。 | [`f5e5ff1`](https://github.com/laobaoshushu/collection-keeper/commit/f5e5ff1e465627931b6aa208dac16893279e649b) |
+| 15:01:48 | 文档 | 更新日志记录完整物品同步功能及初始清单。 | [`7e61dfa`](https://github.com/laobaoshushu/collection-keeper/commit/7e61dfa45a77c3f3be224c34ec3c10254c2f2ca9) |
+| 15:08:56 | 数据同步 | 管理员上传物品 it_mxfnvgsycqznn 的更新图片到 index_img/，供完整物品记录引用。 | [`f2f5a42`](https://github.com/laobaoshushu/collection-keeper/commit/f2f5a42ba3387d1408b9e933d3da27cd0e592551) |
+| 15:08:58 | 数据同步 | 管理员上传物品 seed_new_016 的更新图片到 index_img/，供完整物品记录引用。 | [`7178072`](https://github.com/laobaoshushu/collection-keeper/commit/7178072d59fd914a87a10ef74ddf3106a5370b89) |
+| 15:09:01 | 数据同步 | 管理员上传物品 seed_new_022 的更新图片到 index_img/，供完整物品记录引用。 | [`151ba10`](https://github.com/laobaoshushu/collection-keeper/commit/151ba1045efb394b3bf662bd68a82f3b82cf6dd2) |
+| 15:09:04 | 数据同步 | 管理员上传物品 seed_new_028 的更新图片到 index_img/，供完整物品记录引用。 | [`ac4b173`](https://github.com/laobaoshushu/collection-keeper/commit/ac4b173d1db1d9ec06177dd8f8dc470ad03171d6) |
+| 15:09:07 | 数据同步 | 管理员上传物品 seed_new_027 的更新图片到 index_img/，供完整物品记录引用。 | [`3c40613`](https://github.com/laobaoshushu/collection-keeper/commit/3c40613a274d8779040671c3129d45ad74e9fa48) |
+| 15:09:09 | 数据同步 | 管理员上传物品 seed_new_021 的更新图片到 index_img/，供完整物品记录引用。 | [`8f27be4`](https://github.com/laobaoshushu/collection-keeper/commit/8f27be48d664bf5d387bc834b4eb89b6cf1bef62) |
+| 15:09:11 | 数据同步 | 管理员执行完整同步，更新 data/images.json 图片路径清单。 | [`2c82deb`](https://github.com/laobaoshushu/collection-keeper/commit/2c82debb779a33796c59577332e65539a135b292) |
+| 15:09:14 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`40a7fa6`](https://github.com/laobaoshushu/collection-keeper/commit/40a7fa661a5bf59bc443723b46264c6b20cb576b) |
+| 15:09:16 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`f95ffb2`](https://github.com/laobaoshushu/collection-keeper/commit/f95ffb21e574cd93279d6ebffffe3d3a1c0a2501) |
+| 15:13:38 | 数据同步 | 管理员上传物品 seed_304 的更新图片到 index_img/，供完整物品记录引用。 | [`db8e98c`](https://github.com/laobaoshushu/collection-keeper/commit/db8e98c39850281cbc1f980e30344c5f68a19b2a) |
+| 15:13:39 | 数据同步 | 管理员执行完整同步，更新 data/images.json 图片路径清单。 | [`ea2e5ea`](https://github.com/laobaoshushu/collection-keeper/commit/ea2e5eafbc4ca49f2ea92201442d6c1bc0cd6f88) |
+| 15:13:44 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`d627b30`](https://github.com/laobaoshushu/collection-keeper/commit/d627b3083bb46f9c6837aaa9b4d4678b0f4ea822) |
+| 15:13:46 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`0894248`](https://github.com/laobaoshushu/collection-keeper/commit/089424823c2d9aba1c5cb966d0385098f69ae084) |
+| 15:15:52 | 数据同步 | 管理员上传物品 seed_new_016 的更新图片到 index_img/，供完整物品记录引用。 | [`93a6a16`](https://github.com/laobaoshushu/collection-keeper/commit/93a6a16412a2c734ca1fb4eebe0645f1c42b9ec3) |
+| 15:15:56 | 数据同步 | 管理员上传物品 seed_new_023 的更新图片到 index_img/，供完整物品记录引用。 | [`28e2a05`](https://github.com/laobaoshushu/collection-keeper/commit/28e2a05c3207cfbee5158949c212cf5d22be5d2e) |
+| 15:15:57 | 数据同步 | 管理员执行完整同步，更新 data/images.json 图片路径清单。 | [`6ad609c`](https://github.com/laobaoshushu/collection-keeper/commit/6ad609ca828cf446a956ce9040367e11b21cd91c) |
+| 15:16:01 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`d73e7d8`](https://github.com/laobaoshushu/collection-keeper/commit/d73e7d81119e5b1fd7ee21c0f095593920c6afb1) |
+| 15:16:03 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`a158c00`](https://github.com/laobaoshushu/collection-keeper/commit/a158c006000f7c4a69c4f6ac3f4bf8eb93a0aee8) |
+| 15:25:01 | 数据同步 | 管理员上传物品 seed_new_029 的更新图片到 index_img/，供完整物品记录引用。 | [`0f0b0f3`](https://github.com/laobaoshushu/collection-keeper/commit/0f0b0f3706a48c5cbe9f1cb0fb1b0b39207638e9) |
+| 15:25:04 | 数据同步 | 管理员上传物品 seed_new_032 的更新图片到 index_img/，供完整物品记录引用。 | [`9e2d0d0`](https://github.com/laobaoshushu/collection-keeper/commit/9e2d0d020dc0c55a94e0f07d5f73cd5b079766bc) |
+| 15:25:07 | 数据同步 | 管理员上传物品 seed_new_031 的更新图片到 index_img/，供完整物品记录引用。 | [`c31b955`](https://github.com/laobaoshushu/collection-keeper/commit/c31b9552a8d1c907b49efbf78effbb1dec2b7537) |
+| 15:25:10 | 数据同步 | 管理员上传物品 seed_new_034 的更新图片到 index_img/，供完整物品记录引用。 | [`eaa7cec`](https://github.com/laobaoshushu/collection-keeper/commit/eaa7cec62a78b40a5ec5b0d4cd867ecc5f01fcd7) |
+| 15:25:13 | 数据同步 | 管理员上传物品 seed_new_035 的更新图片到 index_img/，供完整物品记录引用。 | [`19d5085`](https://github.com/laobaoshushu/collection-keeper/commit/19d50855604af6eee68d9590e4d550539f79a977) |
+| 15:25:15 | 数据同步 | 管理员执行完整同步，更新 data/images.json 图片路径清单。 | [`0f6e7f9`](https://github.com/laobaoshushu/collection-keeper/commit/0f6e7f9a3086cf482849d2b35a679d12628aaee8) |
+| 15:25:19 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`589d5fe`](https://github.com/laobaoshushu/collection-keeper/commit/589d5fe8cfef7d8348d41129e81f4c58f325b3c6) |
+| 15:25:22 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`55b77d8`](https://github.com/laobaoshushu/collection-keeper/commit/55b77d82f77db6a223f8fb5944ed8c11fe02a590) |
+| 15:35:19 | 数据同步 | 管理员上传物品 seed_new_036 的更新图片到 index_img/，供完整物品记录引用。 | [`5e02902`](https://github.com/laobaoshushu/collection-keeper/commit/5e0290275326c7ba5c0caa7e57b2dcd3ecdbb0a3) |
+| 15:35:22 | 数据同步 | 管理员上传物品 seed_new_037 的更新图片到 index_img/，供完整物品记录引用。 | [`d0b8536`](https://github.com/laobaoshushu/collection-keeper/commit/d0b85361ca90b39a92d768291c754b56f520d6af) |
+| 15:35:25 | 数据同步 | 管理员上传物品 seed_new_038 的更新图片到 index_img/，供完整物品记录引用。 | [`eac66f5`](https://github.com/laobaoshushu/collection-keeper/commit/eac66f5d1c6841cb45738d05e1e98159a1abcef6) |
+| 15:35:28 | 数据同步 | 管理员上传物品 seed_new_039 的更新图片到 index_img/，供完整物品记录引用。 | [`9bdb81c`](https://github.com/laobaoshushu/collection-keeper/commit/9bdb81cced8de1e40ff625d913984b3dac1ee807) |
+| 15:35:30 | 数据同步 | 管理员上传物品 seed_new_043 的更新图片到 index_img/，供完整物品记录引用。 | [`f73a8e5`](https://github.com/laobaoshushu/collection-keeper/commit/f73a8e50887debb3573f9d9f79e8a5976a5b7207) |
+| 15:35:34 | 数据同步 | 管理员上传物品 seed_new_045 的更新图片到 index_img/，供完整物品记录引用。 | [`22e8b7e`](https://github.com/laobaoshushu/collection-keeper/commit/22e8b7eb321ad7b6d1ec39d15061c9704dbdd79a) |
+| 15:35:37 | 数据同步 | 管理员上传物品 seed_new_130 的更新图片到 index_img/，供完整物品记录引用。 | [`31d35e8`](https://github.com/laobaoshushu/collection-keeper/commit/31d35e894410ced16499737a3c76126022995443) |
+| 15:35:40 | 数据同步 | 管理员上传物品 seed_new_131 的更新图片到 index_img/，供完整物品记录引用。 | [`e2a9938`](https://github.com/laobaoshushu/collection-keeper/commit/e2a99380c666211b26f5d4f3adc14b4699ed98f4) |
+| 15:35:43 | 数据同步 | 管理员上传物品 seed_new_132 的更新图片到 index_img/，供完整物品记录引用。 | [`413a7e0`](https://github.com/laobaoshushu/collection-keeper/commit/413a7e0fd280e5ec3765d7ee20e0401efa5027b7) |
+| 15:35:46 | 数据同步 | 管理员上传物品 seed_new_133 的更新图片到 index_img/，供完整物品记录引用。 | [`21bdda5`](https://github.com/laobaoshushu/collection-keeper/commit/21bdda56a975dab8bfa8eefdbb99903c6156811f) |
+| 15:35:49 | 数据同步 | 管理员上传物品 seed_new_136 的更新图片到 index_img/，供完整物品记录引用。 | [`aad4a83`](https://github.com/laobaoshushu/collection-keeper/commit/aad4a836b5af896f433e4c0cc2208e3dc7e920fd) |
+| 15:35:52 | 数据同步 | 管理员上传物品 seed_new_137 的更新图片到 index_img/，供完整物品记录引用。 | [`c4bed41`](https://github.com/laobaoshushu/collection-keeper/commit/c4bed41f4fb07159beed57b486938f73b50d6af5) |
+| 15:35:55 | 数据同步 | 管理员上传物品 seed_new_162 的更新图片到 index_img/，供完整物品记录引用。 | [`57c480f`](https://github.com/laobaoshushu/collection-keeper/commit/57c480fc06b1f8723a2849aabf4ffaa4838a2227) |
+| 15:35:58 | 数据同步 | 管理员上传物品 seed_new_164 的更新图片到 index_img/，供完整物品记录引用。 | [`2474ef1`](https://github.com/laobaoshushu/collection-keeper/commit/2474ef1e6426ee589c2ef60745890d28b62f08ab) |
+| 15:36:00 | 数据同步 | 管理员执行完整同步，更新 data/images.json 图片路径清单。 | [`50a2cb2`](https://github.com/laobaoshushu/collection-keeper/commit/50a2cb208f10f39595b9e27799f4fe5cd364f90d) |
+| 15:36:04 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`a5a248f`](https://github.com/laobaoshushu/collection-keeper/commit/a5a248f4aaf3503bc18eb614bb796aa3351c07d3) |
+| 15:36:06 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`f1a05bc`](https://github.com/laobaoshushu/collection-keeper/commit/f1a05bc22188b7cf43d1cd60b76d55ac8aae9aed) |
+| 15:38:43 | 功能 | 管理员打开物品修改时自动复制名称前 10 个 Unicode 字符；访客和新增物品不复制，支持兼容复制与失败提示。 | [`4c8dbe3`](https://github.com/laobaoshushu/collection-keeper/commit/4c8dbe3ee2834b6e385f9f8bf33b02406fb9675b) |
 
 ## 后续维护约定
 
