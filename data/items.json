@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T09:12:25.412Z",
+  "updatedAt": "2026-12-09T09:26:43.015Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -3442,18 +3442,8 @@
     },
     "seed_new_290": {
       "id": "seed_new_290",
-      "category": "收藏爱好",
-      "name": "【限时抄底价真品】中国-德国联合发行邮册上图真实单册无壳",
-      "brand": "",
-      "price": 8.53,
-      "purchaseDate": "2026-04-03",
-      "rating": 0,
-      "comment": "[T] 店铺：真邮美宝藏小屋；订单号 4502256734030006732。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2026-04-03",
-      "updatedAt": "2026-04-03"
+      "deleted": true,
+      "updatedAt": 1796808375283
     },
     "seed_new_291": {
       "id": "seed_new_291",
@@ -3547,18 +3537,20 @@
     },
     "seed_new_298": {
       "id": "seed_new_298",
-      "category": "收藏爱好",
       "name": "广东惠州原创明信片西湖5A景区",
       "brand": "",
       "price": 37,
       "purchaseDate": "2026-03-19",
-      "rating": 0,
+      "expiryDate": "2027-03-19",
+      "status": "已用",
+      "category": "收藏爱好",
+      "rating": 3,
       "comment": "[T] 店铺：小信运For Luck；规格：5款各一张（5张）；订单号 4502180233071006732。",
+      "myNote": "品质挺好的",
       "imgProduct": "index_img/seed_new_298_0cf3d124a0ef.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_298_0cf3d124a0ef.jpg",
       "createdAt": "2026-03-19",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796808396608
     },
     "seed_new_299": {
       "id": "seed_new_299",
