@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:13:43.187Z",
+  "updatedAt": "2026-12-09T07:16:00.765Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -831,7 +831,7 @@
       "imgProduct": "index_img/seed_304_571b28259afa.jpg",
       "imgCover": "index_img/seed_304_571b28259afa.jpg",
       "createdAt": "2026-10-24",
-      "updatedAt": 1796800420047
+      "updatedAt": 1796800555188
     },
     "seed_306": {
       "id": "seed_306",
@@ -2557,10 +2557,10 @@
       "rating": 4,
       "comment": "[T] 店铺：拾好云印旗舰店；规格：650G加厚荷兰白卡24张；订单号 5127891049083061106。",
       "myNote": "很适合做明信片的纸。",
-      "imgProduct": "index_img/seed_new_016_3a7ebadd7578.jpg",
-      "imgCover": "index_img/seed_new_016_3a7ebadd7578.jpg",
+      "imgProduct": "index_img/seed_new_016_571b28259afa.jpg",
+      "imgCover": "index_img/seed_new_016_571b28259afa.jpg",
       "createdAt": "2026-10-24",
-      "updatedAt": 1796800140641
+      "updatedAt": 1796800554783
     },
     "seed_new_017": {
       "id": "seed_new_017",
@@ -2592,22 +2592,24 @@
       "imgProduct": "index_img/seed_new_022_8484d6bc8c25.jpg",
       "imgCover": "index_img/seed_new_022_8484d6bc8c25.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": 1796800143275
+      "updatedAt": 1796800500746
     },
     "seed_new_023": {
       "id": "seed_new_023",
-      "category": "其他",
       "name": "预售2027众合法考客观题柏浪涛刑法大包精讲真金题冲刺背诵课程",
       "brand": "",
       "price": 154.9,
       "purchaseDate": "2026-10-20",
-      "rating": 0,
+      "expiryDate": "2027-10-20",
+      "status": "使用",
+      "category": "图书文具",
+      "rating": 3,
       "comment": "[T] 店铺：方圆众合旗舰店；订单号 5127552542001006732。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "学的好辛苦",
+      "imgProduct": "index_img/seed_new_023_ec7457f61cb2.jpg",
+      "imgCover": "index_img/seed_new_023_ec7457f61cb2.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": "2026-10-20"
+      "updatedAt": 1796800558171
     },
     "seed_new_028": {
       "id": "seed_new_028",
