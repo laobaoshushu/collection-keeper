@@ -289,7 +289,7 @@
         <button class="search-clear" id="searchClear" aria-label="清空搜索" title="清空搜索" hidden>✕</button>
       </div>
       <div class="spacer"></div>
-      <button class="btn-primary" id="addBtn">＋ 添加收藏</button>
+      <button class="btn-primary" id="addBtn" hidden>＋ 添加收藏</button>
     </div>
     <div class="stat-line" id="statLine"></div>
     <div class="grid" id="grid">
@@ -9259,6 +9259,7 @@ let activeBrand = '';
 let activeRating = 0;
 let keyword = '';
 let editingId = null;
+let productImportToken = 0;
 
 // 表单临时状态
 const form = {
@@ -9716,6 +9717,7 @@ function resetForm(){
 }
 
 function openModal(id){
+  productImportToken++;
   if(!id && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   const admin = isAdmin();
   setModalMode(!admin);
@@ -9743,7 +9745,7 @@ function openModal(id){
   $('mask').hidden = false;
 }
 
-function closeModal(){ $('mask').hidden = true; }
+function closeModal(){ productImportToken++; $('mask').hidden = true; }
 
 async function handleFile(file){
   if(!file) return;
@@ -9808,6 +9810,177 @@ document.addEventListener('paste', e=>{
   toast('已粘贴剪贴板图片');
   handleFile(file);
 });
+
+/* ===== 添加收藏：识别剪贴板中的淘宝 / 天猫 / 京东商品链接 ===== */
+const PRODUCT_HOST_RE = /(^|\.)(taobao\.com|tmall\.com|tb\.cn|jd\.com|jd\.cn)$/i;
+function findProductLink(text){
+  const candidates = String(text || '').match(/https?:\/\/[^\s<>"'，。；、]+/gi) || [];
+  for(let url of candidates){
+    url = url.replace(/[)\]\}>，。；、！!]+$/g, '');
+    try{ if(PRODUCT_HOST_RE.test(new URL(url).hostname)) return new URL(url).href; }catch(e){}
+  }
+  return '';
+}
+function productPlatform(url){
+  return /(^|\.)(jd\.com|jd\.cn)$/i.test(new URL(url).hostname) ? '京东' : '淘宝/天猫';
+}
+function jsonTextField(html, key){
+  const m = html.match(new RegExp(`"${key}"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"`));
+  if(!m) return '';
+  try{ return JSON.parse(`"${m[1]}"`); }catch(e){ return m[1]; }
+}
+function jsonNumberField(html, key){
+  const m = html.match(new RegExp(`"${key}"\\s*:\\s*(?:"(\\d+(?:\\.\\d+)?)"|(\\d+(?:\\.\\d+)?))(?=\\s*[,}])`));
+  const value = m ? (m[1] || m[2]) : '';
+  return value && Number(value) > 0 ? value : '';
+}
+function metaContent(doc, name){
+  const el = doc.querySelector(`meta[property="${name}"],meta[name="${name}"]`);
+  return el ? (el.getAttribute('content') || '').trim() : '';
+}
+function absoluteImageUrl(url, base){
+  url = String(url || '').trim();
+  if(!url) return '';
+  if(url.startsWith('//')) return 'https:' + url;
+  try{ return new URL(url, base).href; }catch(e){ return ''; }
+}
+function cleanProductTitle(title, platform){
+  let s = String(title || '').replace(/\s+/g, ' ').trim();
+  if(platform === '京东') s = s.replace(/【图片\s*价格\s*品牌\s*评论】.*$/g, '').replace(/[-_]\s*京东\s*$/g, '');
+  else s = s.replace(/[-_]\s*(淘宝网|淘宝|天猫|tmall).*$/gi, '');
+  return s.trim();
+}
+async function fetchProductDocument(url){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 12000);
+  try{
+    const response = await fetch(url, {signal:controller.signal, credentials:'omit', redirect:'follow'});
+    if(!response.ok) throw new Error(`商品页面返回 HTTP ${response.status}`);
+    return {html:await response.text(), finalUrl:response.url || url};
+  }finally{ clearTimeout(timer); }
+}
+function jdSkuId(...urls){
+  for(const url of urls){
+    const m = String(url || '').match(/(\d{5,})\.html(?:[?#]|$)/);
+    if(m) return m[1];
+    try{
+      const u = new URL(url);
+      const id = u.searchParams.get('skuId') || u.searchParams.get('sku') || u.searchParams.get('wareId');
+      if(id && /^\d+$/.test(id)) return id;
+    }catch(e){}
+  }
+  return '';
+}
+async function fetchJdPrice(skuId){
+  if(!skuId) return '';
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 4500);
+  try{
+    const response = await fetch(`https://p.3.cn/prices/mgets?skuIds=J_${skuId}`, {signal:controller.signal, credentials:'omit'});
+    if(!response.ok) return '';
+    const data = await response.json();
+    const price = Number(data && data[0] && (data[0].p || data[0].op));
+    return price > 0 ? String(price) : '';
+  }catch(e){ return ''; }
+  finally{ clearTimeout(timer); }
+}
+async function parseProductData(html, finalUrl, sourceUrl){
+  const platform = productPlatform(finalUrl || sourceUrl);
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  if(platform !== '京东' && /rgv587_flag|login\.taobao\.com|security-h5-detail|baxia-entry|punish\?/i.test(html)){
+    throw new Error('淘宝/天猫要求登录或验证，未能自动读取');
+  }
+  let name = '', price = '', image = '';
+  if(platform === '京东'){
+    name = jsonTextField(html, 'skuName') || jsonTextField(html, 'wareName');
+    image = jsonTextField(html, 'imageurl') || jsonTextField(html, 'imageUrl') || metaContent(doc, 'og:image');
+    if(!name && !image) throw new Error('京东未返回商品详情，正在尝试其他入口');
+    price = jsonNumberField(html, 'jdPrice') || jsonNumberField(html, 'salePrice');
+    if(!price) price = await fetchJdPrice(jdSkuId(finalUrl, sourceUrl));
+    if(image && !/^(?:https?:)?\/\//i.test(image)) image = 'https://m.360buyimg.com/mobilecms/s750x750_' + image.replace(/^\//, '');
+  }else{
+    name = metaContent(doc, 'og:title') || jsonTextField(html, 'itemTitle') || jsonTextField(html, 'itemName') || jsonTextField(html, 'subject') || jsonTextField(html, 'title') || (doc.querySelector('title') || {}).textContent || '';
+    price = jsonNumberField(html, 'salePrice') || jsonNumberField(html, 'promotionPrice') || jsonNumberField(html, 'reservePrice') || jsonNumberField(html, 'price') || metaContent(doc, 'product:price:amount');
+    image = jsonTextField(html, 'picUrl') || jsonTextField(html, 'pic_url') || metaContent(doc, 'og:image');
+  }
+  name = cleanProductTitle(name, platform);
+  image = absoluteImageUrl(image, finalUrl || sourceUrl);
+  if(price && !(Number(price) > 0)) price = '';
+  if(!name && !price && !image) throw new Error('商品页面未返回可识别的信息');
+  return {platform, name, price:String(price || ''), image};
+}
+async function readProductData(url){
+  const platform = productPlatform(url);
+  const id = jdSkuId(url);
+  const mobileUrl = id ? `https://item.m.jd.com/product/${id}.html` : '';
+  const candidates = platform === '京东' && mobileUrl ? [mobileUrl, url] : [url];
+  let lastError = null;
+  for(const candidate of candidates){
+    try{
+      const {html, finalUrl} = await fetchProductDocument(candidate);
+      const finalId = jdSkuId(finalUrl, candidate, url);
+      const retryUrl = finalId ? `https://item.m.jd.com/product/${finalId}.html` : '';
+      if(platform === '京东' && retryUrl && !candidates.includes(retryUrl) && !jsonTextField(html, 'skuName') && !jsonTextField(html, 'imageurl')){
+        candidates.push(retryUrl);
+        lastError = new Error('京东桌面页未返回详情，已改用移动商品页');
+        continue;
+      }
+      return await parseProductData(html, finalUrl, candidate);
+    }catch(e){ lastError = e; }
+  }
+  throw lastError || new Error('商品信息读取失败');
+}
+async function setProductImageFromUrl(url){
+  let src = url;
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(), 8000);
+  try{
+    const response = await fetch(url, {signal:controller.signal, credentials:'omit'});
+    if(!response.ok) throw new Error('图片下载失败');
+    const blob = await response.blob();
+    if(!blob.type.startsWith('image/')) throw new Error('图片格式不可用');
+    const dataUrl = await compressImage(new File([blob], 'product-image', {type:blob.type}));
+    if(dataUrl) src = dataUrl;
+  }catch(e){ /* 下载受限时保留平台图片地址 */ }
+  finally{ clearTimeout(timer); }
+  form.imgProduct = src;
+  $('previewProduct').innerHTML = `<img src="${esc(src)}" referrerpolicy="no-referrer">`;
+  setHero(src);
+}
+async function importClipboardProduct(){
+  if(!isAdmin() || $('mask').hidden || editingId || !window.isSecureContext || !navigator.clipboard || !navigator.clipboard.readText) return;
+  let text = '';
+  try{ text = await navigator.clipboard.readText(); }catch(e){ return; }
+  const url = findProductLink(text);
+  if(!url || $('mask').hidden || editingId) return;
+  const token = ++productImportToken;
+  const statusEl = $('statusProduct');
+  const platform = productPlatform(url);
+  statusEl.className = 'img-status doing';
+  statusEl.textContent = `正在从${platform}读取商品信息…`;
+  try{
+    const data = await readProductData(url);
+    if(token !== productImportToken || $('mask').hidden || editingId) return;
+    const filled = [];
+    if(data.name){ $('fName').value = data.name; filled.push('名称'); }
+    if(data.price){ $('fPrice').value = data.price; filled.push('价格'); }
+    if(data.image){
+      statusEl.textContent = '已读取商品信息，正在处理商品图片…';
+      await setProductImageFromUrl(data.image);
+      if(token !== productImportToken || $('mask').hidden || editingId) return;
+      filled.push('图片');
+    }
+    statusEl.className = 'img-status done';
+    statusEl.textContent = `已自动填入${filled.join('、')}${data.price ? '，请核对' : '；价格未公开，请手动填写'}`;
+    toast(`已读取${data.platform}商品：${filled.join('、') || '无可用字段'}`);
+  }catch(err){
+    if(token !== productImportToken) return;
+    const msg = err.name === 'AbortError' ? '商品页面读取超时，请手动填写或粘贴截图' : (err.message || '商品信息读取失败');
+    statusEl.className = 'img-status err';
+    statusEl.textContent = msg;
+    toast(msg);
+  }
+}
 
 $('modalClose').addEventListener('click', closeModal);
 $('cancelBtn').addEventListener('click', closeModal);
@@ -9891,7 +10064,7 @@ function applyAuthUI(){
   $('loginBtn').hidden = admin;
   $('adminBox').hidden = !admin;
   $('adminUser').textContent = admin ? `已登录：${esc(getUser())}` : '';
-  $('addBtn').style.display = admin ? '' : 'none';
+  $('addBtn').hidden = !admin;
   $('importBtn').style.display = admin ? '' : 'none';
   $('addCatBtn').style.display = admin ? '' : 'none';
   $('newCat').style.display = admin ? '' : 'none';
@@ -10125,7 +10298,7 @@ $('resetBrand').addEventListener('click', ()=>{ activeBrand = ''; render(); });
 const backTop = $('backTop');
 window.addEventListener('scroll', ()=>{ backTop.hidden = window.scrollY < 240; }, {passive:true});
 backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
-$('addBtn').addEventListener('click', ()=> openModal(null));
+$('addBtn').addEventListener('click', ()=>{ openModal(null); importClipboardProduct(); });
 
 /* ===== 移动端侧栏抽屉 ===== */
 const sidebarEl = $('catList').closest('.sidebar');
