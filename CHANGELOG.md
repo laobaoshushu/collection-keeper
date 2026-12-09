@@ -5,7 +5,7 @@
 ## 记录口径
 
 - **时间**：取自 Git 提交元数据，统一使用北京时间（UTC+8），精确到秒。
-- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 15:38:43 的编辑页名称前缀复制功能。
+- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 17:39:25 的订单来源标签与保存不跳动功能。
 - **提交编号**：短 SHA 可点击，直接跳转到 GitHub 对应提交。
 - **早期提交还原**：对 `Add files via upload` 等无具体标题的提交，额外核对文件变更、物品 ID 和数量后补充说明。
 - **数据同步**：`sync: 评级与评语更新` 单独归类；它们属于用户数据写入，不代表页面功能迭代。
@@ -217,6 +217,8 @@
 | 15:36:04 | 数据同步 | 管理员执行完整物品增删改同步，写入 data/items.json；已验证真实 PAT 写入链路。 | [`a5a248f`](https://github.com/laobaoshushu/collection-keeper/commit/a5a248f4aaf3503bc18eb614bb796aa3351c07d3) |
 | 15:36:06 | 数据同步 | 管理员同步评级、个人评语和删除标记到旧版 data/ratings.json 兼容文件。 | [`f1a05bc`](https://github.com/laobaoshushu/collection-keeper/commit/f1a05bc22188b7cf43d1cd60b76d55ac8aae9aed) |
 | 15:38:43 | 功能 | 管理员打开物品修改时自动复制名称前 10 个 Unicode 字符；访客和新增物品不复制，支持兼容复制与失败提示。 | [`4c8dbe3`](https://github.com/laobaoshushu/collection-keeper/commit/4c8dbe3ee2834b6e385f9f8bf33b02406fb9675b) |
+
+| 17:39:25 | 功能 | 商品卡片新增「淘宝 / 京东 / 其他」订单来源标签（橙、红、灰三色）：存量条目按评语前缀 `[T]`/`[JD]` 自动推断，编辑弹窗新增「订单来源」下拉可改；同时保存后主页面滚动位置保持不变，不再跳回顶部。 | [`fb6d118`](https://github.com/laobaoshushu/collection-keeper/commit/fb6d118) |
 
 ## 后续维护约定
 
