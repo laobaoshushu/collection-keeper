@@ -9462,6 +9462,48 @@ function groupKey(it){
   if(sku) return 'sku|' + b + '|' + sku;
   return norm(it.name) + '|' + b;
 }
+/* 同款识别（商品名带大量营销词、写法不同时仍能认出来）：
+   同品牌 + 规格组合（如 418g×5袋、45×50cm×3卷）互相包含 + 去掉规格后的主名足够相似 */
+function normBrand(s){
+  return (s || '').trim().toLowerCase().replace(/[\s\-—–_·（）()【】\[\]，,。.、/\\:：'"’‘]+/g, '');
+}
+const SPEC_RE = /(\d+(?:\.\d+)?)(g|kg|ml|l|cm|mm|μm|um|只|卷|袋|包|片|张|支|瓶|盒|套|双|粒|抽|寸|入|米|斤|克|升|件|个)/gi;
+function specsOf(name){
+  const out = new Set();
+  for(const m of String(name || '').replace(/[×＊*]/g, 'x').matchAll(SPEC_RE)) out.add(m[1] + m[2].toLowerCase());
+  return out;
+}
+function mainName(name){
+  let t = String(name || '').toLowerCase().replace(/[×＊*]/g, 'x');
+  t = t.replace(SPEC_RE, '');
+  return t.replace(/[\s\-—–_·（）()【】\[\]，,。.、/\\:：'"’‘0-9x]/g, '');
+}
+function bigramSet(s){
+  const out = new Set();
+  for(let i = 0; i < s.length - 1; i++) out.add(s.slice(i, i + 2));
+  return out;
+}
+function coverRatio(A, B){
+  if(!A.size || !B.size) return 0;
+  let hit = 0;
+  for(const x of A) if(B.has(x)) hit++;
+  return hit / A.size;
+}
+function statsOf(it, cache){
+  if(cache.has(it.id)) return cache.get(it.id);
+  const st = { brand: normBrand(it.brand), specs: specsOf(it.name), bg: bigramSet(mainName(it.name)) };
+  cache.set(it.id, st);
+  return st;
+}
+function sameProduct(a, b, cache){
+  const A = statsOf(a, cache), B = statsOf(b, cache);
+  if(!A.brand || A.brand !== B.brand) return false;
+  if(A.specs.size < 2 || B.specs.size < 2) return false;
+  const aInB = [...A.specs].every(x=> B.specs.has(x));
+  const bInA = [...B.specs].every(x=> A.specs.has(x));
+  if(!aInB && !bInA) return false;
+  return Math.max(coverRatio(A.bg, B.bg), coverRatio(B.bg, A.bg)) >= 0.6;
+}
 // 返回 >0 表示 a 比 b 新（日期兜底 updatedAt）
 function byDateDesc(a, b){
   const d = (a.purchaseDate || '').localeCompare(b.purchaseDate || '');
@@ -9479,15 +9521,37 @@ function diffName(a, b){
 // 在筛选结果上聚合：每组取最新一条为主条目，其余收入 history
 function buildGroups(){
   const list = filteredItems();
+  const cache = new Map();
   const map = new Map();
+  const byBrand = new Map();   // 同品牌已有组，用于同款相似合并
+  const groups = [];
+  const absorb = (g, it)=>{
+    if(byDateDesc(it, g.main) > 0){ g.history.push(g.main); g.main = it; }
+    else g.history.push(it);
+  };
   for(const it of list){
     const k = groupKey(it);
     let g = map.get(k);
-    if(!g){ map.set(k, { main: it, history: [] }); continue; }
-    if(byDateDesc(it, g.main) > 0){ g.history.push(g.main); g.main = it; }
-    else g.history.push(it);
+    if(g){ absorb(g, it); continue; }
+    const st = statsOf(it, cache);
+    if(st.brand && st.specs.size >= 2){
+      for(const cg of (byBrand.get(st.brand) || [])){
+        if(sameProduct(it, cg.main, cache)){ g = cg; break; }
+      }
+    }
+    if(!g){
+      g = { main: it, history: [] };
+      groups.push(g);
+      if(st.brand){
+        if(!byBrand.has(st.brand)) byBrand.set(st.brand, []);
+        byBrand.get(st.brand).push(g);
+      }
+      map.set(k, g);
+      continue;
+    }
+    map.set(k, g);
+    absorb(g, it);
   }
-  const groups = [...map.values()];
   groups.forEach(g=> g.history.sort((a, b)=> byDateDesc(b, a)));
   groups.sort((a, b)=> byDateDesc(b.main, a.main));
   return groups;
