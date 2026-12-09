@@ -9720,6 +9720,34 @@ function resetForm(){
   renderRate(); fillCategorySelect();
 }
 
+function legacyCopyText(text){
+  const active = document.activeElement;
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.setAttribute('readonly', '');
+  box.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;pointer-events:none';
+  document.body.appendChild(box);
+  box.focus(); box.select(); box.setSelectionRange(0, box.value.length);
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){}
+  box.remove();
+  if(active && typeof active.focus === 'function') active.focus({preventScroll:true});
+  return ok;
+}
+async function copyItemNamePrefix(name){
+  const text = Array.from(name || '').slice(0, 10).join('');
+  if(!text) return;
+  let copied = false;
+  try{
+    if(!navigator.clipboard?.writeText) throw new Error('clipboard unavailable');
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  }catch(e){
+    copied = legacyCopyText(text);
+  }
+  toast(copied ? '已复制物品名称前 10 个字符' : '浏览器未允许自动复制，请手动复制物品名称');
+}
+
 function openModal(id){
   productImportToken++;
   if(!id && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
@@ -9747,6 +9775,7 @@ function openModal(id){
     $('modalTitle').textContent = '添加收藏';
   }
   $('mask').hidden = false;
+  if(it && admin) copyItemNamePrefix(it.name);
 }
 
 function closeModal(){ productImportToken++; $('mask').hidden = true; }
