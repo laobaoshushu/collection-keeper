@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:35:54.305Z",
+  "updatedAt": "2026-12-09T10:37:23.194Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -4459,33 +4459,26 @@
     },
     "seed_new_352": {
       "id": "seed_new_352",
-      "category": "图书文具",
-      "name": "红星照耀中国和红岩正版原著八年级上册必读正版的课外书完整版无删减8上初二阅读名著配套人教版书籍人民文学中国青年教育出",
-      "brand": "",
-      "price": 18.8,
-      "purchaseDate": "2025-07-03",
-      "rating": 0,
-      "comment": "[T] 店铺：乐乐趣图书专营店；规格：【配套人教版】经典常谈 送考点；订单号 4612471128714835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2025-07-03",
-      "updatedAt": "2025-07-03"
+      "deleted": true,
+      "updatedAt": 1796812579519
     },
     "seed_new_353": {
       "id": "seed_new_353",
-      "category": "图书文具",
       "name": "联想 ThinkPad T系列 i5 T470S笔记本电脑商务办公游戏超薄",
       "brand": "",
       "price": 1356.05,
       "purchaseDate": "2025-06-15",
-      "rating": 0,
+      "expiryDate": "2026-06-15",
+      "status": "全新",
+      "category": "数码电子",
+      "source": "淘宝",
+      "rating": 3,
       "comment": "[T] 店铺：精品笔记本电脑；规格：T470S I5 7代;512G固态硬盘;20GB；订单号 4387775690853835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "东西一般，重在性价比，二手买来的，能用就行",
+      "imgProduct": null,
+      "imgCover": null,
       "createdAt": "2025-06-15",
-      "updatedAt": "2025-06-15"
+      "updatedAt": 1796812613505
     },
     "seed_new_354": {
       "id": "seed_new_354",
