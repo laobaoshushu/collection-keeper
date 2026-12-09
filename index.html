@@ -114,6 +114,11 @@
   .btn-ghost:hover{background:var(--bg)}
 
   .stat-line{font-size:13px;color:var(--ink-3);margin-bottom:16px}
+  .filter-chip{font:inherit;font-size:12px;color:var(--brand);background:var(--brand-soft);border:none;border-radius:999px;padding:2px 10px;margin-left:6px;cursor:pointer}
+  .filter-chip:hover{background:#e3e9ff}
+  .tag-click{cursor:pointer}
+  .tag-click:hover{filter:brightness(.96);box-shadow:0 0 0 1px currentColor inset}
+  .tag-on{box-shadow:0 0 0 2px var(--brand);font-weight:600}
 
   /* ===== 卡片网格 ===== */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
@@ -9273,6 +9278,8 @@ let cats = [...DEFAULT_CATS];
 let activeCat = '全部';
 let activeBrand = '';
 let activeRating = 0;
+let activeSource = '';   // 卡片来源标签：淘宝 / 京东 / 其他
+let activeStatus = '';   // 卡片状态标签：全新 / 使用 / 已用
 let keyword = '';
 let editingId = null;
 let productImportToken = 0;
@@ -9433,6 +9440,8 @@ function filteredItems(){
       if(bk !== activeBrand) return false;
     }
     if(activeRating && (it.rating || 0) !== activeRating) return false;
+    if(activeSource && inferSource(it) !== activeSource) return false;
+    if(activeStatus && (it.status || '未填') !== activeStatus) return false;
     if(keyword){
       const hay = `${it.name} ${it.brand} ${it.comment} ${it.myNote || ''}`.toLowerCase();
       if(!hay.includes(keyword.toLowerCase())) return false;
@@ -9573,7 +9582,7 @@ function inferSource(it){
 function srcHtml(it){
   const s = inferSource(it);
   const cls = s === '淘宝' ? 'src-taobao' : (s === '京东' ? 'src-jd' : 'src-other');
-  return `<span class="card-src ${cls}">${s}</span>`;
+  return `<span class="card-src tag-click ${cls}${activeSource === s ? ' tag-on' : ''}" data-src-tag="${esc(s)}" title="点击筛选「${s}」来源的物品">${s}</span>`;
 }
 
 function cardHtml(g, stMap, today, coverHtml){
@@ -9605,8 +9614,8 @@ function cardHtml(g, stMap, today, coverHtml){
       </div>
       <div class="card-cover">${coverHtml(it)}</div>
       <div class="card-body">
-        <span class="card-cat">${esc(it.category || '未分类')}</span>${srcHtml(it)}
-        ${it.status ? `<span class="card-status ${stMap[it.status]||''}">${esc(it.status)}</span>` : ''}
+        <span class="card-cat tag-click${activeCat !== '全部' && activeCat === it.category ? ' tag-on' : ''}"${it.category ? ` data-cat-tag="${esc(it.category)}" title="点击筛选「${esc(it.category)}」分类的物品"` : ''}>${esc(it.category || '未分类')}</span>${srcHtml(it)}
+        ${it.status ? `<span class="card-status tag-click ${stMap[it.status]||''}${activeStatus === it.status ? ' tag-on' : ''}" data-status-tag="${esc(it.status)}" title="点击筛选「${esc(it.status)}」状态的物品">${esc(it.status)}</span>` : ''}
         <div class="card-name">${esc(it.name)}</div>
         <div class="card-brand">${esc(it.brand || '—')}</div>
         <div class="card-meta">
@@ -9623,10 +9632,23 @@ function cardHtml(g, stMap, today, coverHtml){
 
 let renderToken = 0;
 let keepScrollOnce = false;
+/* 当前筛选条件的回显标签，点一下即清除该项 */
+function filterChips(){
+  const c = [];
+  if(activeCat !== '全部') c.push(['cat', '分类：' + activeCat]);
+  if(activeBrand) c.push(['brand', '品牌：' + activeBrand]);
+  if(activeRating) c.push(['rate', '星级：' + activeRating + ' 星']);
+  if(activeSource) c.push(['src', '来源：' + activeSource]);
+  if(activeStatus) c.push(['status', '状态：' + activeStatus]);
+  if(keyword) c.push(['kw', '搜索：' + keyword]);
+  if(!c.length) return '';
+  return ' · ' + c.map(x=>`<button type="button" class="filter-chip" data-clear="${x[0]}" title="清除该筛选">${esc(x[1])} <span aria-hidden="true">✕</span></button>`).join('');
+}
 function renderGrid(){
   const list = filteredItems();
   const groups = buildGroups();
-  $('statLine').textContent = `共 ${list.length} 件收藏 · ${groups.length} 个商品`;
+  $('statLine').innerHTML = `共 ${list.length} 件收藏 · ${groups.length} 个商品` + filterChips();
+
   const grid = $('grid');
   const stMap = {'全新':'st-new','使用':'st-use','已用':'st-done'};
   const today = fmtDate(new Date());
@@ -9672,11 +9694,38 @@ $('grid').addEventListener('click', e=>{
   }
   const hist = e.target.closest('.history-item');
   if(hist){ openModal(hist.dataset.hid); return; }
+  /* 卡片上的分类 / 来源 / 状态标签：点一下按该标签筛选，再点一下取消 */
+  const tag = e.target.closest('[data-cat-tag],[data-src-tag],[data-status-tag]');
+  if(tag){
+    if(tag.dataset.catTag !== undefined){
+      activeCat = activeCat === tag.dataset.catTag ? '全部' : tag.dataset.catTag;
+    }else if(tag.dataset.srcTag !== undefined){
+      activeSource = activeSource === tag.dataset.srcTag ? '' : tag.dataset.srcTag;
+    }else{
+      activeStatus = activeStatus === tag.dataset.statusTag ? '' : tag.dataset.statusTag;
+    }
+    render();
+    return;
+  }
   const card = e.target.closest('.card');
   if(card) openModal(card.dataset.mainid);
 });
 
 function render(){ renderCats(); renderBrands(); renderRatings(); renderGrid(); }
+
+/* 统计行里的筛选标签：点击清除对应条件 */
+$('statLine').addEventListener('click', e=>{
+  const b = e.target.closest('[data-clear]');
+  if(!b) return;
+  const k = b.dataset.clear;
+  if(k === 'cat') activeCat = '全部';
+  else if(k === 'brand') activeBrand = '';
+  else if(k === 'rate') activeRating = 0;
+  else if(k === 'src') activeSource = '';
+  else if(k === 'status') activeStatus = '';
+  else if(k === 'kw'){ keyword = ''; const si = $('searchInput'); if(si) si.value = ''; syncClearBtn(); }
+  render();
+});
 
 /* ============================================================
  * 分类管理
