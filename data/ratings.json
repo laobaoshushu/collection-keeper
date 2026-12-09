@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:44:49.550Z",
+  "updatedAt": "2026-12-09T08:51:00.579Z",
   "entries": {
     "seed_new_134": {
       "rating": 3,
@@ -13,6 +13,14 @@
     "seed_new_222": {
       "rating": 3,
       "myNote": ""
+    },
+    "seed_new_282": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_new_315": {
+      "rating": 1,
+      "myNote": "太沉了，没啥用"
     },
     "seed_new_164": {
       "rating": 3,
@@ -414,9 +422,25 @@
       "rating": 3,
       "myNote": "鞋底偏硬，不太适合跑步，日常穿着可以。"
     },
+    "seed_new_359": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_407": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_490": {
+      "rating": 4,
+      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
+    },
     "seed_new_516": {
       "rating": 4,
       "myNote": "高品质衬衣。"
+    },
+    "seed_new_624": {
+      "rating": 5,
+      "myNote": "已退役"
     },
     "seed_new_002": {
       "deleted": true
@@ -512,6 +536,12 @@
       "deleted": true
     },
     "seed_292": {
+      "deleted": true
+    },
+    "seed_jd_049": {
+      "deleted": true
+    },
+    "seed_new_411": {
       "deleted": true
     }
   }
