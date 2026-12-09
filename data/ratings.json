@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:52:08.567Z",
+  "updatedAt": "2026-12-09T03:55:15.512Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -174,6 +174,14 @@
       "rating": 4,
       "myNote": "很适合做明信片的纸。"
     },
+    "seed_new_021": {
+      "rating": 4,
+      "myNote": "口感丰富，做工精良，果香浓厚，值得推荐！"
+    },
+    "seed_new_022": {
+      "rating": 4,
+      "myNote": ""
+    },
     "seed_new_027": {
       "rating": 3,
       "myNote": "很实用，解决了蒸东西的痛点。"
@@ -329,6 +337,12 @@
       "deleted": true
     },
     "seed_new_010": {
+      "deleted": true
+    },
+    "seed_new_025": {
+      "deleted": true
+    },
+    "seed_new_026": {
       "deleted": true
     }
   }
