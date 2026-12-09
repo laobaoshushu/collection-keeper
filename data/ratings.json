@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T05:07:29.431Z",
+  "updatedAt": "2026-12-09T06:13:44.355Z",
   "entries": {
-    "it_mxfnvgsycqznn": {
-      "rating": 4,
-      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
-    },
     "seed_195": {
       "rating": 3,
       "myNote": ""
+    },
+    "it_mxfnvgsycqznn": {
+      "rating": 4,
+      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
     },
     "seed_197": {
       "rating": 4,
@@ -50,6 +50,10 @@
       "rating": 2,
       "myNote": "看起来很专业，容量太小。"
     },
+    "seed_221": {
+      "rating": 2,
+      "myNote": ""
+    },
     "seed_217": {
       "rating": 3,
       "myNote": "东西不错，适配九孔B5活页纸"
@@ -57,10 +61,6 @@
     "seed_219": {
       "rating": 3,
       "myNote": "质感很好，就是太软了，不太实用。"
-    },
-    "seed_221": {
-      "rating": 2,
-      "myNote": ""
     },
     "seed_223": {
       "rating": 4,
@@ -110,13 +110,13 @@
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
     },
-    "seed_290": {
-      "rating": 2,
-      "myNote": ""
-    },
     "seed_294": {
       "rating": 3,
       "myNote": "日历看起来不错"
+    },
+    "seed_290": {
+      "rating": 2,
+      "myNote": ""
     },
     "seed_304": {
       "rating": 4,
@@ -182,17 +182,17 @@
       "rating": 2,
       "myNote": "太大了，不实用。"
     },
-    "seed_370": {
+    "seed_373": {
       "rating": 3,
-      "myNote": "挺实用的"
+      "myNote": "品质不错，迪卡侬太省钱，连口袋都要算。"
     },
     "seed_372": {
       "rating": 3,
       "myNote": "品质很好"
     },
-    "seed_373": {
+    "seed_370": {
       "rating": 3,
-      "myNote": "品质不错，迪卡侬太省钱，连口袋都要算。"
+      "myNote": "挺实用的"
     },
     "seed_375": {
       "rating": 3,
@@ -346,13 +346,17 @@
       "rating": 4,
       "myNote": "高品质衬衣。"
     },
-    "seed_new_527": {
+    "seed_new_602": {
       "rating": 3,
-      "myNote": "永久了还是会发硬"
+      "myNote": "反复复购"
     },
     "seed_new_528": {
       "rating": 3,
       "myNote": "反复复购"
+    },
+    "seed_new_527": {
+      "rating": 3,
+      "myNote": "永久了还是会发硬"
     },
     "seed_new_537": {
       "rating": 3,
@@ -361,10 +365,6 @@
     "seed_new_601": {
       "rating": 3,
       "myNote": "壶型不错，出水流畅"
-    },
-    "seed_new_602": {
-      "rating": 3,
-      "myNote": "反复复购"
     },
     "seed_new_606": {
       "rating": 3,
