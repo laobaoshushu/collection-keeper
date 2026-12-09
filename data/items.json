@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:44:37.186Z",
+  "updatedAt": "2026-12-09T08:50:57.960Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -2346,18 +2346,8 @@
     },
     "seed_jd_049": {
       "id": "seed_jd_049",
-      "category": "数码电子",
-      "name": "适用GARMIN佳明Forerunner965/265运动表带FR955/255编织尼龙venu 【编织卡扣】红色 佳明Forerunner255/745/955",
-      "brand": "系靓仔数码官方旗舰店",
-      "price": 13.79,
-      "purchaseDate": "2026-02-05",
-      "rating": 0,
-      "comment": "[JD] 系靓仔数码官方旗舰店；数量 1；订单号 3400433001501537。",
-      "imgProduct": null,
-      "imgOrder": null,
-      "imgCover": null,
-      "createdAt": "2026-02-05",
-      "updatedAt": "2026-02-05"
+      "deleted": true,
+      "updatedAt": 1796806227026
     },
     "seed_jd_050": {
       "id": "seed_jd_050",
@@ -3402,18 +3392,20 @@
     },
     "seed_new_282": {
       "id": "seed_new_282",
-      "category": "收藏爱好",
       "name": "沉墨纸品明信片来图定制打印珠光满天星卡片镭射照片印刷售后定做",
       "brand": "",
       "price": 21.72,
       "purchaseDate": "2026-04-12",
-      "rating": 0,
+      "expiryDate": "2027-04-12",
+      "status": "使用",
+      "category": "收藏爱好",
+      "rating": 4,
       "comment": "[T] 店铺：沉墨纸品工作室；规格：经典白卡自定双面；订单号 4502263287093006732。",
+      "myNote": "品质不错",
       "imgProduct": "index_img/seed_new_282_822a1cd8f5ec.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_282_822a1cd8f5ec.jpg",
       "createdAt": "2026-04-12",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796805897932
     },
     "seed_new_287": {
       "id": "seed_new_287",
@@ -3777,18 +3769,20 @@
     },
     "seed_new_315": {
       "id": "seed_new_315",
-      "category": "数码电子",
       "name": "适用Garmin佳明Forerunner245/265/645手表255编织表带venu2plus男女venusq2",
       "brand": "",
       "price": 35.08,
       "purchaseDate": "2026-02-01",
-      "rating": 0,
+      "expiryDate": "2027-02-01",
+      "status": "已用",
+      "category": "数码电子",
+      "rating": 1,
       "comment": "[T] 店铺：海纳百通智绘创趣专卖店；规格：适用：Forerunner255/265;中国红【米兰磁吸钢带】；订单号 5048098167361835906。",
+      "myNote": "太沉了，没啥用",
       "imgProduct": "index_img/seed_new_315_775d3572bece.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_315_775d3572bece.jpg",
       "createdAt": "2026-02-01",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796806000809
     },
     "seed_new_316": {
       "id": "seed_new_316",
@@ -4437,18 +4431,20 @@
     },
     "seed_new_359": {
       "id": "seed_new_359",
-      "category": "数码电子",
       "name": "适用Garmin佳明运动手表充电器FENIX系列飞耐时945/245充电线instinct本能swin2快充Acti",
       "brand": "",
       "price": 6.58,
       "purchaseDate": "2025-05-21",
-      "rating": 0,
+      "expiryDate": "2026-05-21",
+      "status": "全新",
+      "category": "数码电子",
+      "rating": 3,
       "comment": "[T] 店铺：官方国货甄选；规格：直插版充电线；订单号 4349317752594835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "",
+      "imgProduct": "index_img/seed_new_359_27537e60416e.jpg",
+      "imgCover": "index_img/seed_new_359_27537e60416e.jpg",
       "createdAt": "2025-05-21",
-      "updatedAt": "2025-05-21"
+      "updatedAt": 1796806254567
     },
     "seed_new_360": {
       "id": "seed_new_360",
@@ -5067,18 +5063,20 @@
     },
     "seed_new_407": {
       "id": "seed_new_407",
-      "category": "数码电子",
       "name": "适用于佳明手表充电器Fenix5充电线TypeC转接头5S plus/245/935本能502Garmin飞耐时6X",
       "brand": "",
       "price": 17.6,
       "purchaseDate": "2024-07-11",
-      "rating": 0,
+      "expiryDate": "2025-07-11",
+      "status": "全新",
+      "category": "数码电子",
+      "rating": 4,
       "comment": "[T] 店铺：德洛仕旗舰店；规格：其他;立体弯款【Type-C母口】；订单号 3963638701854835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "",
+      "imgProduct": "index_img/seed_new_407_c93181218979.jpg",
+      "imgCover": "index_img/seed_new_407_c93181218979.jpg",
       "createdAt": "2024-07-11",
-      "updatedAt": "2024-07-11"
+      "updatedAt": 1796806251958
     },
     "seed_new_408": {
       "id": "seed_new_408",
@@ -5127,18 +5125,8 @@
     },
     "seed_new_411": {
       "id": "seed_new_411",
-      "category": "数码电子",
-      "name": "GARMIN佳明手表维修屏幕按键电池充电后盖GPS蓝牙主板防水心率",
-      "brand": "",
-      "price": 300,
-      "purchaseDate": "2024-06-30",
-      "rating": 0,
-      "comment": "[T] 店铺：Silent Lab；订单号 3951282135715835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2024-06-30",
-      "updatedAt": "2024-06-30"
+      "deleted": true,
+      "updatedAt": 1796806240466
     },
     "seed_new_412": {
       "id": "seed_new_412",
@@ -6147,18 +6135,20 @@
     },
     "seed_new_490": {
       "id": "seed_new_490",
-      "category": "数码电子",
       "name": "适用garmin佳明手表充电线Type-C母转手表接口转接头运动手表充电器本能fenix5/6/6X/6S 235L",
       "brand": "",
       "price": 53.6,
       "purchaseDate": "2023-08-19",
-      "rating": 0,
+      "expiryDate": "2024-08-19",
+      "status": "全新",
+      "category": "数码电子",
+      "rating": 4,
       "comment": "[T] 店铺：宝意数码专营店；规格：其他;佳明手表转接头【Type-C接口】黑色2个装；订单号 3482786952692835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。",
+      "imgProduct": "index_img/seed_new_490_9aa12beafec9.jpg",
+      "imgCover": "index_img/seed_new_490_9aa12beafec9.jpg",
       "createdAt": "2023-08-19",
-      "updatedAt": "2023-08-19"
+      "updatedAt": 1796806249295
     },
     "seed_new_491": {
       "id": "seed_new_491",
@@ -8241,19 +8231,20 @@
     },
     "seed_new_624": {
       "id": "seed_new_624",
-      "category": "数码电子",
       "name": "Garmin Forerunner 45 光电心率GPS跑步手表",
       "brand": "Garmin",
       "price": 1480,
       "purchaseDate": "2020-05-20",
       "expiryDate": "2021-05-20",
-      "status": "使用",
-      "rating": 0,
+      "status": "已用",
+      "category": "数码电子",
+      "rating": 5,
       "comment": "房间：办公室；规格：保修到期2021-05-19；保质期到期2023-05-19；马拉松多功能；已拥有 2383 天；状态：停用/归档；标签：手表,通信",
+      "myNote": "已退役",
       "imgProduct": "index_img/seed_new_624_p.jpg",
       "imgCover": "index_img/seed_new_624_c.jpg",
       "createdAt": "2020-05-20",
-      "updatedAt": "2020-05-20"
+      "updatedAt": 1796805966477
     },
     "seed_new_625": {
       "id": "seed_new_625",
