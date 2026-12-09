@@ -270,7 +270,7 @@
       <div id="adminBox" hidden>
         <div class="admin-row">
           <div class="admin-user" id="adminUser"></div>
-          <button id="syncBtn" title="同步评级到 GitHub" aria-label="同步评级到 GitHub">
+          <button id="syncBtn" title="同步评级和更新图片到 GitHub" aria-label="同步评级和更新图片到 GitHub">
             <svg class="ic-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 4 22 9.5 16.5 9.5"/><polyline points="2 19.5 2 14 7.5 14"/><path d="M4.2 9a9 9 0 0 1 14.6-3.2L22 9.5"/><path d="M2 14l3.6 3.8A9 9 0 0 0 19.8 15"/></svg>
             <svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
           </button>
@@ -9993,6 +9993,8 @@ $('saveBtn').addEventListener('click', async ()=>{
   const name = $('fName').value.trim();
   if(!name){ toast('请填写物品名称'); return; }
   const old = editingId ? items.find(x=> x.id === editingId) : null;
+  const oldImage = old ? (old.imgProduct || null) : null;
+  const imageChanged = form.imgProduct !== oldImage;
   const record = {
     id: editingId || uid(),
     name,
@@ -10006,15 +10008,16 @@ $('saveBtn').addEventListener('click', async ()=>{
     comment: old ? (old.comment || '') : '',
     myNote: $('fComment').value.trim(),
     imgProduct: form.imgProduct,
-    imgCover: old ? (old.imgCover || null) : null,
+    imgCover: imageChanged ? form.imgProduct : (old ? (old.imgCover || null) : null),
     createdAt: old ? (old.createdAt || new Date().toISOString().slice(0,10)) : new Date().toISOString().slice(0,10),
     updatedAt: Date.now()
   };
   await dbPut(record);
+  if(imageChanged) markImageDirty(record.id);
   const idx = items.findIndex(i=> i.id === record.id);
   if(idx >= 0) items[idx] = record; else items.unshift(record);
   persist(); render(); closeModal();
-  toast(editingId ? '已更新' : '已加入收藏');
+  toast((editingId ? '已更新' : '已加入收藏') + (imageChanged ? '；图片待同步' : ''));
 });
 
 /* 删除墓碑：记录被删条目，防止 init 从种子补回，并随评级一起同步到云端 */
@@ -10054,8 +10057,10 @@ function persist(){
  * ============================================================ */
 const REPO = 'laobaoshushu/collection-keeper';
 const RATINGS_PATH = 'data/ratings.json';
+const IMAGES_PATH = 'data/images.json';
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 const API_BASE = `https://api.github.com/repos/${REPO}/contents/${RATINGS_PATH}`;
+const IMAGES_API_BASE = `https://api.github.com/repos/${REPO}/contents/${IMAGES_PATH}`;
 
 const getToken = ()=> localStorage.getItem('ck_token') || '';
 const getUser  = ()=> localStorage.getItem('ck_user') || '';
@@ -10087,6 +10092,137 @@ function logout(){
   localStorage.removeItem('ck_token');
   localStorage.removeItem('ck_user');
   applyAuthUI(); render(); toast('已退出登录，当前为只读浏览');
+}
+
+/* 图片增量同步：只处理本机此后主动新增/更换的图片，不扫描、重传历史 Base64 图库。 */
+const IMAGE_DIRTY_KEY = 'ck_image_dirty';
+function getImageDirtySet(){
+  try{ return new Set(JSON.parse(localStorage.getItem(IMAGE_DIRTY_KEY) || '[]').map(String)); }catch(e){ return new Set(); }
+}
+function saveImageDirtySet(set){
+  try{ localStorage.setItem(IMAGE_DIRTY_KEY, JSON.stringify([...set])); }catch(e){}
+}
+function markImageDirty(id){
+  const s = getImageDirtySet(); s.add(String(id)); saveImageDirtySet(s);
+}
+function clearImageDirty(ids){
+  const s = getImageDirtySet();
+  for(const id of ids) s.delete(String(id));
+  saveImageDirtySet(s);
+}
+function githubHeaders(json){
+  return {
+    Authorization:`Bearer ${getToken()}`,
+    Accept:'application/vnd.github+json',
+    ...(json ? {'Content-Type':'application/json'} : {})
+  };
+}
+function decodeBase64Utf8(content){
+  const bytes = Uint8Array.from(atob(String(content || '').replace(/\n/g, '')), c=> c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function encodeBase64Utf8(text){
+  return btoa(unescape(encodeURIComponent(text)));
+}
+async function imageDataHash(base64){
+  if(!window.crypto?.subtle) return Date.now().toString(36);
+  const bytes = Uint8Array.from(atob(base64), c=> c.charCodeAt(0));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(b=> b.toString(16).padStart(2, '0')).join('').slice(0, 12);
+}
+async function uploadImageToGitHub(id, dataUrl){
+  const match = /^data:(image\/(?:jpeg|png|webp|gif));base64,(.+)$/i.exec(dataUrl || '');
+  if(!match) throw new Error('图片格式不受支持');
+  const ext = ({'image/jpeg':'jpg', 'image/png':'png', 'image/webp':'webp', 'image/gif':'gif'})[match[1].toLowerCase()];
+  const safeId = String(id).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 90) || 'item';
+  const hash = await imageDataHash(match[2]);
+  const path = `index_img/${safeId}_${hash}.${ext}`;
+  const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
+  const exists = await fetch(api, {headers:githubHeaders(false)});
+  if(exists.ok) return path; // 内容哈希相同，仓库已有此图，无需重复提交。
+  if(exists.status !== 404) throw new Error(`读取图片状态失败 HTTP ${exists.status}`);
+  const r = await fetch(api, {
+    method:'PUT', headers:githubHeaders(true),
+    body:JSON.stringify({message:`sync: 更新物品图片 ${safeId}`, content:match[2]})
+  });
+  if(!r.ok) throw new Error(`上传图片失败 HTTP ${r.status}`);
+  return path;
+}
+async function syncImages(){
+  const dirty = [...getImageDirtySet()];
+  if(!dirty.length) return 0;
+  let remote = {version:1, entries:{}};
+  let manifestSha;
+  const g = await fetch(IMAGES_API_BASE, {headers:githubHeaders(false)});
+  if(g.ok){
+    const gj = await g.json();
+    manifestSha = gj.sha;
+    remote = JSON.parse(decodeBase64Utf8(gj.content));
+  }else if(g.status !== 404){
+    throw new Error(`读取图片清单失败 HTTP ${g.status}`);
+  }
+  const entries = remote.entries && typeof remote.entries === 'object' ? remote.entries : {};
+  const finished = [];
+  let manifestChanged = false;
+  let synced = 0;
+  for(const id of dirty){
+    const it = items.find(x=> String(x.id) === id);
+    if(!it){
+      if(entries[id]){ delete entries[id]; manifestChanged = true; }
+      finished.push(id);
+      continue;
+    }
+    if(String(it.imgProduct || '').startsWith('data:image/')){
+      const oldSource = it.imgProduct;
+      const path = await uploadImageToGitHub(id, oldSource);
+      it.imgProduct = path;
+      if(!it.imgCover || it.imgCover === oldSource || String(it.imgCover).startsWith('data:image/')) it.imgCover = path;
+      it.updatedAt = Date.now();
+      await dbPut(it);
+    }
+    const next = {
+      imgProduct:it.imgProduct || '',
+      imgCover:it.imgCover || it.imgProduct || '',
+      updatedAt:new Date().toISOString()
+    };
+    if(JSON.stringify(entries[id]) !== JSON.stringify(next)){ entries[id] = next; manifestChanged = true; }
+    finished.push(id);
+    synced++;
+  }
+  if(manifestChanged){
+    const body = {version:1, updatedAt:new Date().toISOString(), entries};
+    const r = await fetch(IMAGES_API_BASE, {
+      method:'PUT', headers:githubHeaders(true),
+      body:JSON.stringify({
+        message:'sync: 更新物品图片清单',
+        content:encodeBase64Utf8(JSON.stringify(body, null, 2)),
+        ...(manifestSha ? {sha:manifestSha} : {})
+      })
+    });
+    if(!r.ok) throw new Error(`更新图片清单失败 HTTP ${r.status}`);
+  }
+  clearImageDirty(finished);
+  return synced;
+}
+async function pullImages(){
+  try{
+    const r = await fetch(`${RAW_BASE}/${IMAGES_PATH}?t=${Date.now()}`);
+    if(r.status === 404 || !r.ok) return;
+    const data = await r.json();
+    const entries = data.entries || {};
+    const dirty = getImageDirtySet();
+    let changed = 0;
+    for(const it of items){
+      if(dirty.has(String(it.id))) continue; // 本地新图尚未推送时，不用云端旧图覆盖。
+      const e = entries[it.id];
+      if(!e) continue;
+      let touch = false;
+      if(e.imgProduct != null && (it.imgProduct || '') !== e.imgProduct){ it.imgProduct = e.imgProduct || null; touch = true; }
+      if(e.imgCover != null && (it.imgCover || '') !== e.imgCover){ it.imgCover = e.imgCover || null; touch = true; }
+      if(touch){ it.updatedAt = Date.now(); await dbPut(it); changed++; }
+    }
+    if(changed) render();
+  }catch(err){ /* 离线或清单不存在不影响本地图片 */ }
 }
 
 // 拉取云端评级/评语，合并进本地条目（不覆盖基线清单字段）
@@ -10131,9 +10267,15 @@ async function pushRatings(){
   btn.title = '正在同步…';
   const fail = msg => {
     btn.classList.remove('syncing','done');
-    btn.title = '同步评级到 GitHub';
+    btn.title = '同步评级和更新图片到 GitHub';
     toast(msg);
   };
+  let imageCount = 0;
+  try{
+    imageCount = await syncImages();
+  }catch(err){
+    return fail('图片同步失败：' + (err.message || '网络异常'));
+  }
   const entries = {};
   for(const it of items){
     const rating = Number(it.rating) || 0;
@@ -10164,9 +10306,9 @@ async function pushRatings(){
   btn.title = '已同步';
   syncDoneTimer = setTimeout(()=>{
     btn.classList.remove('done');
-    btn.title = '同步评级到 GitHub';
+    btn.title = '同步评级和更新图片到 GitHub';
   }, 2600);
-  toast('已同步到 GitHub');
+  toast(imageCount ? `已同步到 GitHub，更新 ${imageCount} 张图片` : '已同步到 GitHub');
 }
 
 $('exportBtn').addEventListener('click', ()=>{
@@ -10347,8 +10489,8 @@ window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar
   fillCategorySelect();
   applyAuthUI();
   render();
-  // 云端评级不阻塞首屏，等页面渲染完再拉
-  setTimeout(()=>{ pullRatings(); }, 1200);
+  // 云端评级与更新图片不阻塞首屏，等页面渲染完再按顺序拉取
+  setTimeout(async()=>{ await pullRatings(); await pullImages(); }, 1200);
 })();
 </script>
 </body>
