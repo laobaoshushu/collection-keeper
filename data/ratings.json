@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T09:22:41.423Z",
+  "updatedAt": "2026-12-09T09:26:51.329Z",
   "entries": {
     "seed_new_134": {
       "rating": 3,
@@ -17,6 +17,10 @@
     "seed_new_282": {
       "rating": 4,
       "myNote": "品质不错"
+    },
+    "seed_new_298": {
+      "rating": 3,
+      "myNote": "品质挺好的"
     },
     "seed_new_315": {
       "rating": 1,
@@ -566,6 +570,9 @@
       "deleted": true
     },
     "seed_new_411": {
+      "deleted": true
+    },
+    "seed_new_290": {
       "deleted": true
     }
   }
