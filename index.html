@@ -164,6 +164,7 @@
   .history-date{font-size:12px;color:var(--ink);font-weight:600}
   .history-price{font-size:12px;color:var(--ink-3);margin-top:2px}
   .history-comment{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .history-name{display:block;margin-top:2px;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .history-del{flex:none;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:var(--shadow);color:var(--ink-3);font-size:12px;cursor:pointer}
   .history-del:hover{color:var(--danger)}
 
@@ -9440,16 +9441,31 @@ function filteredItems(){
   });
 }
 
-/* 复购分组：规范化名称 + 品牌作为同一产品的匹配键 */
+/* 复购分组：同品牌同货号优先（同款不同色/码折叠为一条）；否则规范化名称 + 品牌 */
+function skuOf(name){
+  const m = (name || '').match(/(?:^|\D)(\d{6,8})(?!\d)/);
+  return m ? m[1] : '';
+}
 function groupKey(it){
   const norm = s=> (s || '').trim().toLowerCase().replace(/[\s\-—–_·（）()【】\[\]，,。.、/\\:：'"’‘]+/g, '');
-  return norm(it.name) + '|' + norm(it.brand);
+  const b = norm(it.brand);
+  const sku = b ? skuOf(it.name) : '';
+  if(sku) return 'sku|' + b + '|' + sku;
+  return norm(it.name) + '|' + b;
 }
 // 返回 >0 表示 a 比 b 新（日期兜底 updatedAt）
 function byDateDesc(a, b){
   const d = (a.purchaseDate || '').localeCompare(b.purchaseDate || '');
   if(d !== 0) return d;
   return (a.updatedAt || 0) - (b.updatedAt || 0);
+}
+/* 历史条目的名称差异：去掉与主条目的公共前缀，用来区分同款不同色/不同规格 */
+function diffName(a, b){
+  a = String(a || ''); b = String(b || '');
+  if(!a || a === b) return '';
+  let i = 0;
+  while(i < a.length && i < b.length && a[i] === b[i]) i++;
+  return a.slice(i).trim() || a;
 }
 // 在筛选结果上聚合：每组取最新一条为主条目，其余收入 history
 function buildGroups(){
@@ -9566,7 +9582,7 @@ function cardHtml(g, stMap, today, coverHtml){
   const historyHtml = hist.length ? `
       <div class="repurchase">
         <button type="button" class="history-toggle" data-toggle="${it.id}">
-          🔁 复购 ${hist.length} 次 · 共 ${hist.length + 1} 件 <span class="caret">▾</span>
+          🔁 同款记录 ${hist.length} 条 · 共 ${hist.length + 1} 件 <span class="caret">▾</span>
         </button>
         <div class="history-list" id="hist-${it.id}" hidden>
           ${hist.map(h=>`
@@ -9575,6 +9591,7 @@ function cardHtml(g, stMap, today, coverHtml){
               <div class="history-info">
                 <div class="history-date">${esc(h.purchaseDate || '未填日期')}</div>
                 <div class="history-price">${h.price != null && h.price !== '' ? `¥${esc(h.price)}` : '<small>未填价格</small>'}${h.comment ? `<span class="history-comment">${esc(h.comment)}</span>` : ''}</div>
+                ${diffName(h.name, it.name) ? `<div class="history-name">${esc(diffName(h.name, it.name))}</div>` : ''}
               </div>
               <button type="button" class="history-del" data-act="del" data-id="${h.id}" title="删除该记录">🗑</button>
             </div>`).join('')}
