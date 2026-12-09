@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:25:21.612Z",
+  "updatedAt": "2026-12-09T07:36:06.416Z",
   "entries": {
     "seed_195": {
       "rating": 3,
@@ -306,6 +306,10 @@
       "rating": 3,
       "myNote": "挺轻便的"
     },
+    "seed_new_036": {
+      "rating": 3,
+      "myNote": "厚实好用"
+    },
     "seed_new_037": {
       "rating": 4,
       "myNote": "我很喜欢这桌子，厚实好用"
@@ -317,6 +321,14 @@
     "seed_new_039": {
       "rating": 2,
       "myNote": "太软太脆。"
+    },
+    "seed_new_043": {
+      "rating": 4,
+      "myNote": "真心好穿，就是小贵"
+    },
+    "seed_new_045": {
+      "rating": 1,
+      "myNote": "没什么卵用"
     },
     "seed_new_130": {
       "rating": 4,
@@ -352,7 +364,7 @@
     },
     "seed_new_164": {
       "rating": 3,
-      "myNote": ""
+      "myNote": "不记得了"
     },
     "seed_new_194": {
       "rating": 2,
