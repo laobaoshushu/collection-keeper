@@ -1,11 +1,11 @@
 # 已购收藏夹完整更新日志
 
-本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到图片增量同步上线的全部 **82 次功能、数据及主要文档提交**。
+本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到完整物品同步上线的全部 **89 次功能、数据及主要文档提交**。
 
 ## 记录口径
 
 - **时间**：取自 Git 提交元数据，统一使用北京时间（UTC+8），精确到秒。
-- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:38:56 的更新图片 GitHub 增量同步功能。
+- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:58:11 的完整物品同步清单初始化。
 - **提交编号**：短 SHA 可点击，直接跳转到 GitHub 对应提交。
 - **早期提交还原**：对 `Add files via upload` 等无具体标题的提交，额外核对文件变更、物品 ID 和数量后补充说明。
 - **数据同步**：`sync: 评级与评语更新` 单独归类；它们属于用户数据写入，不代表页面功能迭代。
@@ -13,7 +13,7 @@
 
 ## 总体概览
 
-- 记录提交总数：**82 次**。
+- 记录提交总数：**89 次**。
 - 其中评级与个人评语同步：**30 次**；2026-12-02 引入删除墓碑后，同步数据也支持携带删除标记。
 - 图片外链资源上传：**6 次，共 540 张图片**。
 - 首个可运行页面：**117 条物品**。
@@ -162,6 +162,13 @@
 | 14:15:45 | 文档 | 重写 README，补充本轮功能、性能、权限、同步边界和已知限制说明。 | [`a6b0ee3`](https://github.com/laobaoshushu/collection-keeper/commit/a6b0ee3c1643f218e06f838683c491018b370b2d) |
 | 14:24:42 | 文档 | 发布正式 README、完整使用说明和更新日志；线上三份文档与本地 MD5 一致。 | [`aa0d03e`](https://github.com/laobaoshushu/collection-keeper/commit/aa0d03e4b34fb582d0f5d75cae5386830879ec14) |
 | 14:38:56 | 功能 | 新增更新图片的 GitHub 增量同步：待同步队列、内容哈希命名、图片上传、data/images.json 清单、跨设备拉取、封面同步更新、未同步图片保护和失败重试状态保留。 | [`b936013`](https://github.com/laobaoshushu/collection-keeper/commit/b936013a0024c91738affa5c7b336df09ec5de66) |
+| 14:42:19 | 文档 | README 补充更新图片的仓库路径、同步范围、本地限制和隐私说明。 | [`de6d19b`](https://github.com/laobaoshushu/collection-keeper/commit/de6d19b80e9d87b342333164912ed353925940c1) |
+| 14:43:15 | 文档 | 使用说明增加图片上传、跨设备拉取、失败重试及未同步图片保护章节。 | [`0f086e0`](https://github.com/laobaoshushu/collection-keeper/commit/0f086e0c2869be80844c6ff3887786f8f9e0e620) |
+| 14:44:13 | 文档 | 更新日志补记图片增量同步功能及相关验证。 | [`ecf6215`](https://github.com/laobaoshushu/collection-keeper/commit/ecf62155836744a55193900e45d8875fed52556c) |
+| 14:45:47 | 功能 | 初始化空的 data/images.json，避免未使用过图片同步的设备在打开页面时产生清单 404。 | [`381f50a`](https://github.com/laobaoshushu/collection-keeper/commit/381f50a3d7b5f5e89beb2dbd3247433ed105afe9) |
+| 14:46:51 | 文档 | 校正图片清单初始化说明，明确初始为空、首次更新图片时写入关联。 | [`061ad0c`](https://github.com/laobaoshushu/collection-keeper/commit/061ad0caa1738d3ce35c2da4ea366a8b915c8cc2) |
+| 14:57:11 | 功能 | 实现完整物品增删改同步与恢复：data/items.json 全字段备份、分类同步、删除时间墓碑、最后写入优先、未同步修改保护、历史 Base64 图片上传、无 JSON 云端恢复及旧评级兼容；16 项模拟场景通过。 | [`6a948af`](https://github.com/laobaoshushu/collection-keeper/commit/6a948affed8ce47c80cec98924ba0913c451a3c7) |
+| 14:58:11 | 功能 | 初始化完整物品同步清单 data/items.json，包含分类、分类修改时间和物品 entries 数据结构。 | [`ef8d12b`](https://github.com/laobaoshushu/collection-keeper/commit/ef8d12b5322bcfbec0a30aad8cdbbf7dfa82a282) |
 
 ## 后续维护约定
 
