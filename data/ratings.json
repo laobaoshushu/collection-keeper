@@ -1,10 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T05:04:57.358Z",
+  "updatedAt": "2026-12-09T05:07:29.431Z",
   "entries": {
     "it_mxfnvgsycqznn": {
       "rating": 4,
       "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
+    },
+    "seed_195": {
+      "rating": 3,
+      "myNote": ""
     },
     "seed_197": {
       "rating": 4,
@@ -105,6 +109,14 @@
     "seed_274": {
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
+    },
+    "seed_290": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_294": {
+      "rating": 3,
+      "myNote": "日历看起来不错"
     },
     "seed_304": {
       "rating": 4,
@@ -453,6 +465,9 @@
       "deleted": true
     },
     "seed_415": {
+      "deleted": true
+    },
+    "seed_292": {
       "deleted": true
     }
   }
