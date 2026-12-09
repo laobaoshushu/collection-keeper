@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:08:25.791Z",
+  "updatedAt": "2026-12-09T14:08:46.445Z",
   "entries": {
     "seed_new_022": {
       "imgProduct": "index_img/seed_new_022_8484d6bc8c25.jpg",
@@ -1076,6 +1076,11 @@
       "imgProduct": "index_img/seed_new_487_db4a35e086a5.jpg",
       "imgCover": "index_img/seed_new_487_db4a35e086a5.jpg",
       "updatedAt": "2026-12-09T14:08:25.791Z"
+    },
+    "seed_new_488": {
+      "imgProduct": "index_img/seed_new_488_3878f7c1f15b.jpg",
+      "imgCover": "index_img/seed_new_488_3878f7c1f15b.jpg",
+      "updatedAt": "2026-12-09T14:08:46.445Z"
     }
   }
 }
