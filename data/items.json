@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T09:26:43.015Z",
+  "updatedAt": "2026-12-09T10:02:25.645Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -18,7 +18,7 @@
     "seed_195": {
       "id": "seed_195",
       "name": "精选桂花 50g（无硫熏金桂，可泡茶/泡酒/熬酱）",
-      "brand": "艺福堂 EFUTON",
+      "brand": "艺福堂(EFUTON)",
       "price": 18.64,
       "purchaseDate": "2026-11-20",
       "expiryDate": "2027-11-20",
@@ -30,12 +30,12 @@
       "imgProduct": "index_img/seed_195_p.jpg",
       "imgCover": "index_img/seed_195_c.jpg",
       "createdAt": "2026-11-20",
-      "updatedAt": 1796792843241
+      "updatedAt": 1796810545637
     },
     "it_mxfnvgsycqznn": {
       "id": "it_mxfnvgsycqznn",
       "name": "维德手动洗鼻器成人儿童生理盐水清洗医用鼻炎鼻腔冲洗器500ml+90包盐",
-      "brand": "维德（WELLDAY）",
+      "brand": "维德(WELLDAY)",
       "price": 27.31,
       "purchaseDate": "2026-11-16",
       "expiryDate": "2027-11-16",
@@ -47,13 +47,13 @@
       "imgProduct": "index_img/it_mxfnvgsycqznn_56d3d85e7542.jpg",
       "imgCover": "index_img/it_mxfnvgsycqznn_56d3d85e7542.jpg",
       "createdAt": "2026-12-09",
-      "updatedAt": 1796800137914
+      "updatedAt": 1796810545637
     },
     "seed_197": {
       "id": "seed_197",
       "category": "个护健康",
       "name": "手动洗鼻器 500ml（含90包洗鼻盐+温度贴，成人儿童适用）",
-      "brand": "维德 WELLDAY",
+      "brand": "维德(WELLDAY)",
       "price": 27.31,
       "purchaseDate": "2026-11-16",
       "rating": 4,
@@ -61,14 +61,14 @@
       "imgProduct": "index_img/seed_197_p.jpg",
       "imgCover": "index_img/seed_197_c.jpg",
       "createdAt": "2026-11-16",
-      "updatedAt": "2026-11-16",
+      "updatedAt": 1796810545637,
       "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
     },
     "seed_199": {
       "id": "seed_199",
       "category": "服饰鞋包",
       "name": "冰丝速干半拉链长袖（牛仔蓝 L/175）",
-      "brand": "名创优品 MINISO",
+      "brand": "名创优品(MINISO)",
       "price": 59.4,
       "purchaseDate": "2026-11-11",
       "rating": 3,
@@ -76,13 +76,13 @@
       "imgProduct": "index_img/seed_199_p.jpg",
       "imgCover": "index_img/seed_199_c.jpg",
       "createdAt": "2026-11-11",
-      "updatedAt": "2026-11-11",
+      "updatedAt": 1796810545637,
       "myNote": "穿起来跑步还不错，轻薄舒适"
     },
     "seed_201": {
       "id": "seed_201",
       "name": "有芯大卷纸 3层170米×3卷（VS4700-B，704g/卷）",
-      "brand": "维达 Vinda",
+      "brand": "维达(Vinda)",
       "price": 26.74,
       "purchaseDate": "2026-11-11",
       "expiryDate": "2027-11-11",
@@ -94,7 +94,7 @@
       "imgProduct": "index_img/seed_201_p.jpg",
       "imgCover": "index_img/seed_201_c.jpg",
       "createdAt": "2026-11-11",
-      "updatedAt": 1796792675846
+      "updatedAt": 1796810545637
     },
     "seed_203": {
       "id": "seed_203",
@@ -115,7 +115,7 @@
       "id": "seed_205",
       "category": "车品出行",
       "name": "汽车轮胎 225/65R17 102V H/L001（×4条，含动平衡安装）",
-      "brand": "普利司通 Bridgestone",
+      "brand": "普利司通(Bridgestone)",
       "price": 1502.11,
       "purchaseDate": "2026-10-29",
       "rating": 3,
@@ -123,13 +123,13 @@
       "imgProduct": "index_img/seed_205_p.jpg",
       "imgCover": "index_img/seed_205_c.jpg",
       "createdAt": "2026-10-29",
-      "updatedAt": "2026-10-29",
+      "updatedAt": 1796810545637,
       "myNote": "开起来感觉车轻快了很多"
     },
     "seed_207": {
       "id": "seed_207",
       "name": "不锈钢衣架 10个装（实心加粗 40cm，无痕防滑）",
-      "brand": "四万公里 4000KM",
+      "brand": "四万公里(4000KM)",
       "price": 18.59,
       "purchaseDate": "2026-10-28",
       "expiryDate": "2027-10-28",
@@ -141,7 +141,7 @@
       "imgProduct": "index_img/seed_207_p.jpg",
       "imgCover": "index_img/seed_207_c.jpg",
       "createdAt": "2026-10-28",
-      "updatedAt": 1796792681587
+      "updatedAt": 1796810545637
     },
     "seed_209": {
       "id": "seed_209",
@@ -163,7 +163,7 @@
     "seed_211": {
       "id": "seed_211",
       "name": "彩色塑料装订夹条 2孔（20套/盒）",
-      "brand": "天顺 tianshun",
+      "brand": "天顺(tianshun)",
       "price": 9.9,
       "purchaseDate": "2026-10-27",
       "expiryDate": "2027-10-27",
@@ -175,7 +175,7 @@
       "imgProduct": "index_img/seed_211_p.jpg",
       "imgCover": "index_img/seed_211_c.jpg",
       "createdAt": "2026-10-27",
-      "updatedAt": 1796792632141
+      "updatedAt": 1796810545637
     },
     "seed_213": {
       "id": "seed_213",
@@ -210,7 +210,7 @@
     "seed_221": {
       "id": "seed_221",
       "name": "多孔打孔机（卡通白 6孔，A5/B5/A4）",
-      "brand": "可得优 KW-trio",
+      "brand": "可得优(KW-trio)",
       "price": 19.9,
       "purchaseDate": "2026-10-20",
       "expiryDate": "2027-10-20",
@@ -222,12 +222,12 @@
       "imgProduct": "index_img/seed_221_p.jpg",
       "imgCover": "index_img/seed_221_c.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": 1796792652841
+      "updatedAt": 1796810545637
     },
     "seed_217": {
       "id": "seed_217",
       "name": "9孔打孔器（白色 19mm，A4/B5/B6/A6）",
-      "brand": "可得优 KW-trio",
+      "brand": "可得优(KW-trio)",
       "price": 52.15,
       "purchaseDate": "2026-10-21",
       "expiryDate": "2027-10-21",
@@ -239,12 +239,12 @@
       "imgProduct": "index_img/seed_217_p.jpg",
       "imgCover": "index_img/seed_217_c.jpg",
       "createdAt": "2026-10-21",
-      "updatedAt": 1796792616418
+      "updatedAt": 1796810545637
     },
     "seed_219": {
       "id": "seed_219",
       "name": "B5 软皮活页本（薄荷绿，空白款，可拆卸扣环）",
-      "brand": "法拉蒙 faramon",
+      "brand": "法拉蒙(faramon)",
       "price": 25.19,
       "purchaseDate": "2026-10-20",
       "expiryDate": "2027-10-20",
@@ -256,7 +256,7 @@
       "imgProduct": "index_img/seed_219_p.jpg",
       "imgCover": "index_img/seed_219_c.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": 1796792589226
+      "updatedAt": 1796810545637
     },
     "seed_223": {
       "id": "seed_223",
@@ -277,7 +277,7 @@
       "id": "seed_225",
       "category": "食品茶饮",
       "name": "经典7542 普洱生茶小饼（2013年 150g）",
-      "brand": "大益 TAETEA",
+      "brand": "大益(TAETEA)",
       "price": 72,
       "purchaseDate": "2026-10-12",
       "rating": 0,
@@ -285,13 +285,13 @@
       "imgProduct": "index_img/seed_225_p.jpg",
       "imgCover": "index_img/seed_225_c.jpg",
       "createdAt": "2026-10-12",
-      "updatedAt": "2026-10-12"
+      "updatedAt": 1796810545637
     },
     "seed_227": {
       "id": "seed_227",
       "category": "家居生活",
       "name": "LED 条形小夜灯（感应款 3000K 暖光，长100mm，USB供电）",
-      "brand": "公牛 BULL",
+      "brand": "公牛(BULL)",
       "price": 29.92,
       "purchaseDate": "2026-10-08",
       "rating": 3,
@@ -299,7 +299,7 @@
       "imgProduct": "index_img/seed_227_p.jpg",
       "imgCover": "index_img/seed_227_c.jpg",
       "createdAt": "2026-10-08",
-      "updatedAt": "2026-10-08",
+      "updatedAt": 1796810545637,
       "myNote": "很实用的小夜灯。"
     },
     "seed_229": {
@@ -323,7 +323,7 @@
       "id": "seed_231",
       "category": "数码电子",
       "name": "M220 无线轻音鼠标（灰黑色，带无线微型接收器）",
-      "brand": "罗技 Logitech",
+      "brand": "罗技(Logitech)",
       "price": 62.1,
       "purchaseDate": "2026-10-07",
       "rating": 0,
@@ -331,12 +331,12 @@
       "imgProduct": "index_img/seed_231_p.jpg",
       "imgCover": "index_img/seed_231_c.jpg",
       "createdAt": "2026-10-07",
-      "updatedAt": "2026-10-07"
+      "updatedAt": 1796810545637
     },
     "seed_233": {
       "id": "seed_233",
       "name": "45W PD 双口快充头（适用 iPhone16/15/iPad，不含线）",
-      "brand": "—",
+      "brand": "",
       "price": 5.8,
       "purchaseDate": "2026-10-07",
       "expiryDate": "2027-10-07",
@@ -348,7 +348,7 @@
       "imgProduct": "index_img/seed_233_p.jpg",
       "imgCover": "index_img/seed_233_c.jpg",
       "createdAt": "2026-10-07",
-      "updatedAt": 1796807518173
+      "updatedAt": 1796810545637
     },
     "seed_235": {
       "id": "seed_235",
@@ -388,7 +388,7 @@
       "id": "seed_239",
       "category": "家居生活",
       "name": "不锈钢实心晾晒衣架 45cm加长（×2件，共20只）",
-      "brand": "康宝 Canbo",
+      "brand": "康宝(Canbo)",
       "price": 31.59,
       "purchaseDate": "2026-10-01",
       "rating": 0,
@@ -396,7 +396,7 @@
       "imgProduct": "index_img/seed_239_p.jpg",
       "imgCover": "index_img/seed_239_c.jpg",
       "createdAt": "2026-10-01",
-      "updatedAt": "2026-10-01"
+      "updatedAt": 1796810545637
     },
     "seed_241": {
       "id": "seed_241",
@@ -416,7 +416,7 @@
       "id": "seed_243",
       "category": "家居生活",
       "name": "人体感应小夜灯 10cm 暖黄光 500mAh（磁吸便携）",
-      "brand": "雷士 NVC",
+      "brand": "雷士(NVC)",
       "price": 18.03,
       "purchaseDate": "2026-09-24",
       "rating": 3,
@@ -424,7 +424,7 @@
       "imgProduct": "index_img/seed_243_p.jpg",
       "imgCover": "index_img/seed_243_c.jpg",
       "createdAt": "2026-09-24",
-      "updatedAt": "2026-09-24",
+      "updatedAt": 1796810545637,
       "myNote": "很实用的小夜灯。"
     },
     "seed_245": {
@@ -444,7 +444,7 @@
     "seed_247": {
       "id": "seed_247",
       "name": "硅胶防烫隔热手套 2只装（白色，加厚防滑）",
-      "brand": "维简 Vilscijon",
+      "brand": "维简(Vilscijon)",
       "price": 10.79,
       "purchaseDate": "2026-09-20",
       "expiryDate": "2027-09-20",
@@ -456,7 +456,7 @@
       "imgProduct": "index_img/seed_247_p.jpg",
       "imgCover": "index_img/seed_247_c.jpg",
       "createdAt": "2026-09-20",
-      "updatedAt": 1796788661259
+      "updatedAt": 1796810545637
     },
     "seed_250": {
       "id": "seed_250",
@@ -476,7 +476,7 @@
     "seed_252": {
       "id": "seed_252",
       "name": "铸铁小锅 迷你煎蛋锅（双油嘴 11cm，木柄）",
-      "brand": "铁仕达 Telssida",
+      "brand": "铁仕达(Telssida)",
       "price": 24.45,
       "purchaseDate": "2026-09-16",
       "expiryDate": "2027-09-16",
@@ -488,13 +488,13 @@
       "imgProduct": "index_img/seed_252_p.jpg",
       "imgCover": "index_img/seed_252_c.jpg",
       "createdAt": "2026-09-16",
-      "updatedAt": 1796800834845
+      "updatedAt": 1796810545637
     },
     "seed_254": {
       "id": "seed_254",
       "category": "车品出行",
       "name": "车载中控大屏导航一体机（WIFI畅行版+倒车影像+包安装，10英寸 4+64G）",
-      "brand": "纽曼 Newsmy",
+      "brand": "纽曼(Newsmy)",
       "price": 939.06,
       "purchaseDate": "2026-09-15",
       "rating": 3,
@@ -502,14 +502,14 @@
       "imgProduct": "index_img/seed_254_p.jpg",
       "imgCover": "index_img/seed_254_c.jpg",
       "createdAt": "2026-09-15",
-      "updatedAt": "2026-09-15",
+      "updatedAt": 1796810545637,
       "myNote": "终于实现carplay了"
     },
     "seed_256": {
       "id": "seed_256",
       "category": "服饰鞋包",
       "name": "DYNABLAST 5 女子回弹透气缓震跑鞋（粉色 37.5）",
-      "brand": "亚瑟士 ASICS",
+      "brand": "亚瑟士(ASICS)",
       "price": 0,
       "purchaseDate": "2026-09-14",
       "rating": 0,
@@ -517,7 +517,7 @@
       "imgProduct": "index_img/seed_256_p.jpg",
       "imgCover": "index_img/seed_256_c.jpg",
       "createdAt": "2026-09-14",
-      "updatedAt": "2026-09-14"
+      "updatedAt": 1796810545637
     },
     "seed_258": {
       "id": "seed_258",
@@ -538,7 +538,7 @@
       "id": "seed_260",
       "category": "家居生活",
       "name": "雪克杯 加厚耐打（升级8件套 700ml，双盖可摇可打）",
-      "brand": "德明 deming",
+      "brand": "德明(deming)",
       "price": 23.56,
       "purchaseDate": "2026-09-13",
       "rating": 0,
@@ -546,13 +546,13 @@
       "imgProduct": "index_img/seed_260_p.jpg",
       "imgCover": "index_img/seed_260_c.jpg",
       "createdAt": "2026-09-13",
-      "updatedAt": "2026-09-13"
+      "updatedAt": 1796810545637
     },
     "seed_262": {
       "id": "seed_262",
       "category": "食品茶饮",
       "name": "特级恩施野生藤茶（精选芽尖 125g，来凤藤茶）",
-      "brand": "—",
+      "brand": "",
       "price": 30,
       "purchaseDate": "2026-09-12",
       "rating": 0,
@@ -560,7 +560,7 @@
       "imgProduct": "index_img/seed_262_p.jpg",
       "imgCover": "index_img/seed_262_c.jpg",
       "createdAt": "2026-09-12",
-      "updatedAt": "2026-09-12"
+      "updatedAt": 1796810545637
     },
     "seed_264": {
       "id": "seed_264",
@@ -580,7 +580,7 @@
       "id": "seed_266",
       "category": "食品茶饮",
       "name": "明前毛尖绿茶（特级信阳原产 100g，便携品鉴罐装）",
-      "brand": "万品珍 VANPIMZEM",
+      "brand": "万品珍(VANPIMZEM)",
       "price": 9.9,
       "purchaseDate": "2026-09-12",
       "rating": 0,
@@ -588,13 +588,13 @@
       "imgProduct": "index_img/seed_266_p.jpg",
       "imgCover": "index_img/seed_266_c.jpg",
       "createdAt": "2026-09-12",
-      "updatedAt": "2026-09-12"
+      "updatedAt": 1796810545637
     },
     "seed_268": {
       "id": "seed_268",
       "category": "服饰鞋包",
       "name": "跑步袜 男士短袜（综训袜 灰色 1双装，防臭毛巾底）",
-      "brand": "—",
+      "brand": "",
       "price": 1.29,
       "purchaseDate": "2026-09-11",
       "rating": 0,
@@ -602,13 +602,13 @@
       "imgProduct": "index_img/seed_268_p.jpg",
       "imgCover": "index_img/seed_268_c.jpg",
       "createdAt": "2026-09-11",
-      "updatedAt": "2026-09-11"
+      "updatedAt": 1796810545637
     },
     "seed_270": {
       "id": "seed_270",
       "category": "家居生活",
       "name": "五合一多功能削皮刀（削皮/刨丝/开盖/悬挂/挖眼，锌合金）",
-      "brand": "维简 Vilscijon",
+      "brand": "维简(Vilscijon)",
       "price": 10.44,
       "purchaseDate": "2026-09-09",
       "rating": 3,
@@ -616,7 +616,7 @@
       "imgProduct": "index_img/seed_270_p.jpg",
       "imgCover": "index_img/seed_270_c.jpg",
       "createdAt": "2026-09-09",
-      "updatedAt": "2026-09-09",
+      "updatedAt": 1796810545637,
       "myNote": "好用，第二次买了"
     },
     "seed_272": {
@@ -725,7 +725,7 @@
       "id": "seed_288",
       "category": "其他",
       "name": "乒乓球拍 入门直拍 单支+乒乓球×3（麒麟木 高弹反胶）",
-      "brand": "双鱼 DOUBLE FISH",
+      "brand": "双鱼(DOUBLE FISH)",
       "price": 38.79,
       "purchaseDate": "2026-08-31",
       "rating": 0,
@@ -733,7 +733,7 @@
       "imgProduct": "index_img/seed_288_p.jpg",
       "imgCover": "index_img/seed_288_c.jpg",
       "createdAt": "2026-08-31",
-      "updatedAt": "2026-08-31"
+      "updatedAt": 1796810545637
     },
     "seed_294": {
       "id": "seed_294",
@@ -755,7 +755,7 @@
     "seed_290": {
       "id": "seed_290",
       "name": "干花书签 DIY 材料包（大号透明标本，打孔·40款不重复植物收集）",
-      "brand": "—",
+      "brand": "",
       "price": 6.12,
       "purchaseDate": "2026-11-23",
       "expiryDate": "2027-11-23",
@@ -767,7 +767,7 @@
       "imgProduct": "index_img/seed_290_p.jpg",
       "imgCover": "index_img/seed_290_c.jpg",
       "createdAt": "2026-11-23",
-      "updatedAt": 1796792807990
+      "updatedAt": 1796810545637
     },
     "seed_296": {
       "id": "seed_296",
@@ -787,7 +787,7 @@
       "id": "seed_298",
       "category": "食品茶饮",
       "name": "新疆吐鲁番大颗粒绿香妃葡萄干 250g（买125g送125g）",
-      "brand": "—",
+      "brand": "",
       "price": 7.34,
       "purchaseDate": "2026-11-15",
       "rating": 0,
@@ -795,13 +795,13 @@
       "imgProduct": "index_img/seed_298_p.jpg",
       "imgCover": "index_img/seed_298_c.jpg",
       "createdAt": "2026-11-15",
-      "updatedAt": "2026-11-15"
+      "updatedAt": 1796810545637
     },
     "seed_300": {
       "id": "seed_300",
       "category": "食品茶饮",
       "name": "潮汕老盐咸话梅 100g×1包（泡水/气泡美式/柠檬茶商用）",
-      "brand": "Sweetener 零食大户",
+      "brand": "零食大户(Sweetener)",
       "price": 13.25,
       "purchaseDate": "2026-10-28",
       "rating": 0,
@@ -809,7 +809,7 @@
       "imgProduct": "index_img/seed_300_p.jpg",
       "imgCover": "index_img/seed_300_c.jpg",
       "createdAt": "2026-10-28",
-      "updatedAt": "2026-10-28"
+      "updatedAt": 1796810545637
     },
     "seed_302": {
       "id": "seed_302",
@@ -845,7 +845,7 @@
     "seed_306": {
       "id": "seed_306",
       "name": "法兰希 ILE DE FRANCE 迷你布里奶酪 250g（25g×10，法国进口原制）",
-      "brand": "法兰希 ILE DE FRANCE",
+      "brand": "法兰希(ILE DE FRANCE)",
       "price": 75.66,
       "purchaseDate": "2026-08-28",
       "expiryDate": "2027-08-28",
@@ -857,7 +857,7 @@
       "imgProduct": "index_img/seed_306_p.jpg",
       "imgCover": "index_img/seed_306_c.jpg",
       "createdAt": "2026-08-28",
-      "updatedAt": 1796801042247
+      "updatedAt": 1796810545637
     },
     "seed_308": {
       "id": "seed_308",
@@ -950,7 +950,7 @@
       "id": "seed_321",
       "category": "家居生活",
       "name": "爱仕达 ASD 纯钛平底锅（无氟涂层，9H耐磨三层加厚，65mm煎炒一体）",
-      "brand": "爱仕达 ASD",
+      "brand": "爱仕达(ASD)",
       "price": 436.05,
       "purchaseDate": "2026-08-22",
       "rating": 1,
@@ -958,7 +958,7 @@
       "imgProduct": "index_img/seed_321_p.jpg",
       "imgCover": "index_img/seed_321_c.jpg",
       "createdAt": "2026-08-22",
-      "updatedAt": "2026-08-22",
+      "updatedAt": 1796810545637,
       "myNote": "没啥用，材质应该是钛，但还是粘锅，就是洗起来轻松一点。"
     },
     "seed_323": {
@@ -980,7 +980,7 @@
       "id": "seed_325",
       "category": "家居生活",
       "name": "绿林 GREENER 4NM多角度电动螺丝刀套装（绿色充电式家用小型电起子）",
-      "brand": "绿林 GREENER",
+      "brand": "绿林(GREENER)",
       "price": 55.8,
       "purchaseDate": "2026-08-21",
       "rating": 0,
@@ -988,7 +988,7 @@
       "imgProduct": "index_img/seed_325_p.jpg",
       "imgCover": "index_img/seed_325_c.jpg",
       "createdAt": "2026-08-21",
-      "updatedAt": "2026-08-21"
+      "updatedAt": 1796810545637
     },
     "seed_327": {
       "id": "seed_327",
@@ -1022,7 +1022,7 @@
       "id": "seed_331",
       "category": "家居生活",
       "name": "京喜自营 实木小板凳 原木色中国风（高23×宽14.5×长25.2cm，榫卯换鞋凳）",
-      "brand": "—",
+      "brand": "",
       "price": 11.47,
       "purchaseDate": "2026-08-20",
       "rating": 0,
@@ -1030,13 +1030,13 @@
       "imgProduct": "index_img/seed_331_p.jpg",
       "imgCover": "index_img/seed_331_c.jpg",
       "createdAt": "2026-08-20",
-      "updatedAt": "2026-08-20"
+      "updatedAt": 1796810545637
     },
     "seed_333": {
       "id": "seed_333",
       "category": "家居生活",
       "name": "西柚柠檬香洗洁精 500g×1瓶体验装（小苏打冷水去油，果蔬可洗）",
-      "brand": "卫驰 Weichi",
+      "brand": "卫驰(Weichi)",
       "price": 2.69,
       "purchaseDate": "2026-08-20",
       "rating": 0,
@@ -1044,13 +1044,13 @@
       "imgProduct": "index_img/seed_333_p.jpg",
       "imgCover": "index_img/seed_333_c.jpg",
       "createdAt": "2026-08-20",
-      "updatedAt": "2026-08-20"
+      "updatedAt": 1796810545637
     },
     "seed_335": {
       "id": "seed_335",
       "category": "家居生活",
       "name": "志高 CHIGO 双门小冰箱 店长推荐108银（冷藏冷冻两用，节能省电）",
-      "brand": "志高 CHIGO",
+      "brand": "志高(CHIGO)",
       "price": 280.96,
       "purchaseDate": "2026-08-18",
       "rating": 3,
@@ -1058,14 +1058,14 @@
       "imgProduct": "index_img/seed_335_p.jpg",
       "imgCover": "index_img/seed_335_c.jpg",
       "createdAt": "2026-08-18",
-      "updatedAt": "2026-08-18",
+      "updatedAt": 1796810545637,
       "myNote": "放办公室刚刚好，买了两台了，体积不大还能冷冻冷藏，冷藏的空间再规整一些就更好。"
     },
     "seed_337": {
       "id": "seed_337",
       "category": "家居生活",
       "name": "康巴丝 Compas 电波挂钟 2734金色 33cm（自动对时机芯，大字体）",
-      "brand": "康巴丝 Compas",
+      "brand": "康巴丝(Compas)",
       "price": 117.99,
       "purchaseDate": "2026-08-18",
       "rating": 4,
@@ -1073,7 +1073,7 @@
       "imgProduct": "index_img/seed_337_p.jpg",
       "imgCover": "index_img/seed_337_c.jpg",
       "createdAt": "2026-08-18",
-      "updatedAt": "2026-08-18",
+      "updatedAt": 1796810545637,
       "myNote": "很实用的钟。略有小贵，但省心省事，颜值也不错。"
     },
     "seed_339": {
@@ -1110,7 +1110,7 @@
       "id": "seed_343",
       "category": "家居生活",
       "name": "钢制书柜带门儿童书架 六层 120×32×176cm（加厚碳钢白色，防尘储物柜）",
-      "brand": "—",
+      "brand": "",
       "price": 265,
       "purchaseDate": "2026-08-17",
       "rating": 3,
@@ -1118,14 +1118,14 @@
       "imgProduct": "index_img/seed_343_p.jpg",
       "imgCover": "index_img/seed_343_c.jpg",
       "createdAt": "2026-08-17",
-      "updatedAt": "2026-08-17",
+      "updatedAt": 1796810545637,
       "myNote": "简洁大方，空间也不错，放在客厅很好用，就是安装有点挑战性，也可以说有动手的乐趣。"
     },
     "seed_345": {
       "id": "seed_345",
       "category": "家居生活",
       "name": "四万公里 不锈钢撑衣杆（伸缩65-120cm，叉丫带挂钩阳台晾衣杆）",
-      "brand": "四万公里",
+      "brand": "四万公里(4000KM)",
       "price": 10.8,
       "purchaseDate": "2026-08-17",
       "rating": 0,
@@ -1133,7 +1133,7 @@
       "imgProduct": "index_img/seed_345_p.jpg",
       "imgCover": "index_img/seed_345_c.jpg",
       "createdAt": "2026-08-17",
-      "updatedAt": "2026-08-17"
+      "updatedAt": 1796810545637
     },
     "seed_347": {
       "id": "seed_347",
@@ -1154,7 +1154,7 @@
       "id": "seed_349",
       "category": "家居生活",
       "name": "ANERGOO 安尔固 502强力胶水 单支20g（瞬干透明，粘塑料/金属/木材/陶瓷）",
-      "brand": "ANERGOO 安尔固",
+      "brand": "安尔固(ANERGOO)",
       "price": 3.9,
       "purchaseDate": "2026-08-16",
       "rating": 0,
@@ -1162,13 +1162,13 @@
       "imgProduct": "index_img/seed_349_p.jpg",
       "imgCover": "index_img/seed_349_c.jpg",
       "createdAt": "2026-08-16",
-      "updatedAt": "2026-08-16"
+      "updatedAt": 1796810545637
     },
     "seed_351": {
       "id": "seed_351",
       "category": "图书文具",
       "name": "北极熊 Polar bear 美纹纸胶带 20mm×50m（美术美工分色遮蔽，易撕无痕）",
-      "brand": "北极熊 Polar bear",
+      "brand": "北极熊(Polar bear)",
       "price": 3.97,
       "purchaseDate": "2026-08-15",
       "rating": 0,
@@ -1176,13 +1176,13 @@
       "imgProduct": "index_img/seed_351_p.jpg",
       "imgCover": "index_img/seed_351_c.jpg",
       "createdAt": "2026-08-15",
-      "updatedAt": "2026-08-15"
+      "updatedAt": 1796810545637
     },
     "seed_353": {
       "id": "seed_353",
       "category": "家居生活",
       "name": "荣事达 Royalstar 空调挡风板 标准伸缩款（防直吹不凝水，免打孔挂机通用）",
-      "brand": "荣事达 Royalstar",
+      "brand": "荣事达(Royalstar)",
       "price": 16.89,
       "purchaseDate": "2026-08-14",
       "rating": 3,
@@ -1190,14 +1190,14 @@
       "imgProduct": "index_img/seed_353_p.jpg",
       "imgCover": "index_img/seed_353_c.jpg",
       "createdAt": "2026-08-14",
-      "updatedAt": "2026-08-14",
+      "updatedAt": 1796810545637,
       "myNote": "挺好用。"
     },
     "seed_355": {
       "id": "seed_355",
       "category": "图书文具",
       "name": "施耐德 Schneider 星际ONE 直液式中性笔 黑色0.6mm纤维尖（大容量速干签字笔）",
-      "brand": "施耐德 Schneider",
+      "brand": "施耐德(Schneider)",
       "price": 13.1,
       "purchaseDate": "2026-08-05",
       "rating": 4,
@@ -1205,14 +1205,14 @@
       "imgProduct": "index_img/seed_355_p.jpg",
       "imgCover": "index_img/seed_355_c.jpg",
       "createdAt": "2026-08-05",
-      "updatedAt": "2026-08-05",
+      "updatedAt": 1796810545637,
       "myNote": "签字很实用，复购。"
     },
     "seed_356": {
       "id": "seed_356",
       "category": "图书文具",
       "name": "齐心 Comix 15.6cm金属铁书立 2片装（加厚防滑桌面书架挡靠）",
-      "brand": "齐心 Comix",
+      "brand": "齐心(Comix)",
       "price": 8.9,
       "purchaseDate": "2026-08-05",
       "rating": 0,
@@ -1220,7 +1220,7 @@
       "imgProduct": "index_img/seed_356_p.jpg",
       "imgCover": "index_img/seed_356_c.jpg",
       "createdAt": "2026-08-05",
-      "updatedAt": "2026-08-05"
+      "updatedAt": 1796810545637
     },
     "seed_358": {
       "id": "seed_358",
@@ -1257,7 +1257,7 @@
       "id": "seed_362",
       "category": "家居生活",
       "name": "玻璃手冲咖啡壶 800ml圆把壶（带刻度滴漏式过滤网分享壶套装）",
-      "brand": "—",
+      "brand": "",
       "price": 20.09,
       "purchaseDate": "2026-07-20",
       "rating": 0,
@@ -1265,7 +1265,7 @@
       "imgProduct": "index_img/seed_362_p.jpg",
       "imgCover": "index_img/seed_362_c.jpg",
       "createdAt": "2026-07-20",
-      "updatedAt": "2026-07-20"
+      "updatedAt": 1796810545637
     },
     "seed_364": {
       "id": "seed_364",
@@ -1286,7 +1286,7 @@
       "id": "seed_366",
       "category": "图书文具",
       "name": "2026新版教材配套阅读 九年级上册《简·爱》+《唐诗三百首详析》（完整版附考点手册）",
-      "brand": "—",
+      "brand": "",
       "price": 34.83,
       "purchaseDate": "2026-07-19",
       "rating": 0,
@@ -1294,7 +1294,7 @@
       "imgProduct": "index_img/seed_366_p.jpg",
       "imgCover": "index_img/seed_366_c.jpg",
       "createdAt": "2026-07-19",
-      "updatedAt": "2026-07-19"
+      "updatedAt": 1796810545637
     },
     "seed_368": {
       "id": "seed_368",
@@ -1313,7 +1313,7 @@
     "seed_373": {
       "id": "seed_373",
       "name": "迪卡侬 速干运动短裤 深烟灰色 L（凉爽透气健身跑步训练篮球裤）",
-      "brand": "迪卡侬 DECATHLON",
+      "brand": "迪卡侬(DECATHLON)",
       "price": 39.9,
       "purchaseDate": "2026-06-22",
       "expiryDate": "2027-06-22",
@@ -1325,12 +1325,12 @@
       "imgProduct": "index_img/seed_373_p.jpg",
       "imgCover": "index_img/seed_373_c.jpg",
       "createdAt": "2026-06-22",
-      "updatedAt": 1796792124539
+      "updatedAt": 1796810545637
     },
     "seed_372": {
       "id": "seed_372",
       "name": "迪卡侬 速干运动背心 墨青色 XL（透气健身跑步无袖T恤）",
-      "brand": "迪卡侬 DECATHLON",
+      "brand": "迪卡侬(DECATHLON)",
       "price": 59.9,
       "purchaseDate": "2026-06-22",
       "expiryDate": "2027-06-22",
@@ -1342,7 +1342,7 @@
       "imgProduct": "index_img/seed_372_p.jpg",
       "imgCover": "index_img/seed_372_c.jpg",
       "createdAt": "2026-06-22",
-      "updatedAt": 1796792081506
+      "updatedAt": 1796810545637
     },
     "seed_370": {
       "id": "seed_370",
@@ -1380,7 +1380,7 @@
       "id": "seed_377",
       "category": "家居生活",
       "name": "海澜之家 HLA A类亲肤冰丝床笠 浅灰（丝滑裸睡床垫保护罩，可水洗）",
-      "brand": "海澜之家 HLA",
+      "brand": "海澜之家(HLA)",
       "price": 65,
       "purchaseDate": "2026-06-21",
       "rating": 3,
@@ -1388,7 +1388,7 @@
       "imgProduct": "index_img/seed_377_p.jpg",
       "imgCover": "index_img/seed_377_c.jpg",
       "createdAt": "2026-06-21",
-      "updatedAt": "2026-06-21",
+      "updatedAt": 1796810545637,
       "myNote": "非常好用，解决床单总是卷起来的大问题。"
     },
     "seed_381": {
@@ -1424,7 +1424,7 @@
       "id": "seed_385",
       "category": "收藏爱好",
       "name": "中科环亚 HANNIA 鉴定放大镜 30x 充电式（22mm，LED白光+UV紫光，珠宝古玩字画鉴定）",
-      "brand": "中科环亚 HANNIA",
+      "brand": "中科环亚(HANNIA)",
       "price": 162,
       "purchaseDate": "2026-06-09",
       "rating": 2,
@@ -1432,14 +1432,14 @@
       "imgProduct": "index_img/seed_385_p.jpg",
       "imgCover": "index_img/seed_385_c.jpg",
       "createdAt": "2026-06-09",
-      "updatedAt": "2026-06-09",
+      "updatedAt": 1796810545637,
       "myNote": "没啥用"
     },
     "seed_387": {
       "id": "seed_387",
       "category": "数码电子",
       "name": "品胜 PISEN LR1130 碱性纽扣电池 10粒装（兼容LR54/389/AG10，电子表/计算器）",
-      "brand": "品胜 PISEN",
+      "brand": "品胜(PISEN)",
       "price": 7.75,
       "purchaseDate": "2026-06-08",
       "rating": 3,
@@ -1447,13 +1447,13 @@
       "imgProduct": "index_img/seed_387_p.jpg",
       "imgCover": "index_img/seed_387_c.jpg",
       "createdAt": "2026-06-08",
-      "updatedAt": "2026-06-08"
+      "updatedAt": 1796810545637
     },
     "seed_393": {
       "id": "seed_393",
       "category": "服饰鞋包",
       "name": "优衣库 快干防皱条纹短袖衬衫 64 湖蓝色 L（男装衬衣 482478）",
-      "brand": "优衣库 UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 134,
       "purchaseDate": "2026-06-02",
       "rating": 4,
@@ -1461,14 +1461,14 @@
       "imgProduct": "index_img/seed_393_p.jpg",
       "imgCover": "index_img/seed_393_c.jpg",
       "createdAt": "2026-06-02",
-      "updatedAt": "2026-06-02",
+      "updatedAt": 1796810545637,
       "myNote": "品质不错"
     },
     "seed_395": {
       "id": "seed_395",
       "category": "服饰鞋包",
       "name": "优衣库 快干防皱条纹短袖衬衫 65 宝蓝色 L（男装衬衣 482477）",
-      "brand": "优衣库 UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 134,
       "purchaseDate": "2026-06-02",
       "rating": 4,
@@ -1476,14 +1476,14 @@
       "imgProduct": "index_img/seed_395_p.jpg",
       "imgCover": "index_img/seed_395_c.jpg",
       "createdAt": "2026-06-02",
-      "updatedAt": "2026-06-02",
+      "updatedAt": 1796810545637,
       "myNote": "品质不错"
     },
     "seed_396": {
       "id": "seed_396",
       "category": "美妆个护",
       "name": "屈臣氏 控油蓬松洗发水 750ML（超值量贩，香气怡人）",
-      "brand": "屈臣氏 Watsons",
+      "brand": "屈臣氏(Watsons)",
       "price": 25.56,
       "purchaseDate": "2026-05-31",
       "rating": 3,
@@ -1491,14 +1491,14 @@
       "imgProduct": "index_img/seed_396_p.jpg",
       "imgCover": "index_img/seed_396_c.jpg",
       "createdAt": "2026-05-31",
-      "updatedAt": "2026-05-31",
+      "updatedAt": 1796810545637,
       "myNote": "还不错"
     },
     "seed_398": {
       "id": "seed_398",
       "category": "数码电子",
       "name": "MIDDIX 麦迪克 发烧级复古CD机播放器 白木纹经典版（蓝牙5.4，360°环绕立体声）",
-      "brand": "MIDDIX 麦迪克",
+      "brand": "麦迪克(MIDDIX)",
       "price": 138.55,
       "purchaseDate": "2026-05-30",
       "rating": 3,
@@ -1506,14 +1506,14 @@
       "imgProduct": "index_img/seed_398_p.jpg",
       "imgCover": "index_img/seed_398_c.jpg",
       "createdAt": "2026-05-30",
-      "updatedAt": "2026-05-30",
+      "updatedAt": 1796810545637,
       "myNote": "复古高级感"
     },
     "seed_403": {
       "id": "seed_403",
       "category": "家居生活",
       "name": "海澜之家 HLA A类亲肤冰丝床笠 海清蓝（丝滑裸睡床垫保护罩，可水洗）",
-      "brand": "海澜之家 HLA",
+      "brand": "海澜之家(HLA)",
       "price": 68.99,
       "purchaseDate": "2026-05-25",
       "rating": 0,
@@ -1521,13 +1521,13 @@
       "imgProduct": "index_img/seed_403_p.jpg",
       "imgCover": "index_img/seed_403_c.jpg",
       "createdAt": "2026-05-25",
-      "updatedAt": "2026-05-25"
+      "updatedAt": 1796810545637
     },
     "seed_405": {
       "id": "seed_405",
       "category": "图书文具",
       "name": "得力 deli 21g ACR三角固体胶 1支（无甲醛高粘胶棒，手工diy）",
-      "brand": "得力 deli",
+      "brand": "得力(deli)",
       "price": 5.87,
       "purchaseDate": "2026-05-24",
       "rating": 2,
@@ -1535,14 +1535,14 @@
       "imgProduct": "index_img/seed_405_p.jpg",
       "imgCover": "index_img/seed_405_c.jpg",
       "createdAt": "2026-05-24",
-      "updatedAt": "2026-05-24",
+      "updatedAt": 1796810545637,
       "myNote": "干的太慢，不太实用"
     },
     "seed_407": {
       "id": "seed_407",
       "category": "图书文具",
       "name": "得力 deli QH53 白色热敏标签打印纸 50×30mm 230张（不干胶姓名贴/便签纸）",
-      "brand": "得力 deli",
+      "brand": "得力(deli)",
       "price": 21.89,
       "purchaseDate": "2026-05-10",
       "rating": 0,
@@ -1550,7 +1550,7 @@
       "imgProduct": "index_img/seed_407_p.jpg",
       "imgCover": "index_img/seed_407_c.jpg",
       "createdAt": "2026-05-10",
-      "updatedAt": "2026-05-10"
+      "updatedAt": 1796810545637
     },
     "seed_409": {
       "id": "seed_409",
@@ -1645,7 +1645,7 @@
       "id": "seed_423",
       "category": "图书文具",
       "name": "京喜自营 透明直尺 20cm 1条（透明红 H3201，办公绘图测量尺）",
-      "brand": "—",
+      "brand": "",
       "price": 2.67,
       "purchaseDate": "2026-04-13",
       "rating": 0,
@@ -1653,7 +1653,7 @@
       "imgProduct": "index_img/seed_423_p.jpg",
       "imgCover": "index_img/seed_423_c.jpg",
       "createdAt": "2026-04-13",
-      "updatedAt": "2026-04-13"
+      "updatedAt": 1796810545637
     },
     "seed_425": {
       "id": "seed_425",
@@ -1826,7 +1826,7 @@
       "id": "seed_jd_014",
       "category": "食品茶饮",
       "name": "黑椒牛肉烤蔬谷物能量碗 默认",
-      "brand": "KPRO肯律轻食",
+      "brand": "肯律轻食(KPRO)",
       "price": 27.2,
       "purchaseDate": "2026-03-29",
       "rating": 0,
@@ -1835,7 +1835,7 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-03-29",
-      "updatedAt": "2026-03-29"
+      "updatedAt": 1796810545637
     },
     "seed_jd_015": {
       "id": "seed_jd_015",
@@ -2126,7 +2126,7 @@
       "id": "seed_jd_034",
       "category": "服饰鞋包",
       "name": "优衣库男装针织短裤/普通腰男士内裤26春夏新款482596 69 藏青色 XL",
-      "brand": "优衣库UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 90,
       "purchaseDate": "2026-02-25",
       "rating": 0,
@@ -2135,13 +2135,13 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-02-25",
-      "updatedAt": "2026-02-25"
+      "updatedAt": 1796810545637
     },
     "seed_jd_035": {
       "id": "seed_jd_035",
       "category": "服饰鞋包",
       "name": "优衣库男装针织短裤/普通腰腰部条纹男士内裤26春夏新款482598 67 海蓝色 XL",
-      "brand": "优衣库UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 90,
       "purchaseDate": "2026-02-25",
       "rating": 0,
@@ -2150,7 +2150,7 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-02-25",
-      "updatedAt": "2026-02-25"
+      "updatedAt": 1796810545637
     },
     "seed_jd_036": {
       "id": "seed_jd_036",
@@ -2506,7 +2506,7 @@
       "id": "seed_jd_062",
       "category": "服饰鞋包",
       "name": "优衣库男装素色袜/袜子482606 87 深海蓝色 S /M/25～27 cm",
-      "brand": "优衣库UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 60,
       "purchaseDate": "2026-01-03",
       "rating": 0,
@@ -2515,13 +2515,13 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-01-03",
-      "updatedAt": "2026-01-03"
+      "updatedAt": 1796810545637
     },
     "seed_jd_063": {
       "id": "seed_jd_063",
       "category": "服饰鞋包",
       "name": "优衣库男装素色袜/袜子482606 91 海蓝色 S /M/25～27 cm",
-      "brand": "优衣库UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 60,
       "purchaseDate": "2026-01-03",
       "rating": 0,
@@ -2530,13 +2530,13 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-01-03",
-      "updatedAt": "2026-01-03"
+      "updatedAt": 1796810545637
     },
     "seed_jd_064": {
       "id": "seed_jd_064",
       "category": "服饰鞋包",
       "name": "优衣库男装素色袜/袜子482606 64 湖蓝色 S /M/25～27 cm",
-      "brand": "优衣库UNIQLO",
+      "brand": "优衣库(UNIQLO)",
       "price": 60,
       "purchaseDate": "2026-01-03",
       "rating": 0,
@@ -2545,7 +2545,7 @@
       "imgOrder": null,
       "imgCover": null,
       "createdAt": "2026-01-03",
-      "updatedAt": "2026-01-03"
+      "updatedAt": 1796810545637
     },
     "seed_new_016": {
       "id": "seed_new_016",
@@ -4534,7 +4534,7 @@
     "seed_new_372": {
       "id": "seed_new_372",
       "name": "【活动价】【美国进口】适用苹果16e手机壳新款iPhone16e保护套iPhone se4液态硅胶镜头全包防摔16e",
-      "brand": "苹果",
+      "brand": "苹果(Apple)",
       "price": 45,
       "purchaseDate": "2025-03-23",
       "expiryDate": "2026-03-23",
@@ -4546,12 +4546,12 @@
       "imgProduct": "index_img/seed_new_372_1e08d79b1ec1.jpg",
       "imgCover": "index_img/seed_new_372_1e08d79b1ec1.jpg",
       "createdAt": "2025-03-23",
-      "updatedAt": 1796807542203
+      "updatedAt": 1796810545637
     },
     "seed_new_373": {
       "id": "seed_new_373",
       "name": "【百亿补贴】Apple/苹果 iPhone 16e",
-      "brand": "Apple/苹果",
+      "brand": "苹果(Apple)",
       "price": 4698,
       "purchaseDate": "2025-03-21",
       "expiryDate": "2026-03-21",
@@ -4563,7 +4563,7 @@
       "imgProduct": "index_img/seed_new_373_e21752ec4d01.jpg",
       "imgCover": "index_img/seed_new_373_e21752ec4d01.jpg",
       "createdAt": "2025-03-21",
-      "updatedAt": 1796807539735
+      "updatedAt": 1796810545637
     },
     "seed_new_374": {
       "id": "seed_new_374",
@@ -6183,7 +6183,7 @@
       "id": "seed_new_493",
       "category": "车品出行",
       "name": "大行 P8 经典折叠自行车（白色）",
-      "brand": "大行 DAHON",
+      "brand": "大行(DAHON)",
       "price": 3347,
       "purchaseDate": "2022-07-15",
       "rating": 0,
@@ -6191,7 +6191,7 @@
       "imgProduct": "index_img/seed_new_493_p.jpg",
       "imgCover": "index_img/seed_new_493_c.jpg",
       "createdAt": "2022-07-15",
-      "updatedAt": "2022-07-15"
+      "updatedAt": 1796810545637
     },
     "seed_new_494": {
       "id": "seed_new_494",
@@ -6211,7 +6211,7 @@
       "id": "seed_new_495",
       "category": "食品茶饮",
       "name": "马爹利蓝带（Martell）XO级法国白兰地 2斤 海外原装进口洋酒（保税仓发）",
-      "brand": "马爹利 Martell",
+      "brand": "马爹利(Martell)",
       "price": 1519,
       "purchaseDate": "2022-07-30",
       "rating": 0,
@@ -6219,7 +6219,7 @@
       "imgProduct": "index_img/seed_new_495_p.jpg",
       "imgCover": "index_img/seed_new_495_c.jpg",
       "createdAt": "2022-07-30",
-      "updatedAt": "2022-07-30"
+      "updatedAt": 1796810545637
     },
     "seed_new_496": {
       "id": "seed_new_496",
@@ -6239,7 +6239,7 @@
       "id": "seed_new_497",
       "category": "食品茶饮",
       "name": "白州1973 日本单一麦芽威士忌 700ml",
-      "brand": "白州 Hakushu",
+      "brand": "白州(Hakushu)",
       "price": 2099,
       "purchaseDate": "2021-12-31",
       "rating": 0,
@@ -6247,13 +6247,13 @@
       "imgProduct": "index_img/seed_new_497_p.jpg",
       "imgCover": "index_img/seed_new_497_c.jpg",
       "createdAt": "2021-12-31",
-      "updatedAt": "2021-12-31"
+      "updatedAt": 1796810545637
     },
     "seed_new_498": {
       "id": "seed_new_498",
       "category": "食品茶饮",
       "name": "山崎1923 日本单一麦芽威士忌 700ml",
-      "brand": "山崎 Yamazaki",
+      "brand": "山崎(Yamazaki)",
       "price": 2099,
       "purchaseDate": "2021-12-31",
       "rating": 0,
@@ -6261,13 +6261,13 @@
       "imgProduct": "index_img/seed_new_498_p.jpg",
       "imgCover": "index_img/seed_new_498_c.jpg",
       "createdAt": "2021-12-31",
-      "updatedAt": "2021-12-31"
+      "updatedAt": 1796810545637
     },
     "seed_new_499": {
       "id": "seed_new_499",
       "category": "食品茶饮",
       "name": "芝华士12年 调和型威士忌 500ml",
-      "brand": "芝华士 Chivas",
+      "brand": "芝华士(Chivas)",
       "price": 185,
       "purchaseDate": "2020-10-31",
       "rating": 0,
@@ -6275,13 +6275,13 @@
       "imgProduct": "index_img/seed_new_499_p.jpg",
       "imgCover": "index_img/seed_new_499_c.jpg",
       "createdAt": "2020-10-31",
-      "updatedAt": "2020-10-31"
+      "updatedAt": 1796810545637
     },
     "seed_new_500": {
       "id": "seed_new_500",
       "category": "食品茶饮",
       "name": "40度百龄坛特醇威士忌 500ml",
-      "brand": "百龄坛 Ballantine's",
+      "brand": "百龄坛(Ballantine's)",
       "price": 184,
       "purchaseDate": "2020-10-31",
       "rating": 0,
@@ -6289,13 +6289,13 @@
       "imgProduct": "index_img/seed_new_500_p.jpg",
       "imgCover": "index_img/seed_new_500_c.jpg",
       "createdAt": "2020-10-31",
-      "updatedAt": "2020-10-31"
+      "updatedAt": 1796810545637
     },
     "seed_new_501": {
       "id": "seed_new_501",
       "category": "食品茶饮",
       "name": "苏格登（Singleton）格兰欧德12年 高地产区 苏格兰单一麦芽威士忌 100ml",
-      "brand": "苏格登 Singleton",
+      "brand": "苏格登(Singleton)",
       "price": 85,
       "purchaseDate": "2020-10-26",
       "rating": 0,
@@ -6303,13 +6303,13 @@
       "imgProduct": "index_img/seed_new_501_p.jpg",
       "imgCover": "index_img/seed_new_501_c.jpg",
       "createdAt": "2020-10-26",
-      "updatedAt": "2020-10-26"
+      "updatedAt": 1796810545637
     },
     "seed_new_502": {
       "id": "seed_new_502",
       "category": "食品茶饮",
       "name": "格兰昆奇（GLENKINCHIE）12年 低地产区 单一麦芽威士忌 洋酒（100ml）",
-      "brand": "格兰昆奇 Glenkinchie",
+      "brand": "格兰昆奇(Glenkinchie)",
       "price": 70,
       "purchaseDate": "2018-10-29",
       "rating": 0,
@@ -6317,13 +6317,13 @@
       "imgProduct": "index_img/seed_new_502_p.jpg",
       "imgCover": "index_img/seed_new_502_c.jpg",
       "createdAt": "2018-10-29",
-      "updatedAt": "2018-10-29"
+      "updatedAt": 1796810545637
     },
     "seed_new_503": {
       "id": "seed_new_503",
       "category": "食品茶饮",
       "name": "波摩（Bowmore）15年 艾雷岛产区 单一麦芽威士忌 700ml",
-      "brand": "波摩 Bowmore",
+      "brand": "波摩(Bowmore)",
       "price": 449,
       "purchaseDate": "2019-06-17",
       "rating": 0,
@@ -6331,13 +6331,13 @@
       "imgProduct": "index_img/seed_new_503_p.jpg",
       "imgCover": "index_img/seed_new_503_c.jpg",
       "createdAt": "2019-06-17",
-      "updatedAt": "2019-06-17"
+      "updatedAt": 1796810545637
     },
     "seed_new_504": {
       "id": "seed_new_504",
       "category": "食品茶饮",
       "name": "百富12年双桶 700ml（The Balvenie）苏格兰单一麦芽威士忌 英国原装",
-      "brand": "百富 Balvenie",
+      "brand": "百富(Balvenie)",
       "price": 418,
       "purchaseDate": "2020-04-13",
       "rating": 0,
@@ -6345,13 +6345,13 @@
       "imgProduct": "index_img/seed_new_504_p.jpg",
       "imgCover": "index_img/seed_new_504_c.jpg",
       "createdAt": "2020-04-13",
-      "updatedAt": "2020-04-13"
+      "updatedAt": 1796810545637
     },
     "seed_new_505": {
       "id": "seed_new_505",
       "category": "食品茶饮",
       "name": "格兰威特（Glenlivet）12年陈酿 苏格兰单一麦芽威士忌 700ml",
-      "brand": "格兰威特 Glenlivet",
+      "brand": "格兰威特(Glenlivet)",
       "price": 251,
       "purchaseDate": "2020-06-28",
       "rating": 0,
@@ -6359,13 +6359,13 @@
       "imgProduct": "index_img/seed_new_505_p.jpg",
       "imgCover": "index_img/seed_new_505_c.jpg",
       "createdAt": "2020-06-28",
-      "updatedAt": "2020-06-28"
+      "updatedAt": 1796810545637
     },
     "seed_new_506": {
       "id": "seed_new_506",
       "category": "食品茶饮",
       "name": "杰克丹尼（Jack Daniel's）美国田纳西州调和型威士忌 700ml 无盒",
-      "brand": "杰克丹尼 Jack Daniel's",
+      "brand": "杰克丹尼(Jack Daniel's)",
       "price": 153,
       "purchaseDate": "2020-11-03",
       "rating": 0,
@@ -6373,13 +6373,13 @@
       "imgProduct": "index_img/seed_new_506_p.jpg",
       "imgCover": "index_img/seed_new_506_c.jpg",
       "createdAt": "2020-11-03",
-      "updatedAt": "2020-11-03"
+      "updatedAt": 1796810545637
     },
     "seed_new_507": {
       "id": "seed_new_507",
       "category": "食品茶饮",
       "name": "汀思图（Deanston）原始桶 单一麦芽 苏格兰威士忌 700ml",
-      "brand": "汀斯顿 Deanston",
+      "brand": "汀斯顿(Deanston)",
       "price": 153,
       "purchaseDate": "2020-11-03",
       "rating": 0,
@@ -6387,13 +6387,13 @@
       "imgProduct": "index_img/seed_new_507_p.jpg",
       "imgCover": "index_img/seed_new_507_c.jpg",
       "createdAt": "2020-11-03",
-      "updatedAt": "2020-11-03"
+      "updatedAt": 1796810545637
     },
     "seed_new_508": {
       "id": "seed_new_508",
       "category": "食品茶饮",
       "name": "明石（AKASHI）蓝标调和威士忌 日本原装进口日威 700ml",
-      "brand": "明石 Akashi",
+      "brand": "明石(Akashi)",
       "price": 369,
       "purchaseDate": "2021-07-08",
       "rating": 0,
@@ -6401,13 +6401,13 @@
       "imgProduct": "index_img/seed_new_508_p.jpg",
       "imgCover": "index_img/seed_new_508_c.jpg",
       "createdAt": "2021-07-08",
-      "updatedAt": "2021-07-08"
+      "updatedAt": 1796810545637
     },
     "seed_new_509": {
       "id": "seed_new_509",
       "category": "食品茶饮",
       "name": "格兰盖瑞（Glen Garioch）12年 高地单一麦芽威士忌 英国进口 700ml",
-      "brand": "格兰盖瑞 Glen Garioch",
+      "brand": "格兰盖瑞(Glen Garioch)",
       "price": 259,
       "purchaseDate": "2022-08-19",
       "rating": 0,
@@ -6415,13 +6415,13 @@
       "imgProduct": "index_img/seed_new_509_p.jpg",
       "imgCover": "index_img/seed_new_509_c.jpg",
       "createdAt": "2022-08-19",
-      "updatedAt": "2022-08-19"
+      "updatedAt": 1796810545637
     },
     "seed_new_510": {
       "id": "seed_new_510",
       "category": "食品茶饮",
       "name": "格兰昆奇（GLENKINCHIE）12年 低地产区 单一麦芽威士忌 700ml",
-      "brand": "格兰昆奇 Glenkinchie",
+      "brand": "格兰昆奇(Glenkinchie)",
       "price": 219,
       "purchaseDate": "2022-10-07",
       "rating": 0,
@@ -6429,13 +6429,13 @@
       "imgProduct": "index_img/seed_new_510_p.jpg",
       "imgCover": "index_img/seed_new_510_c.jpg",
       "createdAt": "2022-10-07",
-      "updatedAt": "2022-10-07"
+      "updatedAt": 1796810545637
     },
     "seed_new_511": {
       "id": "seed_new_511",
       "category": "食品茶饮",
       "name": "响（Hibiki）和风韵 大师精选 调和威士忌 700ml",
-      "brand": "响大师 Hibiki",
+      "brand": "响大师(Hibiki)",
       "price": 1048,
       "purchaseDate": "2022-10-03",
       "rating": 0,
@@ -6443,13 +6443,13 @@
       "imgProduct": "index_img/seed_new_511_p.jpg",
       "imgCover": "index_img/seed_new_511_c.jpg",
       "createdAt": "2022-10-03",
-      "updatedAt": "2022-10-03"
+      "updatedAt": 1796810545637
     },
     "seed_new_512": {
       "id": "seed_new_512",
       "category": "食品茶饮",
       "name": "亚伯乐12年双桶（Aberlour）斯佩塞德单一麦芽威士忌 700ml",
-      "brand": "亚伯乐 Aberlour",
+      "brand": "亚伯乐(Aberlour)",
       "price": 359,
       "purchaseDate": "2023-04-01",
       "rating": 0,
@@ -6457,12 +6457,12 @@
       "imgProduct": "index_img/seed_new_512_p.jpg",
       "imgCover": "index_img/seed_new_512_c.jpg",
       "createdAt": "2023-04-01",
-      "updatedAt": "2023-04-01"
+      "updatedAt": 1796810545637
     },
     "seed_new_513": {
       "id": "seed_new_513",
       "name": "格兰昆奇 12年 单一麦芽威士忌 750ML",
-      "brand": "格兰昆奇 Glenkinchie",
+      "brand": "格兰昆奇(Glenkinchie)",
       "price": 159,
       "purchaseDate": "2026-02-01",
       "expiryDate": "2027-02-01",
@@ -6474,13 +6474,13 @@
       "imgProduct": "index_img/seed_new_513_p.jpg",
       "imgCover": "index_img/seed_new_513_c.jpg",
       "createdAt": "2026-02-01",
-      "updatedAt": 1796791993179
+      "updatedAt": 1796810545637
     },
     "seed_new_514": {
       "id": "seed_new_514",
       "category": "服饰鞋包",
       "name": "鳄鱼恤（CROCODILE）秋冬 DP成衣免烫 净色平纹100支纯棉商务长袖衬衫男（白色 40）",
-      "brand": "鳄鱼恤 CROCODILE",
+      "brand": "鳄鱼恤(CROCODILE)",
       "price": 248,
       "purchaseDate": "2022-11-29",
       "expiryDate": "2023-11-29",
@@ -6490,13 +6490,13 @@
       "imgProduct": "index_img/seed_new_514_p.jpg",
       "imgCover": "index_img/seed_new_514_c.jpg",
       "createdAt": "2022-11-29",
-      "updatedAt": "2022-11-29"
+      "updatedAt": 1796810545637
     },
     "seed_new_516": {
       "id": "seed_new_516",
       "category": "服饰鞋包",
       "name": "雅戈尔（YOUNGOR）长袖衬衫免烫全棉白色商务男士 DP10171BJA（40）",
-      "brand": "雅戈尔 YOUNGOR",
+      "brand": "雅戈尔(YOUNGOR)",
       "price": 220,
       "purchaseDate": "2021-11-10",
       "expiryDate": "2022-11-10",
@@ -6506,14 +6506,14 @@
       "imgProduct": "index_img/seed_new_516_p.jpg",
       "imgCover": "index_img/seed_new_516_c.jpg",
       "createdAt": "2021-11-10",
-      "updatedAt": "2021-11-10",
+      "updatedAt": 1796810545637,
       "myNote": "高品质衬衣。"
     },
     "seed_new_517": {
       "id": "seed_new_517",
       "category": "其他",
       "name": "百度网盘 SVIP 超级会员",
-      "brand": "百度网盘 Baidu Netdisk",
+      "brand": "百度网盘(Baidu Netdisk)",
       "price": 263,
       "purchaseDate": "2023-01-08",
       "expiryDate": "2024-01-08",
@@ -6523,13 +6523,13 @@
       "imgProduct": "index_img/seed_new_517_p.jpg",
       "imgCover": "index_img/seed_new_517_c.jpg",
       "createdAt": "2023-01-08",
-      "updatedAt": "2023-01-08"
+      "updatedAt": 1796810545637
     },
     "seed_new_518": {
       "id": "seed_new_518",
       "category": "其他",
       "name": "iCloud+ 2TB 存储订阅（iCloud2T）",
-      "brand": "苹果 Apple iCloud",
+      "brand": "苹果(Apple iCloud)",
       "price": 816,
       "purchaseDate": "2023-01-14",
       "expiryDate": "2024-01-14",
@@ -6539,13 +6539,13 @@
       "imgProduct": "index_img/seed_new_518_p.jpg",
       "imgCover": "index_img/seed_new_518_c.jpg",
       "createdAt": "2023-01-14",
-      "updatedAt": "2023-01-14"
+      "updatedAt": 1796810545637
     },
     "seed_new_519": {
       "id": "seed_new_519",
       "category": "其他",
       "name": "坚果云 专业版",
-      "brand": "坚果云 Jianguoyun",
+      "brand": "坚果云(Jianguoyun)",
       "price": 233,
       "purchaseDate": "2022-11-21",
       "expiryDate": "2023-11-21",
@@ -6555,13 +6555,13 @@
       "imgProduct": "index_img/seed_new_519_p.jpg",
       "imgCover": "index_img/seed_new_519_c.jpg",
       "createdAt": "2022-11-21",
-      "updatedAt": "2022-11-21"
+      "updatedAt": 1796810545637
     },
     "seed_new_520": {
       "id": "seed_new_520",
       "category": "其他",
       "name": "QQ音乐 豪华绿钻（×2）",
-      "brand": "腾讯 QQ音乐",
+      "brand": "腾讯(QQ音乐)",
       "price": 316,
       "purchaseDate": "2022-10-21",
       "expiryDate": "2023-10-21",
@@ -6571,13 +6571,13 @@
       "imgProduct": "index_img/seed_new_520_p.jpg",
       "imgCover": "index_img/seed_new_520_c.jpg",
       "createdAt": "2022-10-21",
-      "updatedAt": "2022-10-21"
+      "updatedAt": 1796810545637
     },
     "seed_new_521": {
       "id": "seed_new_521",
       "category": "其他",
       "name": "微软 Office 365 订阅",
-      "brand": "微软 Microsoft",
+      "brand": "微软(Microsoft)",
       "price": 75,
       "purchaseDate": "2023-01-14",
       "expiryDate": "2024-01-14",
@@ -6587,7 +6587,7 @@
       "imgProduct": "index_img/seed_new_521_p.jpg",
       "imgCover": "index_img/seed_new_521_c.jpg",
       "createdAt": "2023-01-14",
-      "updatedAt": "2023-01-14"
+      "updatedAt": 1796810545637
     },
     "seed_new_522": {
       "id": "seed_new_522",
@@ -6625,7 +6625,7 @@
       "id": "seed_new_524",
       "category": "其他",
       "name": "知乎 盐选会员",
-      "brand": "知乎 Zhihu",
+      "brand": "知乎(Zhihu)",
       "price": 198,
       "purchaseDate": "2023-01-09",
       "expiryDate": "2024-01-09",
@@ -6635,7 +6635,7 @@
       "imgProduct": "index_img/seed_new_524_p.jpg",
       "imgCover": "index_img/seed_new_524_c.jpg",
       "createdAt": "2023-01-09",
-      "updatedAt": "2023-01-09"
+      "updatedAt": 1796810545637
     },
     "seed_new_525": {
       "id": "seed_new_525",
@@ -6724,7 +6724,7 @@
       "id": "seed_new_529",
       "category": "食品茶饮",
       "name": "洽洽 毛嗑原味瓜子 500g×3袋 大包装炒货葵花籽休闲零食",
-      "brand": "洽洽 MAOKE",
+      "brand": "洽洽(MAOKE)",
       "price": 28.8,
       "purchaseDate": "2025-07-16",
       "expiryDate": "2026-07-16",
@@ -6734,7 +6734,7 @@
       "imgProduct": "index_img/seed_new_529_p.jpg",
       "imgCover": "index_img/seed_new_529_c.jpg",
       "createdAt": "2025-07-16",
-      "updatedAt": "2025-07-16"
+      "updatedAt": 1796810545637
     },
     "seed_new_530": {
       "id": "seed_new_530",
@@ -6804,7 +6804,7 @@
       "id": "seed_new_534",
       "category": "数码电子",
       "name": "超霸（GP）5号碱性干电池 40粒 AA/R6P（耳温枪/血氧仪/血压计/血糖仪/鼠标适用）",
-      "brand": "超霸 GP",
+      "brand": "超霸(GP)",
       "price": 54.9,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
@@ -6814,13 +6814,13 @@
       "imgProduct": "index_img/seed_new_534_p.jpg",
       "imgCover": "index_img/seed_new_534_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796810545637
     },
     "seed_new_535": {
       "id": "seed_new_535",
       "category": "数码电子",
       "name": "超霸（GP）7号碱性干电池 40粒 AAA/R03（耳温枪/血氧仪/血压计/血糖仪/鼠标适用）",
-      "brand": "超霸 GP",
+      "brand": "超霸(GP)",
       "price": 55.8,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
@@ -6830,7 +6830,7 @@
       "imgProduct": "index_img/seed_new_535_p.jpg",
       "imgCover": "index_img/seed_new_535_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796810545637
     },
     "seed_new_536": {
       "id": "seed_new_536",
@@ -6885,7 +6885,7 @@
       "id": "seed_new_539",
       "category": "个护健康",
       "name": "拜耳 进口阿司匹林肠溶片 ASPRIN 300片",
-      "brand": "拜耳 BAYER",
+      "brand": "拜耳(BAYER)",
       "price": 139,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
@@ -6895,7 +6895,7 @@
       "imgProduct": "index_img/seed_new_539_p.jpg",
       "imgCover": "index_img/seed_new_539_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796810545637
     },
     "seed_new_540": {
       "id": "seed_new_540",
@@ -7653,7 +7653,7 @@
       "id": "seed_new_587",
       "category": "家居生活",
       "name": "小熊榨汁机 350mL 便携双杯",
-      "brand": "小熊",
+      "brand": "小熊(Bear)",
       "price": 99,
       "purchaseDate": "2022-01-05",
       "expiryDate": "2023-01-05",
@@ -7663,7 +7663,7 @@
       "imgProduct": "index_img/seed_new_587_p.jpg",
       "imgCover": "index_img/seed_new_587_c.jpg",
       "createdAt": "2022-01-05",
-      "updatedAt": "2022-01-05"
+      "updatedAt": 1796810545637
     },
     "seed_new_588": {
       "id": "seed_new_588",
@@ -8446,7 +8446,7 @@
       "id": "seed_new_637",
       "category": "服饰鞋包",
       "name": "优衣库摇粒绒半拉链套头衫 473141（L）",
-      "brand": "Uniqlo/优衣库",
+      "brand": "优衣库(UNIQLO)",
       "price": 129,
       "purchaseDate": "2024-12-15",
       "expiryDate": "2025-12-15",
@@ -8456,13 +8456,13 @@
       "imgProduct": "index_img/seed_new_637_p.jpg",
       "imgCover": "index_img/seed_new_637_c.jpg",
       "createdAt": "2024-12-15",
-      "updatedAt": "2024-12-15"
+      "updatedAt": 1796810545637
     },
     "seed_new_638": {
       "id": "seed_new_638",
       "category": "服饰鞋包",
       "name": "优衣库情侣素色长袜 464322",
-      "brand": "Uniqlo/优衣库",
+      "brand": "优衣库(UNIQLO)",
       "price": 20,
       "purchaseDate": "2024-12-15",
       "expiryDate": "2025-12-15",
@@ -8472,13 +8472,13 @@
       "imgProduct": "index_img/seed_new_638_p.jpg",
       "imgCover": "index_img/seed_new_638_c.jpg",
       "createdAt": "2024-12-15",
-      "updatedAt": "2024-12-15"
+      "updatedAt": 1796810545637
     },
     "seed_new_639": {
       "id": "seed_new_639",
       "category": "服饰鞋包",
       "name": "优衣库 HEATTECH 中筒条纹起居袜 471978",
-      "brand": "Uniqlo/优衣库",
+      "brand": "优衣库(UNIQLO)",
       "price": 39,
       "purchaseDate": "2024-12-15",
       "expiryDate": "2025-12-15",
@@ -8488,7 +8488,7 @@
       "imgProduct": "index_img/seed_new_639_p.jpg",
       "imgCover": "index_img/seed_new_639_c.jpg",
       "createdAt": "2024-12-15",
-      "updatedAt": "2024-12-15"
+      "updatedAt": 1796810545637
     },
     "seed_new_640": {
       "id": "seed_new_640",
