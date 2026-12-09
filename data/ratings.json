@@ -1,7 +1,439 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T09:26:51.329Z",
+  "updatedAt": "2026-12-09T10:25:44.030Z",
   "entries": {
+    "seed_new_564": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_280": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_628": {
+      "rating": 5,
+      "myNote": "完全可以替代Kayano，鞋底要是耐磨性再好一些就好了。"
+    },
+    "seed_jd_033": {
+      "rating": 1,
+      "myNote": "诈骗，就是洗衣粉"
+    },
+    "seed_296": {
+      "rating": 2,
+      "myNote": "不是纯棉的"
+    },
+    "seed_new_599": {
+      "rating": 4,
+      "myNote": "质感特别好"
+    },
+    "seed_new_647": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_592": {
+      "rating": 4,
+      "myNote": "买的时候就是看中没广告，没让我失望"
+    },
+    "seed_new_529": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_518": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_619": {
+      "rating": 5,
+      "myNote": "十年了，现在（2026）还能用，诺基亚的质量不是吹的"
+    },
+    "seed_jd_029": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_597": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_495": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_jd_050": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_598": {
+      "rating": 5,
+      "myNote": "强烈推荐，特别合适中长期出行，体积不算大，但能解决干衣服的大问题。挂一晚上，第二天能穿上干燥舒适的衣服，幸福感太强了。"
+    },
+    "seed_new_519": {
+      "rating": 4,
+      "myNote": "好东西"
+    },
+    "seed_new_617": {
+      "rating": 2,
+      "myNote": "名不符实"
+    },
+    "seed_jd_041": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_596": {
+      "rating": 4,
+      "myNote": "皮实耐用"
+    },
+    "seed_new_514": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_260": {
+      "rating": 2,
+      "myNote": "没啥卵用"
+    },
+    "seed_225": {
+      "rating": 3,
+      "myNote": "口感不错"
+    },
+    "seed_new_493": {
+      "rating": 4,
+      "myNote": "非常好骑"
+    },
+    "seed_new_604": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_623": {
+      "rating": 5,
+      "myNote": "品质很好，可以给笔记本、手机快充，接口丰富，满足多设备同时使用。"
+    },
+    "seed_new_621": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_517": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_595": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_594": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_585": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_256": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_636": {
+      "rating": 5,
+      "myNote": "踩屎感一流，非常适合跑步，800公里后退役"
+    },
+    "seed_new_630": {
+      "rating": 4,
+      "myNote": "鞋非常舒服，很适合长跑训练，K30的质量一般"
+    },
+    "seed_jd_062": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_jd_064": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_637": {
+      "rating": 4,
+      "myNote": "很舒服"
+    },
+    "seed_new_638": {
+      "rating": 5,
+      "myNote": "反复复购，经济实惠"
+    },
+    "seed_new_616": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_614": {
+      "rating": 5,
+      "myNote": "降噪效果一流"
+    },
+    "seed_new_631": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "it_mxfnvgsycqznn": {
+      "rating": 4,
+      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
+    },
+    "seed_195": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_197": {
+      "rating": 4,
+      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
+    },
+    "seed_199": {
+      "rating": 3,
+      "myNote": "穿起来跑步还不错，轻薄舒适"
+    },
+    "seed_201": {
+      "rating": 3,
+      "myNote": "性价比不错，质量也挺好"
+    },
+    "seed_205": {
+      "rating": 3,
+      "myNote": "开起来感觉车轻快了很多"
+    },
+    "seed_252": {
+      "rating": 2,
+      "myNote": "看起来行，用起来没啥用。"
+    },
+    "seed_207": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_211": {
+      "rating": 3,
+      "myNote": "收纳活页夹"
+    },
+    "seed_221": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_217": {
+      "rating": 3,
+      "myNote": "东西不错，适配九孔B5活页纸"
+    },
+    "seed_219": {
+      "rating": 3,
+      "myNote": "质感很好，就是太软了，不太实用。"
+    },
+    "seed_227": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_233": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_243": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_247": {
+      "rating": 4,
+      "myNote": "试过无数种防烫的工具，还是这个最实用！"
+    },
+    "seed_254": {
+      "rating": 3,
+      "myNote": "终于实现carplay了"
+    },
+    "seed_270": {
+      "rating": 3,
+      "myNote": "好用，第二次买了"
+    },
+    "seed_306": {
+      "rating": 3,
+      "myNote": "臭中带香"
+    },
+    "seed_290": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_321": {
+      "rating": 1,
+      "myNote": "没啥用，材质应该是钛，但还是粘锅，就是洗起来轻松一点。"
+    },
+    "seed_335": {
+      "rating": 3,
+      "myNote": "放办公室刚刚好，买了两台了，体积不大还能冷冻冷藏，冷藏的空间再规整一些就更好。"
+    },
+    "seed_337": {
+      "rating": 4,
+      "myNote": "很实用的钟。略有小贵，但省心省事，颜值也不错。"
+    },
+    "seed_343": {
+      "rating": 3,
+      "myNote": "简洁大方，空间也不错，放在客厅很好用，就是安装有点挑战性，也可以说有动手的乐趣。"
+    },
+    "seed_353": {
+      "rating": 3,
+      "myNote": "挺好用。"
+    },
+    "seed_355": {
+      "rating": 4,
+      "myNote": "签字很实用，复购。"
+    },
+    "seed_373": {
+      "rating": 3,
+      "myNote": "品质不错，迪卡侬太省钱，连口袋都要算。"
+    },
+    "seed_372": {
+      "rating": 3,
+      "myNote": "品质很好"
+    },
+    "seed_377": {
+      "rating": 3,
+      "myNote": "非常好用，解决床单总是卷起来的大问题。"
+    },
+    "seed_385": {
+      "rating": 2,
+      "myNote": "没啥用"
+    },
+    "seed_387": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_393": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_395": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_396": {
+      "rating": 3,
+      "myNote": "还不错"
+    },
+    "seed_398": {
+      "rating": 3,
+      "myNote": "复古高级感"
+    },
+    "seed_405": {
+      "rating": 2,
+      "myNote": "干的太慢，不太实用"
+    },
+    "seed_new_372": {
+      "rating": 4,
+      "myNote": "一直用这款手机壳"
+    },
+    "seed_new_373": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_513": {
+      "rating": 3,
+      "myNote": "口感不错，性价比很高"
+    },
+    "seed_new_516": {
+      "rating": 4,
+      "myNote": "高品质衬衣。"
+    },
+    "seed_jd_028": {
+      "rating": 4,
+      "myNote": "好书，值得反复看"
+    },
+    "seed_jd_060": {
+      "rating": 4,
+      "myNote": "柔软，不占地方，纸张比较宽"
+    },
+    "seed_jd_056": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_054": {
+      "rating": 4,
+      "myNote": "不断复购，瓜子大、饱满，好像停产了"
+    },
+    "seed_jd_047": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_046": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_jd_044": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_043": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_042": {
+      "rating": 3,
+      "myNote": "不断复购了，麦片大"
+    },
+    "seed_jd_040": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_026": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_jd_016": {
+      "rating": 2,
+      "myNote": "太薄"
+    },
+    "seed_new_033": {
+      "rating": 3,
+      "myNote": "很好用，品质不错，就是有点小贵"
+    },
+    "seed_new_225": {
+      "rating": 2,
+      "myNote": "平替"
+    },
+    "seed_jd_039": {
+      "rating": 3,
+      "myNote": "经济实惠好用"
+    },
+    "seed_new_298": {
+      "rating": 3,
+      "myNote": "品质挺好的"
+    },
+    "seed_new_609": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_618": {
+      "rating": 5,
+      "myNote": "给小朋友在用"
+    },
+    "seed_new_620": {
+      "rating": 5,
+      "myNote": "二手卖掉了"
+    },
+    "seed_new_359": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_407": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_490": {
+      "rating": 4,
+      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
+    },
+    "seed_new_315": {
+      "rating": 1,
+      "myNote": "太沉了，没啥用"
+    },
+    "seed_new_624": {
+      "rating": 5,
+      "myNote": "已退役"
+    },
+    "seed_new_282": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_new_612": {
+      "rating": 5,
+      "myNote": "Garmin的第三块表，功能简洁稳定，信号准。"
+    },
+    "seed_new_629": {
+      "rating": 3,
+      "myNote": "鞋底偏硬，不太适合跑步，日常穿着可以。"
+    },
     "seed_new_134": {
       "rating": 3,
       "myNote": ""
@@ -13,18 +445,6 @@
     "seed_new_222": {
       "rating": 3,
       "myNote": ""
-    },
-    "seed_new_282": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_new_298": {
-      "rating": 3,
-      "myNote": "品质挺好的"
-    },
-    "seed_new_315": {
-      "rating": 1,
-      "myNote": "太沉了，没啥用"
     },
     "seed_new_164": {
       "rating": 3,
@@ -106,14 +526,6 @@
       "rating": 3,
       "myNote": "不知道为什么好像不太好买了"
     },
-    "seed_306": {
-      "rating": 3,
-      "myNote": "臭中带香"
-    },
-    "seed_252": {
-      "rating": 2,
-      "myNote": "看起来行，用起来没啥用。"
-    },
     "seed_new_023": {
       "rating": 3,
       "myNote": "学的好辛苦"
@@ -142,49 +554,13 @@
       "rating": 3,
       "myNote": "简洁美观"
     },
-    "it_mxfnvgsycqznn": {
-      "rating": 4,
-      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
-    },
-    "seed_195": {
-      "rating": 3,
-      "myNote": ""
-    },
     "seed_294": {
       "rating": 3,
       "myNote": "日历看起来不错"
     },
-    "seed_290": {
-      "rating": 2,
-      "myNote": ""
-    },
-    "seed_207": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_201": {
-      "rating": 3,
-      "myNote": "性价比不错，质量也挺好"
-    },
-    "seed_221": {
-      "rating": 2,
-      "myNote": ""
-    },
     "seed_209": {
       "rating": 3,
       "myNote": "复购几次了"
-    },
-    "seed_211": {
-      "rating": 3,
-      "myNote": "收纳活页夹"
-    },
-    "seed_217": {
-      "rating": 3,
-      "myNote": "东西不错，适配九孔B5活页纸"
-    },
-    "seed_219": {
-      "rating": 3,
-      "myNote": "质感很好，就是太软了，不太实用。"
     },
     "seed_235": {
       "rating": 3,
@@ -210,14 +586,6 @@
       "rating": 3,
       "myNote": "信封质量不错"
     },
-    "seed_373": {
-      "rating": 3,
-      "myNote": "品质不错，迪卡侬太省钱，连口袋都要算。"
-    },
-    "seed_372": {
-      "rating": 3,
-      "myNote": "品质很好"
-    },
     "seed_360": {
       "rating": 3,
       "myNote": "颜值差了点，挺老登的，用起来还是不错，茶叶仓很好用。"
@@ -225,10 +593,6 @@
     "seed_370": {
       "rating": 3,
       "myNote": "挺实用的"
-    },
-    "seed_new_513": {
-      "rating": 3,
-      "myNote": "口感不错，性价比很高"
     },
     "seed_new_537": {
       "rating": 3,
@@ -254,25 +618,9 @@
       "rating": 3,
       "myNote": "壶型不错，出水流畅"
     },
-    "seed_247": {
-      "rating": 4,
-      "myNote": "试过无数种防烫的工具，还是这个最实用！"
-    },
-    "seed_197": {
-      "rating": 4,
-      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
-    },
-    "seed_199": {
-      "rating": 3,
-      "myNote": "穿起来跑步还不错，轻薄舒适"
-    },
     "seed_203": {
       "rating": 3,
       "myNote": "用起来还可以"
-    },
-    "seed_205": {
-      "rating": 3,
-      "myNote": "开起来感觉车轻快了很多"
     },
     "seed_213": {
       "rating": 2,
@@ -286,33 +634,13 @@
       "rating": 4,
       "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
     },
-    "seed_227": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
-    "seed_233": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_243": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
     "seed_250": {
       "rating": 3,
       "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
     },
-    "seed_254": {
-      "rating": 3,
-      "myNote": "终于实现carplay了"
-    },
     "seed_258": {
       "rating": 1,
       "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
-    },
-    "seed_270": {
-      "rating": 3,
-      "myNote": "好用，第二次买了"
     },
     "seed_274": {
       "rating": 2,
@@ -330,21 +658,9 @@
       "rating": 3,
       "myNote": "保湿能力还不错，就是塑料感太强"
     },
-    "seed_321": {
-      "rating": 1,
-      "myNote": "没啥用，材质应该是钛，但还是粘锅，就是洗起来轻松一点。"
-    },
     "seed_323": {
       "rating": 3,
       "myNote": "不错，物有所值。"
-    },
-    "seed_335": {
-      "rating": 3,
-      "myNote": "放办公室刚刚好，买了两台了，体积不大还能冷冻冷藏，冷藏的空间再规整一些就更好。"
-    },
-    "seed_337": {
-      "rating": 4,
-      "myNote": "很实用的钟。略有小贵，但省心省事，颜值也不错。"
     },
     "seed_339": {
       "rating": 4,
@@ -354,21 +670,9 @@
       "rating": 4,
       "myNote": "小巧，承托感强，办公室午休很好用。"
     },
-    "seed_343": {
-      "rating": 3,
-      "myNote": "简洁大方，空间也不错，放在客厅很好用，就是安装有点挑战性，也可以说有动手的乐趣。"
-    },
     "seed_347": {
       "rating": 3,
       "myNote": "物美价廉，平时换洗的衣服收回来挂上就行了，省心省事。"
-    },
-    "seed_353": {
-      "rating": 3,
-      "myNote": "挺好用。"
-    },
-    "seed_355": {
-      "rating": 4,
-      "myNote": "签字很实用，复购。"
     },
     "seed_364": {
       "rating": 2,
@@ -378,41 +682,9 @@
       "rating": 3,
       "myNote": "好东西，皮实耐用充电快。"
     },
-    "seed_377": {
-      "rating": 3,
-      "myNote": "非常好用，解决床单总是卷起来的大问题。"
-    },
     "seed_383": {
       "rating": 4,
       "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
-    },
-    "seed_385": {
-      "rating": 2,
-      "myNote": "没啥用"
-    },
-    "seed_387": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_393": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_395": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_396": {
-      "rating": 3,
-      "myNote": "还不错"
-    },
-    "seed_398": {
-      "rating": 3,
-      "myNote": "复古高级感"
-    },
-    "seed_405": {
-      "rating": 2,
-      "myNote": "干的太慢，不太实用"
     },
     "seed_409": {
       "rating": 3,
@@ -421,54 +693,6 @@
     "seed_411": {
       "rating": 4,
       "myNote": "多次复购"
-    },
-    "seed_new_612": {
-      "rating": 5,
-      "myNote": "Garmin的第三块表，功能简洁稳定，信号准。"
-    },
-    "seed_new_629": {
-      "rating": 3,
-      "myNote": "鞋底偏硬，不太适合跑步，日常穿着可以。"
-    },
-    "seed_new_359": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_372": {
-      "rating": 4,
-      "myNote": "一直用这款手机壳"
-    },
-    "seed_new_609": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_new_373": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_new_407": {
-      "rating": 4,
-      "myNote": ""
-    },
-    "seed_new_490": {
-      "rating": 4,
-      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
-    },
-    "seed_new_516": {
-      "rating": 4,
-      "myNote": "高品质衬衣。"
-    },
-    "seed_new_620": {
-      "rating": 5,
-      "myNote": "二手卖掉了"
-    },
-    "seed_new_618": {
-      "rating": 5,
-      "myNote": "给小朋友在用"
-    },
-    "seed_new_624": {
-      "rating": 5,
-      "myNote": "已退役"
     },
     "seed_new_002": {
       "deleted": true
@@ -573,6 +797,15 @@
       "deleted": true
     },
     "seed_new_290": {
+      "deleted": true
+    },
+    "seed_new_289": {
+      "deleted": true
+    },
+    "seed_419": {
+      "deleted": true
+    },
+    "seed_new_586": {
       "deleted": true
     }
   }
