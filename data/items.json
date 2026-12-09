@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:08:49.708Z",
+  "updatedAt": "2026-12-09T14:11:05.212Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -5835,18 +5835,8 @@
     },
     "seed_new_489": {
       "id": "seed_new_489",
-      "category": "其他",
-      "name": "【礼遇价】伸缩绳星戴露卡通可爱学生校园卡套饭卡公交地铁门禁带挂绳挂脖胸卡羊城通工作证工厂牌幼儿园接送保护套定制",
-      "brand": "",
-      "price": 8.5,
-      "purchaseDate": "2023-08-19",
-      "rating": 0,
-      "comment": "[T] 店铺：楠玥旗舰店；规格：快乐贝尔卡套+伸缩绳；订单号 3482803476580835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2023-08-19",
-      "updatedAt": "2023-08-19"
+      "deleted": true,
+      "updatedAt": 1796825447880
     },
     "seed_new_490": {
       "id": "seed_new_490",
@@ -5882,18 +5872,8 @@
     },
     "seed_new_492": {
       "id": "seed_new_492",
-      "category": "其他",
-      "name": "北京广安门维景国际大酒店维景商务大床间",
-      "brand": "",
-      "price": 939,
-      "purchaseDate": "2023-08-01",
-      "rating": 0,
-      "comment": "[T] 店铺：维景酒店集团旗舰店；订单号 3458163636066835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2023-08-01",
-      "updatedAt": "2023-08-01"
+      "deleted": true,
+      "updatedAt": 1796825422423
     },
     "seed_new_493": {
       "id": "seed_new_493",
@@ -7767,19 +7747,21 @@
     },
     "seed_new_611": {
       "id": "seed_new_611",
-      "category": "数码电子",
       "name": "华强北5代 pro2 蓝牙耳机 降噪974",
       "brand": "华强北",
       "price": 148,
       "purchaseDate": "2023-01-15",
       "expiryDate": "2024-01-15",
-      "status": "使用",
-      "rating": 0,
+      "status": "已用",
+      "category": "数码电子",
+      "source": "淘宝",
+      "rating": 1,
       "comment": "[T] 房间：牛奶厂小房间；来源：淘宝；规格：七代airpro2 超长待机降噪；到货日期：2023-01-17；已拥有 1413 天；状态：丢弃",
+      "myNote": "正垃圾",
       "imgProduct": "index_img/seed_new_611_p.jpg",
       "imgCover": "index_img/seed_new_611_c.jpg",
       "createdAt": "2023-01-15",
-      "updatedAt": "2023-01-15"
+      "updatedAt": 1796825440740
     },
     "seed_new_612": {
       "id": "seed_new_612",
