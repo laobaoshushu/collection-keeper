@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:13:40.062Z",
+  "updatedAt": "2026-12-09T07:15:58.186Z",
   "entries": {
     "it_mxfnvgsycqznn": {
       "imgProduct": "index_img/it_mxfnvgsycqznn_56d3d85e7542.jpg",
@@ -8,9 +8,9 @@
       "updatedAt": "2026-12-09T07:08:57.932Z"
     },
     "seed_new_016": {
-      "imgProduct": "index_img/seed_new_016_3a7ebadd7578.jpg",
-      "imgCover": "index_img/seed_new_016_3a7ebadd7578.jpg",
-      "updatedAt": "2026-12-09T07:09:00.678Z"
+      "imgProduct": "index_img/seed_new_016_571b28259afa.jpg",
+      "imgCover": "index_img/seed_new_016_571b28259afa.jpg",
+      "updatedAt": "2026-12-09T07:15:54.799Z"
     },
     "seed_new_022": {
       "imgProduct": "index_img/seed_new_022_8484d6bc8c25.jpg",
@@ -35,7 +35,12 @@
     "seed_304": {
       "imgProduct": "index_img/seed_304_571b28259afa.jpg",
       "imgCover": "index_img/seed_304_571b28259afa.jpg",
-      "updatedAt": "2026-12-09T07:13:40.062Z"
+      "updatedAt": "2026-12-09T07:15:55.202Z"
+    },
+    "seed_new_023": {
+      "imgProduct": "index_img/seed_new_023_ec7457f61cb2.jpg",
+      "imgCover": "index_img/seed_new_023_ec7457f61cb2.jpg",
+      "updatedAt": "2026-12-09T07:15:58.186Z"
     }
   }
 }
