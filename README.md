@@ -70,7 +70,7 @@ collection-keeper/
 ├── index_img/          # 商品图片，浏览器按需加载
 ├── data/
 │   ├── ratings.json    # 评级、评语与删除标记同步数据
-│   └── images.json     # 更新图片的仓库路径清单（首次图片同步时创建）
+│   └── images.json     # 更新图片的仓库路径清单
 ├── README.md           # 项目总览与文档入口
 ├── USER_MANUAL.md      # 完整使用说明
 └── CHANGELOG.md        # 自项目创建以来的完整更新日志
@@ -88,7 +88,7 @@ collection-keeper/
 - **IndexedDB**：保存当前浏览器中的物品主体数据和个人修改。
 - **localStorage**：保存登录信息、删除标记、待同步图片 ID 和分类等本地状态。
 - **GitHub `data/ratings.json`**：保存手动同步的评级、个人评语和删除标记。
-- **GitHub `data/images.json`**：保存物品 ID 与更新图片路径的关联，首次图片同步时自动创建。
+- **GitHub `data/images.json`**：保存物品 ID 与更新图片路径的关联；初始为空，首次更新图片时写入关联。
 - **`index_img/`**：保存从 HTML 拆分出的商品图片，以及此后增量上传的更新图片。
 
 ### 部署
