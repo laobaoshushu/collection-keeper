@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:13:41.996Z",
+  "updatedAt": "2026-12-09T14:26:11.855Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -11,9 +11,10 @@
     "美妆个护",
     "图书文具",
     "收藏爱好",
-    "其他"
+    "其他",
+    "订阅服务"
   ],
-  "catsUpdatedAt": 1796800153722,
+  "catsUpdatedAt": 1796825831450,
   "entries": {
     "seed_195": {
       "id": "seed_195",
@@ -39,18 +40,21 @@
     },
     "seed_197": {
       "id": "seed_197",
-      "category": "个护健康",
       "name": "手动洗鼻器 500ml（含90包洗鼻盐+温度贴，成人儿童适用）",
       "brand": "维德(WELLDAY)",
       "price": 27.31,
       "purchaseDate": "2026-11-16",
+      "expiryDate": "2027-11-16",
+      "status": "使用",
+      "category": "个护健康",
+      "source": "京东",
       "rating": 4,
       "comment": "[JD] 京东自营；商品标价 ¥28.31，实付 ¥27.31；医用级温和不呛鼻。",
+      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。",
       "imgProduct": "index_img/seed_197_p.jpg",
       "imgCover": "index_img/seed_197_c.jpg",
       "createdAt": "2026-11-16",
-      "updatedAt": 1796810545637,
-      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
+      "updatedAt": 1796825738563
     },
     "seed_199": {
       "id": "seed_199",
@@ -664,17 +668,21 @@
     },
     "seed_278": {
       "id": "seed_278",
-      "category": "其他",
       "name": "乒乓球拍套装 入门横直对拍（七层杨木，送拍包+3球）",
       "brand": "京东京造",
       "price": 41.9,
       "purchaseDate": "2026-09-06",
-      "rating": 0,
+      "expiryDate": "2027-09-06",
+      "status": "全新",
+      "category": "图书文具",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 京东超市；商品标价 ¥41.9，实付 ¥41.9；小学生6-12岁比赛训练，横直拍对拍。",
+      "myNote": "",
       "imgProduct": "index_img/seed_278_p.jpg",
       "imgCover": "index_img/seed_278_c.jpg",
       "createdAt": "2026-09-06",
-      "updatedAt": "2026-09-06"
+      "updatedAt": 1796825955656
     },
     "seed_280": {
       "id": "seed_280",
@@ -727,17 +735,21 @@
     },
     "seed_288": {
       "id": "seed_288",
-      "category": "其他",
       "name": "乒乓球拍 入门直拍 单支+乒乓球×3（麒麟木 高弹反胶）",
       "brand": "双鱼(DOUBLE FISH)",
       "price": 38.79,
       "purchaseDate": "2026-08-31",
-      "rating": 0,
+      "expiryDate": "2027-08-31",
+      "status": "全新",
+      "category": "图书文具",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 京东超市；商品标价 ¥38.8，合计实付 ¥38.79；ITTF认证、纯木底板双面反胶，初学训练。",
+      "myNote": "",
       "imgProduct": "index_img/seed_288_p.jpg",
       "imgCover": "index_img/seed_288_c.jpg",
       "createdAt": "2026-08-31",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796825951051
     },
     "seed_294": {
       "id": "seed_294",
@@ -2806,15 +2818,16 @@
       "price": 17.38,
       "purchaseDate": "2026-09-12",
       "expiryDate": "2027-09-12",
-      "status": "全新",
-      "category": "食品茶饮",
+      "status": "使用",
+      "category": "家居生活",
+      "source": "淘宝",
       "rating": 2,
       "comment": "[T] 店铺：白飞飞家坊工厂；规格：沙拉罐-绿色+叉子；订单号 5127747733007051924。",
       "myNote": "没啥用，塑料感太重，容积小，不好用。",
       "imgProduct": "index_img/seed_new_029_553e52efba36.jpg",
       "imgCover": "index_img/seed_new_029_553e52efba36.jpg",
       "createdAt": "2026-09-12",
-      "updatedAt": 1796801103567
+      "updatedAt": 1796826229175
     },
     "seed_new_031": {
       "id": "seed_new_031",
@@ -3055,14 +3068,15 @@
       "purchaseDate": "2026-06-27",
       "expiryDate": "2027-06-27",
       "status": "已用",
-      "category": "其他",
+      "category": "图书文具",
+      "source": "淘宝",
       "rating": 1,
       "comment": "[T] 店铺：FLOWER园艺；规格：3瓶装-【干花固色剂100ml+喷头】优惠装；订单号 5121622875122015914。",
       "myNote": "没什么卵用",
       "imgProduct": "index_img/seed_new_045_76f448528595.jpg",
       "imgCover": "index_img/seed_new_045_76f448528595.jpg",
       "createdAt": "2026-06-27",
-      "updatedAt": 1796801736639
+      "updatedAt": 1796826122939
     },
     "seed_new_047": {
       "id": "seed_new_047",
@@ -3386,18 +3400,21 @@
     },
     "seed_new_227": {
       "id": "seed_new_227",
-      "category": "其他",
       "name": "贴纸定制logo标签二维码花店不干胶商标广告外卖奶茶杯封口贴定做",
       "brand": "",
       "price": 3.4,
       "purchaseDate": "2026-05-10",
+      "expiryDate": "2027-05-10",
+      "status": "全新",
+      "category": "图书文具",
+      "source": "淘宝",
       "rating": 0,
       "comment": "[T] 店铺：广州鹏展印刷；规格：补邮费[1]；订单号 5115447612076042742。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_227_f02b8275cb5c.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_227_f02b8275cb5c.jpg",
       "createdAt": "2026-05-10",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796825972987
     },
     "seed_new_228": {
       "id": "seed_new_228",
@@ -3509,18 +3526,21 @@
     },
     "seed_new_266": {
       "id": "seed_new_266",
-      "category": "其他",
       "name": "水晶标uv转印贴贴纸定制LOGO商标丝印广告定做烫金不干胶撕膜留字",
       "brand": "",
       "price": 24.9,
       "purchaseDate": "2026-04-19",
-      "rating": 0,
+      "expiryDate": "2027-04-19",
+      "status": "使用",
+      "category": "图书文具",
+      "source": "淘宝",
+      "rating": 3,
       "comment": "[T] 店铺：弘图设计印刷工厂；规格：水晶标商标LOGO丝印贴纸厂家直销量大价优[免费设计，联系客服定制]；订单号 4502303679123006732。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_266_ef449dbb09e7.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_266_ef449dbb09e7.jpg",
       "createdAt": "2026-04-19",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796826022099
     },
     "seed_new_281": {
       "id": "seed_new_281",
@@ -3796,33 +3816,39 @@
     },
     "seed_new_308": {
       "id": "seed_new_308",
-      "category": "食品茶饮",
       "name": "咖啡滤纸咖啡过滤纸手冲咖啡滤纸V60滤纸扇形滴漏美式咖啡机滤纸",
       "brand": "",
       "price": 6.99,
       "purchaseDate": "2026-03-03",
-      "rating": 0,
+      "expiryDate": "2027-03-03",
+      "status": "全新",
+      "category": "家居生活",
+      "source": "淘宝",
+      "rating": 3,
       "comment": "[T] 店铺：漫时光coffee；规格：白色锥形01【100枚袋装】；订单号 4502092428063061106。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_308_cf32ed84bbc7.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_308_cf32ed84bbc7.jpg",
       "createdAt": "2026-03-03",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796826250435
     },
     "seed_new_309": {
       "id": "seed_new_309",
-      "category": "其他",
       "name": "【活动价】100个装白色信封加厚纯白信封信纸大小号标准信封印刷a4高档创意长条空白信封袋资料袋批发可定制定做印log",
       "brand": "",
       "price": 4.84,
       "purchaseDate": "2026-03-02",
-      "rating": 0,
+      "expiryDate": "2027-03-02",
+      "status": "已用",
+      "category": "图书文具",
+      "source": "淘宝",
+      "rating": 2,
       "comment": "[T] 店铺：哲信数码专营店；规格：白色3号/加厚120g（20个）；订单号 4502095743062015914。",
+      "myNote": "太薄",
       "imgProduct": "index_img/seed_new_309_402a3c8349da.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_309_402a3c8349da.jpg",
       "createdAt": "2026-03-02",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796825989095
     },
     "seed_new_310": {
       "id": "seed_new_310",
@@ -3856,18 +3882,21 @@
     },
     "seed_new_312": {
       "id": "seed_new_312",
-      "category": "其他",
       "name": "EPE珍珠棉泡沫条幕墙填缝实心泡沫棒圆条婚庆插花门窗密封条海绵",
       "brand": "",
       "price": 10.5,
       "purchaseDate": "2026-02-02",
-      "rating": 0,
+      "expiryDate": "2027-02-02",
+      "status": "已用",
+      "category": "家居生活",
+      "source": "淘宝",
+      "rating": 1,
       "comment": "[T] 店铺：佛山市实开五金塑料厂；规格：泡直径60mm毫米【1根2米】[6cm厘米]；订单号 5049779763197835906。",
+      "myNote": "没啥卵用",
       "imgProduct": "index_img/seed_new_312_9a8e85320217.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_312_9a8e85320217.jpg",
       "createdAt": "2026-02-02",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796826007227
     },
     "seed_new_313": {
       "id": "seed_new_313",
@@ -4135,7 +4164,7 @@
       "purchaseDate": "2025-11-07",
       "expiryDate": "2026-11-07",
       "status": "已用",
-      "category": "食品茶饮",
+      "category": "家居生活",
       "source": "淘宝",
       "rating": 4,
       "comment": "[T] 店铺：天天向上小卖铺0；规格：原木色锥形款【50片】1-2人份/张；订单号 4863345087067835906。",
@@ -4143,7 +4172,7 @@
       "imgProduct": "index_img/seed_new_339_2eab7ee01eac.jpg",
       "imgCover": "index_img/seed_new_339_2eab7ee01eac.jpg",
       "createdAt": "2025-11-07",
-      "updatedAt": 1796825080103
+      "updatedAt": 1796826276955
     },
     "seed_new_340": {
       "id": "seed_new_340",
@@ -4244,7 +4273,7 @@
       "purchaseDate": "2025-07-28",
       "expiryDate": "2026-07-28",
       "status": "使用",
-      "category": "美妆个护",
+      "category": "服饰鞋包",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：回力休闲服饰旗舰店；规格：175/L[(防紫外线upf200+)];【UPF200+大帽檐】白色(空白)；订单号 4656674919331835906。",
@@ -4252,7 +4281,7 @@
       "imgProduct": "index_img/seed_new_349_6903d8231f47.jpg",
       "imgCover": "index_img/seed_new_349_6903d8231f47.jpg",
       "createdAt": "2025-07-28",
-      "updatedAt": 1796825088706
+      "updatedAt": 1796826136915
     },
     "seed_new_350": {
       "id": "seed_new_350",
@@ -4723,7 +4752,7 @@
       "purchaseDate": "2025-01-09",
       "expiryDate": "2026-01-09",
       "status": "已用",
-      "category": "其他",
+      "category": "图书文具",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：慈囍创意工坊；规格：钱多多+元宝[20个];8.8×8.8cm（纸币对折放1-8张）；订单号 4197337238901835906。",
@@ -4731,7 +4760,7 @@
       "imgProduct": "index_img/seed_new_392_a0870201a50c.jpg",
       "imgCover": "index_img/seed_new_392_a0870201a50c.jpg",
       "createdAt": "2025-01-09",
-      "updatedAt": 1796825144254
+      "updatedAt": 1796826026787
     },
     "seed_new_393": {
       "id": "seed_new_393",
@@ -4853,7 +4882,7 @@
       "purchaseDate": "2024-08-25",
       "expiryDate": "2025-08-25",
       "status": "全新",
-      "category": "食品茶饮",
+      "category": "家居生活",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：逗比新厨仕；规格：5个装★可装1斤★1.6cm口径[送漏斗]；订单号 4018612392057835906。",
@@ -4861,7 +4890,7 @@
       "imgProduct": "index_img/seed_new_403_2c392e8f1c7c.jpg",
       "imgCover": "index_img/seed_new_403_2c392e8f1c7c.jpg",
       "createdAt": "2024-08-25",
-      "updatedAt": 1796825160757
+      "updatedAt": 1796826284064
     },
     "seed_new_404": {
       "id": "seed_new_404",
@@ -4904,7 +4933,7 @@
       "purchaseDate": "2024-08-09",
       "expiryDate": "2025-08-09",
       "status": "使用",
-      "category": "其他",
+      "category": "图书文具",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：西行邦户外用品店；规格：西部丝绸（送收纳袋）；订单号 4000197494574835906。",
@@ -4912,7 +4941,7 @@
       "imgProduct": "index_img/seed_new_406_7d0f1398d5ba.jpg",
       "imgCover": "index_img/seed_new_406_7d0f1398d5ba.jpg",
       "createdAt": "2024-08-09",
-      "updatedAt": 1796825166366
+      "updatedAt": 1796826033927
     },
     "seed_new_407": {
       "id": "seed_new_407",
@@ -5069,7 +5098,7 @@
       "purchaseDate": "2024-05-19",
       "expiryDate": "2025-05-19",
       "status": "已用",
-      "category": "其他",
+      "category": "图书文具",
       "source": "淘宝",
       "rating": 1,
       "comment": "[T] 店铺：十四工作所；规格：M5-A款 10张 100g纸；订单号 3893790708395835906。",
@@ -5077,22 +5106,12 @@
       "imgProduct": "index_img/seed_new_417_a293103240e0.jpg",
       "imgCover": "index_img/seed_new_417_a293103240e0.jpg",
       "createdAt": "2024-05-19",
-      "updatedAt": 1796825185040
+      "updatedAt": 1796825929975
     },
     "seed_new_418": {
       "id": "seed_new_418",
-      "category": "其他",
-      "name": "现货 FOURTEEN'S WORKSHOP M5/A7 六折页 折叠页 奏折页 两件包邮",
-      "brand": "",
-      "price": 12,
-      "purchaseDate": "2024-05-19",
-      "rating": 0,
-      "comment": "[T] 店铺：十四工作所；规格：M5-A款 10张 80g纸；订单号 3893790708395835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
-      "createdAt": "2024-05-19",
-      "updatedAt": "2024-05-19"
+      "deleted": true,
+      "updatedAt": 1796826060470
     },
     "seed_new_419": {
       "id": "seed_new_419",
@@ -5158,7 +5177,7 @@
       "purchaseDate": "2024-04-16",
       "expiryDate": "2025-04-16",
       "status": "使用",
-      "category": "其他",
+      "category": "图书文具",
       "source": "淘宝",
       "rating": 5,
       "comment": "[T] 店铺：联合图书音像专营店；订单号 3851852114622835906。",
@@ -5166,7 +5185,7 @@
       "imgProduct": "index_img/seed_new_423_c3c39425bbd8.jpg",
       "imgCover": "index_img/seed_new_423_c3c39425bbd8.jpg",
       "createdAt": "2024-04-16",
-      "updatedAt": 1796825190717
+      "updatedAt": 1796825935119
     },
     "seed_new_424": {
       "id": "seed_new_424",
@@ -5288,7 +5307,7 @@
       "purchaseDate": "2024-02-18",
       "expiryDate": "2025-02-18",
       "status": "使用",
-      "category": "其他",
+      "category": "数码电子",
       "source": "淘宝",
       "rating": 1,
       "comment": "[T] 店铺：铁威马旗舰店；规格：F4-423标配-新升级处理器+2.5G网口；订单号 3780625320881835906。",
@@ -5296,7 +5315,7 @@
       "imgProduct": "index_img/seed_new_443_0e5eee19f389.jpg",
       "imgCover": "index_img/seed_new_443_0e5eee19f389.jpg",
       "createdAt": "2024-02-18",
-      "updatedAt": 1796825205566
+      "updatedAt": 1796825938975
     },
     "seed_new_446": {
       "id": "seed_new_446",
@@ -5324,7 +5343,7 @@
       "purchaseDate": "2023-12-30",
       "expiryDate": "2024-12-30",
       "status": "已用",
-      "category": "食品茶饮",
+      "category": "家居生活",
       "source": "淘宝",
       "rating": 4,
       "comment": "[T] 店铺：帝国家居旗舰店；规格：绿色;301mL(含)-400mL(含)；订单号 3711625884112835906。",
@@ -5332,7 +5351,7 @@
       "imgProduct": "index_img/seed_new_447_22eee843a836.jpg",
       "imgCover": "index_img/seed_new_447_22eee843a836.jpg",
       "createdAt": "2023-12-30",
-      "updatedAt": 1796825211676
+      "updatedAt": 1796826288436
     },
     "seed_new_448": {
       "id": "seed_new_448",
@@ -5347,7 +5366,7 @@
       "purchaseDate": "2023-12-03",
       "expiryDate": "2024-12-03",
       "status": "使用",
-      "category": "其他",
+      "category": "图书文具",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：驿墨阁旗舰店；规格：【画芯】原版尺寸51.5*1280cm;馆藏级高清微喷;绢布（推荐）；订单号 3659396365182835906。",
@@ -5355,7 +5374,7 @@
       "imgProduct": "index_img/seed_new_449_d1efac5dce4c.jpg",
       "imgCover": "index_img/seed_new_449_d1efac5dce4c.jpg",
       "createdAt": "2023-12-03",
-      "updatedAt": 1796825214793
+      "updatedAt": 1796825917703
     },
     "seed_new_450": {
       "id": "seed_new_450",
@@ -5593,7 +5612,7 @@
       "purchaseDate": "2023-09-12",
       "expiryDate": "2024-09-12",
       "status": "全新",
-      "category": "其他",
+      "category": "家居生活",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：晨运动绷带；规格：210*140银色（10条）；订单号 3518737632472835906。",
@@ -5601,7 +5620,7 @@
       "imgProduct": "index_img/seed_new_474_8d1e13a91c3b.jpg",
       "imgCover": "index_img/seed_new_474_8d1e13a91c3b.jpg",
       "createdAt": "2023-09-12",
-      "updatedAt": 1796825237929
+      "updatedAt": 1796826054736
     },
     "seed_new_475": {
       "id": "seed_new_475",
@@ -5683,7 +5702,7 @@
       "purchaseDate": "2023-09-12",
       "expiryDate": "2024-09-12",
       "status": "全新",
-      "category": "其他",
+      "category": "家居生活",
       "source": "淘宝",
       "rating": 3,
       "comment": "[T] 店铺：HIKEMAN户外；规格：大号[12.7x1.2cm]；订单号 3518625384647835906。",
@@ -5691,7 +5710,7 @@
       "imgProduct": "index_img/seed_new_479_2ad42fe990bd.jpg",
       "imgCover": "index_img/seed_new_479_2ad42fe990bd.jpg",
       "createdAt": "2023-09-12",
-      "updatedAt": 1796825268661
+      "updatedAt": 1796826043096
     },
     "seed_new_480": {
       "id": "seed_new_480",
@@ -6238,7 +6257,7 @@
       "purchaseDate": "2023-01-08",
       "expiryDate": "2024-01-08",
       "status": "使用",
-      "category": "其他",
+      "category": "订阅服务",
       "source": "其他",
       "rating": 3,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；已拥有 1419 天（¥0.19/天）；原分类标注「电子订阅服务」。",
@@ -6246,7 +6265,7 @@
       "imgProduct": "index_img/seed_new_517_p.jpg",
       "imgCover": "index_img/seed_new_517_c.jpg",
       "createdAt": "2023-01-08",
-      "updatedAt": 1796811272929
+      "updatedAt": 1796825853216
     },
     "seed_new_518": {
       "id": "seed_new_518",
@@ -6256,7 +6275,7 @@
       "purchaseDate": "2023-01-14",
       "expiryDate": "2024-01-14",
       "status": "使用",
-      "category": "其他",
+      "category": "订阅服务",
       "source": "其他",
       "rating": 5,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；2TB 存储；已拥有 1413 天（¥0.58/天）；原分类标注「电子订阅服务」。",
@@ -6264,7 +6283,7 @@
       "imgProduct": "index_img/seed_new_518_p.jpg",
       "imgCover": "index_img/seed_new_518_c.jpg",
       "createdAt": "2023-01-14",
-      "updatedAt": 1796811677244
+      "updatedAt": 1796825859353
     },
     "seed_new_519": {
       "id": "seed_new_519",
@@ -6274,7 +6293,7 @@
       "purchaseDate": "2022-11-21",
       "expiryDate": "2023-11-21",
       "status": "使用",
-      "category": "其他",
+      "category": "订阅服务",
       "source": "其他",
       "rating": 4,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；已拥有 1467 天（¥0.16/天）；原分类标注「电子订阅服务」。",
@@ -6282,103 +6301,115 @@
       "imgProduct": "index_img/seed_new_519_p.jpg",
       "imgCover": "index_img/seed_new_519_c.jpg",
       "createdAt": "2022-11-21",
-      "updatedAt": 1796811509629
+      "updatedAt": 1796825883775
     },
     "seed_new_520": {
       "id": "seed_new_520",
-      "category": "其他",
       "name": "QQ音乐 豪华绿钻（×2）",
       "brand": "腾讯(QQ音乐)",
       "price": 316,
       "purchaseDate": "2022-10-21",
       "expiryDate": "2023-10-21",
       "status": "使用",
-      "rating": 0,
+      "category": "订阅服务",
+      "source": "其他",
+      "rating": 4,
       "comment": "数量 2；分类：电子订阅服务；房间：网络；数量 2；已拥有 1498 天（¥0.11/天）；原分类标注「电子订阅服务」。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_520_p.jpg",
       "imgCover": "index_img/seed_new_520_c.jpg",
       "createdAt": "2022-10-21",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796825872271
     },
     "seed_new_521": {
       "id": "seed_new_521",
-      "category": "其他",
       "name": "微软 Office 365 订阅",
       "brand": "微软(Microsoft)",
       "price": 75,
       "purchaseDate": "2023-01-14",
       "expiryDate": "2024-01-14",
       "status": "使用",
-      "rating": 0,
+      "category": "订阅服务",
+      "source": "其他",
+      "rating": 5,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；已拥有 1413 天（¥0.05/天）；原分类标注「电子订阅服务」。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_521_p.jpg",
       "imgCover": "index_img/seed_new_521_c.jpg",
       "createdAt": "2023-01-14",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796825848408
     },
     "seed_new_522": {
       "id": "seed_new_522",
-      "category": "其他",
       "name": "我的物品 白银会员",
       "brand": "我的物品",
       "price": 60,
       "purchaseDate": "2022-10-21",
       "expiryDate": "2023-10-21",
       "status": "使用",
-      "rating": 0,
+      "category": "订阅服务",
+      "source": "其他",
+      "rating": 4,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；本应用白银会员；已拥有 1498 天（¥0.04/天）；原分类标注「电子订阅服务」。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_522_p.jpg",
       "imgCover": "index_img/seed_new_522_c.jpg",
       "createdAt": "2022-10-21",
-      "updatedAt": "2022-10-21"
+      "updatedAt": 1796825878617
     },
     "seed_new_523": {
       "id": "seed_new_523",
-      "category": "其他",
       "name": "一生足迹 App 会员",
       "brand": "一生足迹",
       "price": 15,
       "purchaseDate": "2023-01-15",
       "expiryDate": "2024-01-15",
       "status": "使用",
-      "rating": 0,
+      "category": "订阅服务",
+      "source": "其他",
+      "rating": 5,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；已拥有 1412 天（¥0.01/天）；原分类标注「电子订阅服务」。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_523_p.jpg",
       "imgCover": "index_img/seed_new_523_c.jpg",
       "createdAt": "2023-01-15",
-      "updatedAt": "2023-01-15"
+      "updatedAt": 1796825843684
     },
     "seed_new_524": {
       "id": "seed_new_524",
-      "category": "其他",
       "name": "知乎 盐选会员",
       "brand": "知乎(Zhihu)",
       "price": 198,
       "purchaseDate": "2023-01-09",
       "expiryDate": "2024-01-09",
       "status": "使用",
-      "rating": 0,
+      "category": "订阅服务",
+      "source": "其他",
+      "rating": 2,
       "comment": "数量 1；分类：电子订阅服务；房间：网络；数量 1；已拥有 1418 天（¥0.14/天）；原分类标注「电子订阅服务」。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_524_p.jpg",
       "imgCover": "index_img/seed_new_524_c.jpg",
       "createdAt": "2023-01-09",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796825866376
     },
     "seed_new_525": {
       "id": "seed_new_525",
-      "category": "食品茶饮",
       "name": "杜康 陈酿6 52度浓香型纯粮白酒 500mL（单瓶装）",
       "brand": "杜康",
       "price": 49,
       "purchaseDate": "2025-07-16",
       "expiryDate": "2026-07-16",
       "status": "使用",
-      "rating": 0,
+      "category": "食品茶饮",
+      "source": "京东",
+      "rating": 4,
       "comment": "[JD] 数量 1；房间：江畔花园客厅；链接 3.cn；已拥有 499 天（¥0.10/天）；原分类标注「食品」。",
+      "myNote": "出人意料的好口感",
       "imgProduct": "index_img/seed_new_525_p.jpg",
       "imgCover": "index_img/seed_new_525_c.jpg",
       "createdAt": "2025-07-16",
-      "updatedAt": "2025-07-16"
+      "updatedAt": 1796826271612
     },
     "seed_new_526": {
       "id": "seed_new_526",
