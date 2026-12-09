@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:12:46.373Z",
+  "updatedAt": "2026-12-09T14:13:41.996Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -5101,18 +5101,21 @@
     },
     "seed_new_420": {
       "id": "seed_new_420",
-      "category": "食品茶饮",
       "name": "【2021年份木塞】奔富Bin389赤霞珠设拉子干红葡萄酒750ml*6瓶",
       "brand": "",
       "price": 2683,
       "purchaseDate": "2024-05-17",
-      "rating": 0,
+      "expiryDate": "2025-05-17",
+      "status": "使用",
+      "category": "食品茶饮",
+      "source": "淘宝",
+      "rating": 4,
       "comment": "[T] 店铺：天猫超市；订单号 3891682550101835906。",
-      "imgProduct": "",
-      "imgOrder": "",
-      "imgCover": "",
+      "myNote": "请客用的",
+      "imgProduct": "index_img/seed_new_420_d3760c4a8352.jpg",
+      "imgCover": "index_img/seed_new_420_d3760c4a8352.jpg",
       "createdAt": "2024-05-17",
-      "updatedAt": "2024-05-17"
+      "updatedAt": 1796825618008
     },
     "seed_new_421": {
       "id": "seed_new_421",
