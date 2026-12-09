@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:55:23.676Z",
+  "updatedAt": "2026-12-09T04:53:18.275Z",
   "entries": {
     "seed_197": {
       "rating": 4,
@@ -41,6 +41,10 @@
     "seed_243": {
       "rating": 3,
       "myNote": "很实用的小夜灯。"
+    },
+    "seed_247": {
+      "rating": 4,
+      "myNote": "试过无数种防烫的工具，还是这个最实用！"
     },
     "seed_250": {
       "rating": 3,
@@ -174,17 +178,21 @@
       "rating": 4,
       "myNote": "很适合做明信片的纸。"
     },
-    "seed_new_021": {
-      "rating": 4,
-      "myNote": "口感丰富，做工精良，果香浓厚，值得推荐！"
-    },
     "seed_new_022": {
       "rating": 4,
       "myNote": ""
     },
+    "seed_new_028": {
+      "rating": 3,
+      "myNote": "简洁美观"
+    },
     "seed_new_027": {
       "rating": 3,
       "myNote": "很实用，解决了蒸东西的痛点。"
+    },
+    "seed_new_021": {
+      "rating": 4,
+      "myNote": "口感丰富，做工精良，果香浓厚，值得推荐！"
     },
     "seed_new_029": {
       "rating": 2,
@@ -254,9 +262,37 @@
       "rating": 3,
       "myNote": ""
     },
+    "seed_new_513": {
+      "rating": 3,
+      "myNote": "口感不错，性价比很高"
+    },
     "seed_new_516": {
       "rating": 4,
       "myNote": "高品质衬衣。"
+    },
+    "seed_new_527": {
+      "rating": 3,
+      "myNote": "永久了还是会发硬"
+    },
+    "seed_new_528": {
+      "rating": 3,
+      "myNote": "反复复购"
+    },
+    "seed_new_537": {
+      "rating": 3,
+      "myNote": "质量不错"
+    },
+    "seed_new_601": {
+      "rating": 3,
+      "myNote": "壶型不错，出水流畅"
+    },
+    "seed_new_602": {
+      "rating": 3,
+      "myNote": "反复复购"
+    },
+    "seed_new_606": {
+      "rating": 3,
+      "myNote": "刷的时间有点长，其他还好"
     },
     "seed_new_002": {
       "deleted": true
