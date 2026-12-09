@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:13:45.927Z",
+  "updatedAt": "2026-12-09T07:16:03.618Z",
   "entries": {
     "seed_195": {
       "rating": 3,
@@ -257,6 +257,10 @@
     "seed_new_022": {
       "rating": 4,
       "myNote": ""
+    },
+    "seed_new_023": {
+      "rating": 3,
+      "myNote": "学的好辛苦"
     },
     "seed_new_028": {
       "rating": 3,
