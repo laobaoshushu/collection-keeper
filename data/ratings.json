@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T04:53:18.275Z",
+  "updatedAt": "2026-12-09T05:04:57.358Z",
   "entries": {
+    "it_mxfnvgsycqznn": {
+      "rating": 4,
+      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。"
+    },
     "seed_197": {
       "rating": 4,
       "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
@@ -9,6 +13,10 @@
     "seed_199": {
       "rating": 3,
       "myNote": "穿起来跑步还不错，轻薄舒适"
+    },
+    "seed_201": {
+      "rating": 3,
+      "myNote": "性价比不错，质量也挺好"
     },
     "seed_203": {
       "rating": 3,
@@ -18,6 +26,18 @@
       "rating": 3,
       "myNote": "开起来感觉车轻快了很多"
     },
+    "seed_207": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_209": {
+      "rating": 3,
+      "myNote": "复购几次了"
+    },
+    "seed_211": {
+      "rating": 3,
+      "myNote": "收纳活页夹"
+    },
     "seed_213": {
       "rating": 2,
       "myNote": "没啥用，也太粗糙了"
@@ -26,9 +46,17 @@
       "rating": 2,
       "myNote": "看起来很专业，容量太小。"
     },
+    "seed_217": {
+      "rating": 3,
+      "myNote": "东西不错，适配九孔B5活页纸"
+    },
     "seed_219": {
       "rating": 3,
       "myNote": "质感很好，就是太软了，不太实用。"
+    },
+    "seed_221": {
+      "rating": 2,
+      "myNote": ""
     },
     "seed_223": {
       "rating": 4,
@@ -37,6 +65,18 @@
     "seed_227": {
       "rating": 3,
       "myNote": "很实用的小夜灯。"
+    },
+    "seed_229": {
+      "rating": 2,
+      "myNote": "还行吧，没想象中这么实用"
+    },
+    "seed_235": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_237": {
+      "rating": 3,
+      "myNote": "挺牢固的，挂脸盆刚刚好。"
     },
     "seed_243": {
       "rating": 3,
@@ -122,9 +162,25 @@
       "rating": 4,
       "myNote": "签字很实用，复购。"
     },
+    "seed_360": {
+      "rating": 3,
+      "myNote": "颜值差了点，挺老登的，用起来还是不错，茶叶仓很好用。"
+    },
     "seed_364": {
       "rating": 2,
       "myNote": "太大了，不实用。"
+    },
+    "seed_370": {
+      "rating": 3,
+      "myNote": "挺实用的"
+    },
+    "seed_372": {
+      "rating": 3,
+      "myNote": "品质很好"
+    },
+    "seed_373": {
+      "rating": 3,
+      "myNote": "品质不错，迪卡侬太省钱，连口袋都要算。"
     },
     "seed_375": {
       "rating": 3,
@@ -173,6 +229,14 @@
     "seed_411": {
       "rating": 4,
       "myNote": "多次复购"
+    },
+    "seed_421": {
+      "rating": 3,
+      "myNote": "信封质量不错"
+    },
+    "seed_425": {
+      "rating": 2,
+      "myNote": "太薄了"
     },
     "seed_new_016": {
       "rating": 4,
@@ -294,6 +358,10 @@
       "rating": 3,
       "myNote": "刷的时间有点长，其他还好"
     },
+    "seed_new_627": {
+      "rating": 3,
+      "myNote": "替换原装的耳塞，还不错。"
+    },
     "seed_new_002": {
       "deleted": true
     },
@@ -379,6 +447,12 @@
       "deleted": true
     },
     "seed_new_026": {
+      "deleted": true
+    },
+    "seed_391": {
+      "deleted": true
+    },
+    "seed_415": {
       "deleted": true
     }
   }
