@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T07:54:36.884Z",
+  "updatedAt": "2026-12-09T08:27:28.101Z",
   "entries": {
     "seed_new_022": {
       "imgProduct": "index_img/seed_new_022_8484d6bc8c25.jpg",
@@ -446,6 +446,196 @@
       "imgProduct": "index_img/seed_new_325_098250f64709.jpg",
       "imgCover": "index_img/seed_new_325_098250f64709.jpg",
       "updatedAt": "2026-12-09T07:54:36.884Z"
+    },
+    "seed_jd_003": {
+      "imgProduct": "index_img/jd_100192458158_a59e8919beb6.jpg",
+      "imgCover": "index_img/jd_100192458158_a59e8919beb6.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_004": {
+      "imgProduct": "index_img/jd_100120420488_ebdb9127020e.jpg",
+      "imgCover": "index_img/jd_100120420488_ebdb9127020e.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_006": {
+      "imgProduct": "index_img/jd_100057248755_2385132bf4a0.jpg",
+      "imgCover": "index_img/jd_100057248755_2385132bf4a0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_008": {
+      "imgProduct": "index_img/jd_100305263458_4f37ab9e05f0.jpg",
+      "imgCover": "index_img/jd_100305263458_4f37ab9e05f0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_009": {
+      "imgProduct": "index_img/jd_100228752923_4f37ab9e05f0.jpg",
+      "imgCover": "index_img/jd_100228752923_4f37ab9e05f0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_010": {
+      "imgProduct": "index_img/jd_100302692926_e9d02ebb983e.jpg",
+      "imgCover": "index_img/jd_100302692926_e9d02ebb983e.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_011": {
+      "imgProduct": "index_img/jd_100068660927_bd749de6c618.jpg",
+      "imgCover": "index_img/jd_100068660927_bd749de6c618.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_012": {
+      "imgProduct": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "imgCover": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_015": {
+      "imgProduct": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "imgCover": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_018": {
+      "imgProduct": "index_img/jd_100058741975_283dea3a48c1.jpg",
+      "imgCover": "index_img/jd_100058741975_283dea3a48c1.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_019": {
+      "imgProduct": "index_img/jd_100228159471_1e3613304543.jpg",
+      "imgCover": "index_img/jd_100228159471_1e3613304543.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_020": {
+      "imgProduct": "index_img/jd_100313447296_ca67e50c59b9.jpg",
+      "imgCover": "index_img/jd_100313447296_ca67e50c59b9.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_021": {
+      "imgProduct": "index_img/jd_100298552344_ca7f62c26d0d.jpg",
+      "imgCover": "index_img/jd_100298552344_ca7f62c26d0d.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_022": {
+      "imgProduct": "index_img/jd_100202285283_2a7bc73938e6.jpg",
+      "imgCover": "index_img/jd_100202285283_2a7bc73938e6.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_024": {
+      "imgProduct": "index_img/jd_100089283148_b04f6fdd6fa1.jpg",
+      "imgCover": "index_img/jd_100089283148_b04f6fdd6fa1.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_025": {
+      "imgProduct": "index_img/jd_100265658092_1c07378e5254.jpg",
+      "imgCover": "index_img/jd_100265658092_1c07378e5254.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_026": {
+      "imgProduct": "index_img/jd_100104245676_64c7843632ee.jpg",
+      "imgCover": "index_img/jd_100104245676_64c7843632ee.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_027": {
+      "imgProduct": "index_img/jd_100093268135_7cc1e721a7f5.jpg",
+      "imgCover": "index_img/jd_100093268135_7cc1e721a7f5.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_029": {
+      "imgProduct": "index_img/jd_100213540737_fcf4267b1fb0.jpg",
+      "imgCover": "index_img/jd_100213540737_fcf4267b1fb0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_030": {
+      "imgProduct": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "imgCover": "index_img/jd_100002342622_9edf538880d5.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_033": {
+      "imgProduct": "index_img/jd_100267251844_ea8e8b685caf.jpg",
+      "imgCover": "index_img/jd_100267251844_ea8e8b685caf.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_036": {
+      "imgProduct": "index_img/jd_100011096789_270f6d240e97.jpg",
+      "imgCover": "index_img/jd_100011096789_270f6d240e97.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_037": {
+      "imgProduct": "index_img/jd_100319124376_34075585f4a9.jpg",
+      "imgCover": "index_img/jd_100319124376_34075585f4a9.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_038": {
+      "imgProduct": "index_img/jd_100123207677_09477f80bfa1.jpg",
+      "imgCover": "index_img/jd_100123207677_09477f80bfa1.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_039": {
+      "imgProduct": "index_img/jd_100079681768_09b4674cefd0.jpg",
+      "imgCover": "index_img/jd_100079681768_09b4674cefd0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_040": {
+      "imgProduct": "index_img/jd_100231095295_348dbca8584f.jpg",
+      "imgCover": "index_img/jd_100231095295_348dbca8584f.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_042": {
+      "imgProduct": "index_img/jd_100011096789_270f6d240e97.jpg",
+      "imgCover": "index_img/jd_100011096789_270f6d240e97.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_043": {
+      "imgProduct": "index_img/jd_100276168744_eb9c2e3409b0.jpg",
+      "imgCover": "index_img/jd_100276168744_eb9c2e3409b0.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_044": {
+      "imgProduct": "index_img/jd_100048742233_245e6977ba75.jpg",
+      "imgCover": "index_img/jd_100048742233_245e6977ba75.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_045": {
+      "imgProduct": "index_img/jd_100067042282_e75419b39b7b.jpg",
+      "imgCover": "index_img/jd_100067042282_e75419b39b7b.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_046": {
+      "imgProduct": "index_img/jd_100315673186_9b11d3dae461.jpg",
+      "imgCover": "index_img/jd_100315673186_9b11d3dae461.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_047": {
+      "imgProduct": "index_img/jd_100048742233_245e6977ba75.jpg",
+      "imgCover": "index_img/jd_100048742233_245e6977ba75.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_050": {
+      "imgProduct": "index_img/jd_100066381238_b9e991e9fb5b.jpg",
+      "imgCover": "index_img/jd_100066381238_b9e991e9fb5b.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_053": {
+      "imgProduct": "index_img/jd_100197538137_c4fda2acc31a.jpg",
+      "imgCover": "index_img/jd_100197538137_c4fda2acc31a.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_054": {
+      "imgProduct": "index_img/jd_100174783289_0c5d0e2de6c4.jpg",
+      "imgCover": "index_img/jd_100174783289_0c5d0e2de6c4.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_055": {
+      "imgProduct": "index_img/jd_100090918509_1cff952e1214.jpg",
+      "imgCover": "index_img/jd_100090918509_1cff952e1214.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_056": {
+      "imgProduct": "index_img/jd_100124359699_eb1124871b46.jpg",
+      "imgCover": "index_img/jd_100124359699_eb1124871b46.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
+    },
+    "seed_jd_060": {
+      "imgProduct": "index_img/jd_100025812356_481bc864686b.jpg",
+      "imgCover": "index_img/jd_100025812356_481bc864686b.jpg",
+      "updatedAt": "2026-12-09T08:27:28.101Z"
     }
   }
 }
