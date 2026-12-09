@@ -251,6 +251,12 @@
     .form-grid,.img-row{grid-template-columns:1fr}
     .modal{border-radius:16px}
   }
+  .bsuggest{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-height:112px;overflow-y:auto}
+  .bsuggest[hidden]{display:none}
+  .bsuggest .bs-lbl{font-size:11.5px;color:#8a93a5}
+  .bsuggest button{border:1px solid #d7dbe5;background:#f7f9fd;border-radius:8px;padding:4px 9px;font-size:12.5px;color:#333;cursor:pointer;line-height:1.3}
+  .bsuggest button:hover,.bsuggest button:active{background:#eef3ff;border-color:#9fb4e4}
+  .bsuggest button b{color:#8a93a5;font-weight:400;margin-left:4px;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -343,9 +349,10 @@
           <label id="lblName">物品名称 *</label>
           <input id="fName" placeholder="商品名称">
         </div>
-        <div class="field">
+        <div class="field field-brand">
           <label>品牌</label>
-          <input id="fBrand" placeholder="品牌（可留空）">
+          <input id="fBrand" placeholder="品牌（可留空）" autocomplete="off">
+          <div id="brandSuggest" class="bsuggest" hidden></div>
         </div>
         <div class="field">
           <label>购买价格（元）</label>
@@ -9400,7 +9407,7 @@ function fillFromOcr(){
   const title = extractTitle(p);
 
   if(title && !$('fName').value.trim())  $('fName').value = title;
-  if(brand && !$('fBrand').value.trim()) $('fBrand').value = brand;
+  if(brand && !$('fBrand').value.trim()) $('fBrand').value = canonicalBrand(brand);
   if(price != null && !$('fPrice').value) $('fPrice').value = price;
   if(date && !$('fDate').value){
     $('fDate').value = date;
@@ -9934,12 +9941,83 @@ async function copyItemNamePrefix(name){
   toast(copied ? '已复制物品名称前 10 个字符' : '浏览器未允许自动复制，请手动复制物品名称');
 }
 
+/* 品牌输入提示：列出库里已有品牌（按使用次数排序），避免同一品牌录成多种写法 */
+function brandIndex(){
+  const map = new Map();
+  for(const it of items){
+    const b = (it.brand || '').trim();
+    if(!b) continue;
+    map.set(b, (map.get(b) || 0) + 1);
+  }
+  return map;
+}
+/* 按输入内容匹配已有品牌，命中次数多的排前面 */
+function brandMatches(q){
+  const kw = (q || '').trim();
+  const all = [...brandIndex().entries()];
+  if(!kw) return all.sort((a, b)=> b[1] - a[1] || a[0].localeCompare(b[0], 'zh')).slice(0, 8);
+  const k = normBrand(kw);
+  const pk = brandParts(kw);
+  return all.map(([b, n])=>{
+    const nb = normBrand(b), qb = brandParts(b);
+    let score = 0;
+    if(nb === k) score = 100;
+    else if(nb.includes(k)) score = 80;
+    else if(pk.cn && qb.cn.includes(pk.cn)) score = 60;
+    else if(pk.en && qb.en.includes(pk.en)) score = 50;
+    return { b, n, score };
+  }).filter(x=> x.score > 0)
+    .sort((a, b)=> b.score - a.score || b.n - a.n || a.b.localeCompare(b.b, 'zh'))
+    .slice(0, 8)
+    .map(x=> [x.b, x.n]);
+}
+/* 品牌输入时在输入框下方浮出已有品牌，点一下即填入规范写法 */
+function renderBrandSuggest(q){
+  const box = $('brandSuggest');
+  if(!box) return;
+  if(modalReadonly){ box.hidden = true; box.innerHTML = ''; return; }
+  const list = brandMatches(q);
+  if(!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<span class="bs-lbl">${(q || '').trim() ? '建议' : '常用'}</span>` +
+    list.map(x=> `<button type="button" data-brand="${esc(x[0])}">${esc(x[0])}<b>${x[1]}</b></button>`).join('');
+}
+/* 拆出品牌的「中文段」与「英文段」，用于判断两种写法是不是同一个品牌 */
+function brandParts(b){
+  const s = String(b || '').replace(/（/g,'(').replace(/）/g,')');
+  const cn = (s.match(/[\u4e00-\u9fa5·]+/g) || []).join('');
+  const en = (s.match(/[A-Za-z0-9&.\-]+/g) || []).join('').toLowerCase();
+  return { cn, en };
+}
+/* 输入的品牌若与已有品牌是同一种写法差异（空格、括号、大小写），或中文段完全相同且库里只有一个候选，
+   统一成库里已有的写法，避免同一品牌出现多种格式 */
+function canonicalBrand(v){
+  const raw = (v || '').trim();
+  if(!raw) return '';
+  const key = normBrand(raw);
+  const all = [...brandIndex().keys()];
+  if(all.includes(raw)) return raw;
+  for(const b of all){
+    if(b !== raw && normBrand(b) === key) return b;
+  }
+  const p = brandParts(raw);
+  const cands = all.filter(b=>{
+    if(b === raw) return false;
+    const q = brandParts(b);
+    if(p.cn) return q.cn === p.cn;
+    return !!p.en && q.en === p.en;
+  });
+  if(cands.length === 1) return cands[0];
+  return raw;
+}
+
 function openModal(id){
   productImportToken++;
   if(!id && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   const admin = isAdmin();
   setModalMode(!admin);
   resetForm();
+  renderBrandSuggest('');
   const it = items.find(x=> x.id === id);
   if(it){
     editingId = it.id;
@@ -9962,10 +10040,11 @@ function openModal(id){
     $('modalTitle').textContent = '添加收藏';
   }
   $('mask').hidden = false;
+  if(it) $('brandSuggest').hidden = true;
   if(it && admin) copyItemNamePrefix(it.name);
 }
 
-function closeModal(){ productImportToken++; $('mask').hidden = true; }
+function closeModal(){ productImportToken++; $('mask').hidden = true; const bs=$('brandSuggest'); if(bs) bs.hidden = true; }
 
 async function handleFile(file){
   if(!file) return;
@@ -10207,18 +10286,35 @@ async function importClipboardProduct(){
 
 $('modalClose').addEventListener('click', closeModal);
 $('cancelBtn').addEventListener('click', closeModal);
+
+/* 品牌输入提示：输入时按已有品牌匹配，点一下即填入规范写法 */
+$('fBrand').addEventListener('input', e=> renderBrandSuggest(e.target.value));
+$('fBrand').addEventListener('focus', e=> renderBrandSuggest(e.target.value));
+$('brandSuggest').addEventListener('pointerdown', e=>{
+  const btn = e.target.closest('button[data-brand]');
+  if(!btn) return;
+  e.preventDefault();
+  $('fBrand').value = btn.dataset.brand;
+  $('brandSuggest').hidden = true;
+});
+document.addEventListener('pointerdown', e=>{
+  if(!e.target.closest('.field-brand')) $('brandSuggest').hidden = true;
+});
 $('mask').addEventListener('click', e=>{ if(e.target === $('mask')) closeModal(); });
 
 $('saveBtn').addEventListener('click', async ()=>{
   const name = $('fName').value.trim();
   if(!name){ toast('请填写物品名称'); return; }
+  const rawBrand = $('fBrand').value.trim();
+  const brandVal = canonicalBrand(rawBrand);
+  if(brandVal !== rawBrand){ $('fBrand').value = brandVal; }
   const old = editingId ? items.find(x=> x.id === editingId) : null;
   const oldImage = old ? (old.imgProduct || null) : null;
   const imageChanged = form.imgProduct !== oldImage;
   const record = {
     id: editingId || uid(),
     name,
-    brand: $('fBrand').value.trim(),
+    brand: brandVal,
     price: $('fPrice').value === '' ? '' : Number($('fPrice').value),
     purchaseDate: $('fDate').value,
     expiryDate: $('fExpiry').value,
@@ -10244,7 +10340,7 @@ $('saveBtn').addEventListener('click', async ()=>{
   try{ persist(); render(); } finally { keepScrollOnce = false; }
   window.scrollTo(0, scrollY);
   closeModal();
-  toast((editingId ? '已更新' : '已加入收藏') + (imageChanged ? '；图片待同步' : ''));
+  toast((brandVal !== rawBrand ? '品牌已统一为「' + brandVal + '」，' : '') + (editingId ? '已更新' : '已加入收藏') + (imageChanged ? '；图片待同步' : ''));
 });
 
 /* 删除墓碑：记录被删条目，防止 init 从种子补回，并随评级一起同步到云端 */
