@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:30:27.691Z",
+  "updatedAt": "2026-12-09T08:43:35.615Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -8321,19 +8321,20 @@
     },
     "seed_new_629": {
       "id": "seed_new_629",
-      "category": "服饰鞋包",
       "name": "ASICS SUPERBLAST",
       "brand": "亚瑟士(ASICS)",
       "price": 439,
       "purchaseDate": "2025-07-09",
       "expiryDate": "2026-07-09",
       "status": "使用",
-      "rating": 0,
+      "category": "服饰鞋包",
+      "rating": 3,
       "comment": "房间：江畔花园客厅；已拥有 507 天",
+      "myNote": "鞋底偏硬，不太适合跑步，日常穿着可以。",
       "imgProduct": "index_img/seed_new_629_p.jpg",
       "imgCover": "index_img/seed_new_629_c.jpg",
       "createdAt": "2025-07-09",
-      "updatedAt": "2025-07-09"
+      "updatedAt": 1796805805133
     },
     "seed_new_630": {
       "id": "seed_new_630",
