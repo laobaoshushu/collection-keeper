@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T13:20:15.498Z",
+  "updatedAt": "2026-12-09T14:09:38.781Z",
   "entries": {
     "seed_260": {
       "rating": 2,
@@ -450,6 +450,10 @@
       "rating": 3,
       "myNote": ""
     },
+    "seed_new_299": {
+      "rating": 3,
+      "myNote": "挺有惠州特色"
+    },
     "seed_new_164": {
       "rating": 3,
       "myNote": "不记得了"
@@ -550,17 +554,73 @@
       "rating": 3,
       "myNote": "简洁美观"
     },
+    "seed_new_331": {
+      "rating": 3,
+      "myNote": "还不错，平替原厂刷头"
+    },
+    "seed_new_338": {
+      "rating": 4,
+      "myNote": "果香浓郁，口感丰富"
+    },
+    "seed_new_339": {
+      "rating": 4,
+      "myNote": "经常复购"
+    },
+    "seed_new_345": {
+      "rating": 4,
+      "myNote": "在不同平台多次复购了"
+    },
+    "seed_new_347": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_349": {
+      "rating": 3,
+      "myNote": "比较少用"
+    },
     "seed_new_353": {
       "rating": 3,
       "myNote": "东西一般，重在性价比，二手买来的，能用就行"
+    },
+    "seed_new_354": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_355": {
+      "rating": 4,
+      "myNote": "小玩意解决大问题"
+    },
+    "seed_new_356": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_357": {
+      "rating": 4,
+      "myNote": "除了贵，没啥不好"
+    },
+    "seed_new_358": {
+      "rating": 4,
+      "myNote": "多次复购了，包揽了我的所有相册"
     },
     "seed_new_359": {
       "rating": 3,
       "myNote": ""
     },
-    "seed_new_371": {
-      "rating": 1,
+    "seed_new_360": {
+      "rating": 4,
+      "myNote": "操作简单，性能强大"
+    },
+    "seed_new_361": {
+      "rating": 3,
       "myNote": ""
+    },
+    "seed_new_363": {
+      "rating": 2,
+      "myNote": "文青品，实际没啥用"
+    },
+    "seed_new_364": {
+      "rating": 3,
+      "myNote": "没觉得有啥特别"
     },
     "seed_new_372": {
       "rating": 4,
@@ -570,9 +630,209 @@
       "rating": 5,
       "myNote": ""
     },
+    "seed_new_374": {
+      "rating": 4,
+      "myNote": "实用"
+    },
+    "seed_new_380": {
+      "rating": 4,
+      "myNote": "贵但好穿"
+    },
+    "seed_new_382": {
+      "rating": 4,
+      "myNote": "解决老大问题了"
+    },
+    "seed_new_383": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_384": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_389": {
+      "rating": 3,
+      "myNote": "实用"
+    },
+    "seed_new_390": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_391": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_392": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_393": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_395": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_396": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_402": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_403": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
+    "seed_new_404": {
+      "rating": 3,
+      "myNote": "用久了以后封面会掉渣"
+    },
+    "seed_new_406": {
+      "rating": 3,
+      "myNote": "文青品，没啥卵用"
+    },
     "seed_new_407": {
       "rating": 4,
       "myNote": ""
+    },
+    "seed_new_410": {
+      "rating": 2,
+      "myNote": "不保暖也不实用"
+    },
+    "seed_new_412": {
+      "rating": 2,
+      "myNote": "这货原来不便宜啊，但真的很一般，轻是轻，但剪裁不如正版"
+    },
+    "seed_new_414": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_415": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_new_416": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_417": {
+      "rating": 1,
+      "myNote": "完全没啥卵用的文青品"
+    },
+    "seed_new_421": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_423": {
+      "rating": 5,
+      "myNote": "好书"
+    },
+    "seed_new_424": {
+      "rating": 3,
+      "myNote": "我觉得还行"
+    },
+    "seed_new_430": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_440": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_442": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_443": {
+      "rating": 1,
+      "myNote": "正垃圾，非常不好用"
+    },
+    "seed_new_446": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_447": {
+      "rating": 4,
+      "myNote": "挺好使的"
+    },
+    "seed_new_449": {
+      "rating": 3,
+      "myNote": "文青品"
+    },
+    "seed_new_459": {
+      "rating": 2,
+      "myNote": "文青品"
+    },
+    "seed_new_460": {
+      "rating": 2,
+      "myNote": "文青品"
+    },
+    "seed_new_461": {
+      "rating": 2,
+      "myNote": "文青品"
+    },
+    "seed_new_462": {
+      "rating": 2,
+      "myNote": "文青品"
+    },
+    "seed_new_467": {
+      "rating": 3,
+      "myNote": "用来盖戳还行"
+    },
+    "seed_new_473": {
+      "rating": 3,
+      "myNote": "还行，便宜实惠"
+    },
+    "seed_new_474": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_475": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_476": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_477": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_478": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_479": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_480": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_481": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_482": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_483": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_487": {
+      "rating": 4,
+      "myNote": "送人结婚用的"
+    },
+    "seed_new_488": {
+      "rating": 4,
+      "myNote": "很好用"
     },
     "seed_new_490": {
       "rating": 4,
@@ -901,6 +1161,192 @@
       "deleted": true
     },
     "seed_jd_052": {
+      "deleted": true
+    },
+    "seed_new_321": {
+      "deleted": true
+    },
+    "seed_new_323": {
+      "deleted": true
+    },
+    "seed_new_324": {
+      "deleted": true
+    },
+    "seed_new_326": {
+      "deleted": true
+    },
+    "seed_new_327": {
+      "deleted": true
+    },
+    "seed_new_328": {
+      "deleted": true
+    },
+    "seed_new_329": {
+      "deleted": true
+    },
+    "seed_new_330": {
+      "deleted": true
+    },
+    "seed_new_332": {
+      "deleted": true
+    },
+    "seed_new_333": {
+      "deleted": true
+    },
+    "seed_new_334": {
+      "deleted": true
+    },
+    "seed_new_335": {
+      "deleted": true
+    },
+    "seed_new_336": {
+      "deleted": true
+    },
+    "seed_new_337": {
+      "deleted": true
+    },
+    "seed_new_340": {
+      "deleted": true
+    },
+    "seed_new_341": {
+      "deleted": true
+    },
+    "seed_new_343": {
+      "deleted": true
+    },
+    "seed_new_346": {
+      "deleted": true
+    },
+    "seed_new_348": {
+      "deleted": true
+    },
+    "seed_new_350": {
+      "deleted": true
+    },
+    "seed_new_351": {
+      "deleted": true
+    },
+    "seed_new_362": {
+      "deleted": true
+    },
+    "seed_new_371": {
+      "deleted": true
+    },
+    "seed_new_375": {
+      "deleted": true
+    },
+    "seed_new_376": {
+      "deleted": true
+    },
+    "seed_new_377": {
+      "deleted": true
+    },
+    "seed_new_378": {
+      "deleted": true
+    },
+    "seed_new_379": {
+      "deleted": true
+    },
+    "seed_new_385": {
+      "deleted": true
+    },
+    "seed_new_386": {
+      "deleted": true
+    },
+    "seed_new_387": {
+      "deleted": true
+    },
+    "seed_new_388": {
+      "deleted": true
+    },
+    "seed_new_531": {
+      "deleted": true
+    },
+    "seed_new_394": {
+      "deleted": true
+    },
+    "seed_new_397": {
+      "deleted": true
+    },
+    "seed_new_399": {
+      "deleted": true
+    },
+    "seed_new_400": {
+      "deleted": true
+    },
+    "seed_new_401": {
+      "deleted": true
+    },
+    "seed_new_413": {
+      "deleted": true
+    },
+    "seed_new_419": {
+      "deleted": true
+    },
+    "seed_new_426": {
+      "deleted": true
+    },
+    "seed_new_427": {
+      "deleted": true
+    },
+    "seed_new_428": {
+      "deleted": true
+    },
+    "seed_new_429": {
+      "deleted": true
+    },
+    "seed_new_441": {
+      "deleted": true
+    },
+    "seed_new_448": {
+      "deleted": true
+    },
+    "seed_new_450": {
+      "deleted": true
+    },
+    "seed_new_451": {
+      "deleted": true
+    },
+    "seed_new_452": {
+      "deleted": true
+    },
+    "seed_new_453": {
+      "deleted": true
+    },
+    "seed_new_454": {
+      "deleted": true
+    },
+    "seed_new_457": {
+      "deleted": true
+    },
+    "seed_new_458": {
+      "deleted": true
+    },
+    "seed_new_463": {
+      "deleted": true
+    },
+    "seed_new_464": {
+      "deleted": true
+    },
+    "seed_new_465": {
+      "deleted": true
+    },
+    "seed_new_468": {
+      "deleted": true
+    },
+    "seed_new_469": {
+      "deleted": true
+    },
+    "seed_new_470": {
+      "deleted": true
+    },
+    "seed_new_471": {
+      "deleted": true
+    },
+    "seed_new_472": {
+      "deleted": true
+    },
+    "seed_new_484": {
       "deleted": true
     }
   }
