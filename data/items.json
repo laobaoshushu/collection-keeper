@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:25:41.422Z",
+  "updatedAt": "2026-12-09T10:35:54.305Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -34,20 +34,8 @@
     },
     "it_mxfnvgsycqznn": {
       "id": "it_mxfnvgsycqznn",
-      "name": "维德手动洗鼻器成人儿童生理盐水清洗医用鼻炎鼻腔冲洗器500ml+90包盐",
-      "brand": "维德(WELLDAY)",
-      "price": 27.31,
-      "purchaseDate": "2026-11-16",
-      "expiryDate": "2027-11-16",
-      "status": "使用",
-      "category": "家居生活",
-      "rating": 4,
-      "comment": "",
-      "myNote": "想象不到这么好用，再也不担心周期性困扰的鼻炎了。",
-      "imgProduct": "index_img/it_mxfnvgsycqznn_56d3d85e7542.jpg",
-      "imgCover": "index_img/it_mxfnvgsycqznn_56d3d85e7542.jpg",
-      "createdAt": "2026-12-09",
-      "updatedAt": 1796810545637
+      "deleted": true,
+      "updatedAt": 1796812324542
     },
     "seed_197": {
       "id": "seed_197",
@@ -940,17 +928,21 @@
     },
     "seed_317": {
       "id": "seed_317",
-      "category": "图书文具",
       "name": "漢墨 进口特制精致书画墨汁 500g（大瓶初学者练习墨汁）",
       "brand": "漢墨",
       "price": 18.21,
       "purchaseDate": "2026-08-25",
-      "rating": 0,
+      "expiryDate": "2027-08-25",
+      "status": "全新",
+      "category": "图书文具",
+      "source": "其他",
+      "rating": 3,
       "comment": "⚠ 订单已取消、未成交；商品标价 ¥24；文房四宝国画小楷油烟墨汁。",
+      "myNote": "",
       "imgProduct": "index_img/seed_317_p.jpg",
       "imgCover": "index_img/seed_317_c.jpg",
       "createdAt": "2026-08-25",
-      "updatedAt": "2026-08-25"
+      "updatedAt": 1796812261036
     },
     "seed_319": {
       "id": "seed_319",
@@ -1747,13 +1739,13 @@
       "status": "全新",
       "category": "图书文具",
       "source": "京东",
-      "rating": 0,
+      "rating": 3,
       "comment": "[JD] 京东；数量 1；订单号 3467433014748316。",
       "myNote": "",
       "imgProduct": "index_img/jd_100057248755_2385132bf4a0.jpg",
       "imgCover": "index_img/jd_100057248755_2385132bf4a0.jpg",
       "createdAt": "2026-04-13",
-      "updatedAt": 1796809961355
+      "updatedAt": 1796812263929
     },
     "seed_jd_007": {
       "id": "seed_jd_007",
@@ -2210,33 +2202,39 @@
     },
     "seed_jd_034": {
       "id": "seed_jd_034",
-      "category": "服饰鞋包",
       "name": "优衣库男装针织短裤/普通腰男士内裤26春夏新款482596 69 藏青色 XL",
       "brand": "优衣库(UNIQLO)",
       "price": 90,
       "purchaseDate": "2026-02-25",
-      "rating": 0,
+      "expiryDate": "2027-02-25",
+      "status": "全新",
+      "category": "服饰鞋包",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 优衣库UNIQLO；数量 1；订单号 3420233012415066。",
-      "imgProduct": null,
-      "imgOrder": null,
-      "imgCover": null,
+      "myNote": "",
+      "imgProduct": "index_img/seed_jd_034_96b98cb260f1.jpg",
+      "imgCover": "index_img/seed_jd_034_96b98cb260f1.jpg",
       "createdAt": "2026-02-25",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796812546461
     },
     "seed_jd_035": {
       "id": "seed_jd_035",
-      "category": "服饰鞋包",
       "name": "优衣库男装针织短裤/普通腰腰部条纹男士内裤26春夏新款482598 67 海蓝色 XL",
       "brand": "优衣库(UNIQLO)",
       "price": 90,
       "purchaseDate": "2026-02-25",
-      "rating": 0,
+      "expiryDate": "2027-02-25",
+      "status": "全新",
+      "category": "服饰鞋包",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 优衣库UNIQLO；数量 1；订单号 3420233012415066。",
-      "imgProduct": null,
-      "imgOrder": null,
-      "imgCover": null,
+      "myNote": "",
+      "imgProduct": "index_img/seed_jd_035_39236501b903.jpg",
+      "imgCover": "index_img/seed_jd_035_39236501b903.jpg",
       "createdAt": "2026-02-25",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796812548777
     },
     "seed_jd_036": {
       "id": "seed_jd_036",
@@ -2651,10 +2649,10 @@
       "rating": 5,
       "comment": "[JD] 优衣库UNIQLO；数量 1；订单号 3367233018029448。",
       "myNote": "",
-      "imgProduct": null,
-      "imgCover": null,
+      "imgProduct": "index_img/seed_jd_062_62c5581bcfc3.jpg",
+      "imgCover": "index_img/seed_jd_062_62c5581bcfc3.jpg",
       "createdAt": "2026-01-03",
-      "updatedAt": 1796811057018
+      "updatedAt": 1796812551060
     },
     "seed_jd_063": {
       "id": "seed_jd_063",
@@ -3422,18 +3420,21 @@
     },
     "seed_new_229": {
       "id": "seed_new_229",
-      "category": "图书文具",
       "name": "250克350g450g550g650g棉卡纸卡片香片盖章凹凸活版打印绘画A3/A4",
       "brand": "",
       "price": 20.4,
       "purchaseDate": "2026-05-10",
-      "rating": 0,
+      "expiryDate": "2027-05-10",
+      "status": "使用",
+      "category": "图书文具",
+      "source": "淘宝",
+      "rating": 4,
       "comment": "[T] 店铺：上海天成特种纸业；规格：550g (A6) 50张 本白 棉卡纸；订单号 5115028395067042742。",
+      "myNote": "东西不错，用来盖戳很好",
       "imgProduct": "index_img/seed_new_229_263b5634c405.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_229_263b5634c405.jpg",
       "createdAt": "2026-05-10",
-      "updatedAt": 1796802876884
+      "updatedAt": 1796812505673
     },
     "seed_new_230": {
       "id": "seed_new_230",
@@ -6355,16 +6356,16 @@
       "price": 1519,
       "purchaseDate": "2022-07-30",
       "expiryDate": "2023-07-30",
-      "status": "全新",
+      "status": "已用",
       "category": "食品茶饮",
       "source": "京东",
       "rating": 4,
       "comment": "[JD] 来源：京东；数量 1；状态 空瓶；容量 1000毫升（¥1.52/毫升）；房间 江畔花园客厅。品类：干邑；已拥有1579天（¥0.96/天）；原分类标注「酒水」。由旧收藏记录迁入。",
-      "myNote": "",
+      "myNote": "东西不错，就是贵",
       "imgProduct": "index_img/seed_new_495_p.jpg",
       "imgCover": "index_img/seed_new_495_c.jpg",
       "createdAt": "2022-07-30",
-      "updatedAt": 1796811607653
+      "updatedAt": 1796812432037
     },
     "seed_new_496": {
       "id": "seed_new_496",
@@ -6452,17 +6453,21 @@
     },
     "seed_new_502": {
       "id": "seed_new_502",
-      "category": "食品茶饮",
       "name": "格兰昆奇（GLENKINCHIE）12年 低地产区 单一麦芽威士忌 洋酒（100ml）",
       "brand": "格兰昆奇(Glenkinchie)",
       "price": 70,
       "purchaseDate": "2018-10-29",
-      "rating": 0,
+      "expiryDate": "2019-10-29",
+      "status": "全新",
+      "category": "食品茶饮",
+      "source": "京东",
+      "rating": 4,
       "comment": "[JD] 来源：京东；数量 1；状态 无；容量 108毫升（¥0.65/毫升）；房间 牛奶厂客厅。瓶身图为 Cragganmore 12（克拉格莫尔），与条目名称标注不一致，按旧收藏记录登记；已拥有2949天（¥0.02/天）。由旧收藏记录迁入。",
+      "myNote": "喝威士忌就是从这瓶酒开始的",
       "imgProduct": "index_img/seed_new_502_p.jpg",
       "imgCover": "index_img/seed_new_502_c.jpg",
       "createdAt": "2018-10-29",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796812296871
     },
     "seed_new_503": {
       "id": "seed_new_503",
@@ -6564,17 +6569,21 @@
     },
     "seed_new_510": {
       "id": "seed_new_510",
-      "category": "食品茶饮",
       "name": "格兰昆奇（GLENKINCHIE）12年 低地产区 单一麦芽威士忌 700ml",
       "brand": "格兰昆奇(Glenkinchie)",
       "price": 219,
       "purchaseDate": "2022-10-07",
-      "rating": 0,
+      "expiryDate": "2023-10-07",
+      "status": "全新",
+      "category": "食品茶饮",
+      "source": "京东",
+      "rating": 4,
       "comment": "[JD] 来源：京东；数量 1；状态 空瓶；容量 700毫升（¥0.31/毫升）；房间 江畔花园客厅。已拥有1510天（¥0.15/天）；原分类标注「威士忌/酒水」。由旧收藏记录迁入。",
+      "myNote": "",
       "imgProduct": "index_img/seed_new_510_p.jpg",
       "imgCover": "index_img/seed_new_510_c.jpg",
       "createdAt": "2022-10-07",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796812277504
     },
     "seed_new_511": {
       "id": "seed_new_511",
@@ -6613,13 +6622,14 @@
       "expiryDate": "2027-02-01",
       "status": "已用",
       "category": "食品茶饮",
-      "rating": 3,
+      "source": "京东",
+      "rating": 4,
       "comment": "[JD] 来源：京东（3.cn）；数量 1；状态 无；容量 750ML（¥0.21/ML）；房间 江畔花园客厅。添加日期 02-01，已拥有298天（¥0.53/天）；年份按拥有天数推算为2026年。由旧收藏记录迁入。",
       "myNote": "口感不错，性价比很高",
       "imgProduct": "index_img/seed_new_513_p.jpg",
       "imgCover": "index_img/seed_new_513_c.jpg",
       "createdAt": "2026-02-01",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796812280478
     },
     "seed_new_514": {
       "id": "seed_new_514",
@@ -7022,19 +7032,21 @@
     },
     "seed_new_538": {
       "id": "seed_new_538",
-      "category": "家居生活",
       "name": "嘉德隆 网纹路真空袋 20cm×30cm 100片",
       "brand": "嘉德隆",
       "price": 26.3,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
       "status": "使用",
-      "rating": 0,
+      "category": "家居生活",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 数量 1；房间：牛奶厂大房间；来源：京东（item.m.jd.com）；100片；到货 2023-09-27；已拥有 1158 天（¥0.02/天）；状态：开封；原分类标注「应急物品/包装物」。",
+      "myNote": "应急储备品",
       "imgProduct": "index_img/seed_new_538_p.jpg",
       "imgCover": "index_img/seed_new_538_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796811976133
     },
     "seed_new_539": {
       "id": "seed_new_539",
@@ -7054,19 +7066,21 @@
     },
     "seed_new_540": {
       "id": "seed_new_540",
-      "category": "家居生活",
       "name": "嘉德隆 网纹路真空袋（卷装）宽30cm×长500cm 2卷",
       "brand": "嘉德隆",
       "price": 27.9,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
       "status": "使用",
-      "rating": 0,
+      "category": "家居生活",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 数量 2；房间：牛奶厂大房间；容量 500cm（¥0.03/cm）；来源：京东（item.m.jd.com）；到货 2023-09-27；已拥有 1158 天（¥0.01/天）；状态：开封；原分类标注「应急物品/包装物」。",
+      "myNote": "嘉德隆 网纹路真空袋",
       "imgProduct": "index_img/seed_new_540_p.jpg",
       "imgCover": "index_img/seed_new_540_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796811980682
     },
     "seed_new_541": {
       "id": "seed_new_541",
