@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T08:43:45.330Z",
+  "updatedAt": "2026-12-09T08:44:49.550Z",
   "entries": {
     "seed_new_134": {
       "rating": 3,
@@ -405,6 +405,10 @@
     "seed_411": {
       "rating": 4,
       "myNote": "多次复购"
+    },
+    "seed_new_612": {
+      "rating": 5,
+      "myNote": "Garmin的第三块表，功能简洁稳定，信号准。"
     },
     "seed_new_629": {
       "rating": 3,
