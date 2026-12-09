@@ -1,11 +1,11 @@
 # 已购收藏夹完整更新日志
 
-本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到文档整理前的全部 **80 次既有提交**。
+本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到图片增量同步上线的全部 **82 次功能、数据及主要文档提交**。
 
 ## 记录口径
 
 - **时间**：取自 Git 提交元数据，统一使用北京时间（UTC+8），精确到秒。
-- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:15:45 的 README 更新。
+- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:38:56 的更新图片 GitHub 增量同步功能。
 - **提交编号**：短 SHA 可点击，直接跳转到 GitHub 对应提交。
 - **早期提交还原**：对 `Add files via upload` 等无具体标题的提交，额外核对文件变更、物品 ID 和数量后补充说明。
 - **数据同步**：`sync: 评级与评语更新` 单独归类；它们属于用户数据写入，不代表页面功能迭代。
@@ -13,7 +13,7 @@
 
 ## 总体概览
 
-- 既有提交总数：**80 次**。
+- 记录提交总数：**82 次**。
 - 其中评级与个人评语同步：**30 次**；2026-12-02 引入删除墓碑后，同步数据也支持携带删除标记。
 - 图片外链资源上传：**6 次，共 540 张图片**。
 - 首个可运行页面：**117 条物品**。
@@ -160,6 +160,8 @@
 | 13:12:08 | 功能 | 品牌标签标题旁新增折叠/展开按钮，折叠时保留品牌筛选状态。 | [`824ca1c`](https://github.com/laobaoshushu/collection-keeper/commit/824ca1c03d5db9ba1ee77ccc5c9f7e9cf6e23d8c) |
 | 14:13:45 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`c742d39`](https://github.com/laobaoshushu/collection-keeper/commit/c742d391989a00b3ccb3592152ece955d0331c2e) |
 | 14:15:45 | 文档 | 重写 README，补充本轮功能、性能、权限、同步边界和已知限制说明。 | [`a6b0ee3`](https://github.com/laobaoshushu/collection-keeper/commit/a6b0ee3c1643f218e06f838683c491018b370b2d) |
+| 14:24:42 | 文档 | 发布正式 README、完整使用说明和更新日志；线上三份文档与本地 MD5 一致。 | [`aa0d03e`](https://github.com/laobaoshushu/collection-keeper/commit/aa0d03e4b34fb582d0f5d75cae5386830879ec14) |
+| 14:38:56 | 功能 | 新增更新图片的 GitHub 增量同步：待同步队列、内容哈希命名、图片上传、data/images.json 清单、跨设备拉取、封面同步更新、未同步图片保护和失败重试状态保留。 | [`b936013`](https://github.com/laobaoshushu/collection-keeper/commit/b936013a0024c91738affa5c7b336df09ec5de66) |
 
 ## 后续维护约定
 
