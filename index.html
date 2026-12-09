@@ -270,7 +270,7 @@
       <div id="adminBox" hidden>
         <div class="admin-row">
           <div class="admin-user" id="adminUser"></div>
-          <button id="syncBtn" title="同步评级和更新图片到 GitHub" aria-label="同步评级和更新图片到 GitHub">
+          <button id="syncBtn" title="同步全部物品和修改到 GitHub" aria-label="同步全部物品和修改到 GitHub">
             <svg class="ic-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 4 22 9.5 16.5 9.5"/><polyline points="2 19.5 2 14 7.5 14"/><path d="M4.2 9a9 9 0 0 1 14.6-3.2L22 9.5"/><path d="M2 14l3.6 3.8A9 9 0 0 0 19.8 15"/></svg>
             <svg class="ic-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></svg>
           </button>
@@ -9638,11 +9638,12 @@ async function removeCat(c){
   const used = items.filter(i=> i.category === c).length;
   if(!confirm(`删除分类「${c}」？${used ? `其中 ${used} 件物品将归入「其他」。` : ''}`)) return;
   const moved = items.filter(i=> i.category === c);
-  moved.forEach(i=>{ i.category = '其他'; });
+  const now = Date.now();
+  moved.forEach(i=>{ i.category = '其他'; i.updatedAt = now; markItemDirty(i.id); });
   for(const it of moved) await dbPut(it);
   cats = cats.filter(x=> x !== c);
   if(!cats.includes('其他')) cats.push('其他');
-  persist();
+  touchCats();
   if(activeCat === c) activeCat = '全部';
   render();
   toast('分类已删除');
@@ -9653,7 +9654,7 @@ $('addCatBtn').addEventListener('click', ()=>{
   const v = $('newCat').value.trim();
   if(!v) return;
   if(cats.includes(v)){ toast('分类已存在'); return; }
-  cats.push(v); $('newCat').value = ''; render();
+  cats.push(v); $('newCat').value = ''; touchCats(); render();
 });
 
 /* ============================================================
@@ -10013,6 +10014,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     updatedAt: Date.now()
   };
   await dbPut(record);
+  markItemDirty(record.id);
   if(imageChanged) markImageDirty(record.id);
   const idx = items.findIndex(i=> i.id === record.id);
   if(idx >= 0) items[idx] = record; else items.unshift(record);
@@ -10028,8 +10030,18 @@ function getDelSet(){
 function saveDelSet(set){
   try{ localStorage.setItem(DEL_KEY, JSON.stringify([...set])); }catch(e){}
 }
+const DEL_TIMES_KEY = 'ck_deleted_times';
+function getDelTimes(){
+  try{ return JSON.parse(localStorage.getItem(DEL_TIMES_KEY) || '{}'); }catch(e){ return {}; }
+}
+function saveDelTimes(times){
+  try{ localStorage.setItem(DEL_TIMES_KEY, JSON.stringify(times)); }catch(e){}
+}
 function addDel(id){
-  const s = getDelSet(); s.add(String(id)); saveDelSet(s);
+  id = String(id);
+  const s = getDelSet(); s.add(id); saveDelSet(s);
+  const times = getDelTimes(); times[id] = Date.now(); saveDelTimes(times);
+  markItemDirty(id);
 }
 
 async function removeItem(id){
@@ -10038,6 +10050,7 @@ async function removeItem(id){
   if(!confirm(`删除「${it?.name || '该物品'}」？此操作不可恢复。`)) return;
   await dbDel(id);
   addDel(id);
+  markImageDirty(id);
   items = items.filter(i=> i.id !== id);
   persist(); render(); toast('已删除；点绿色同步按钮可让其他设备也同步删除');
 }
@@ -10053,14 +10066,16 @@ function persist(){
 }
 
 /* ============================================================
- * 管理员鉴权 + 评级云端同步（GitHub Contents API）
+ * 管理员鉴权 + 完整物品云端同步（GitHub Contents API）
  * ============================================================ */
 const REPO = 'laobaoshushu/collection-keeper';
 const RATINGS_PATH = 'data/ratings.json';
 const IMAGES_PATH = 'data/images.json';
+const ITEMS_PATH = 'data/items.json';
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO}/main`;
 const API_BASE = `https://api.github.com/repos/${REPO}/contents/${RATINGS_PATH}`;
 const IMAGES_API_BASE = `https://api.github.com/repos/${REPO}/contents/${IMAGES_PATH}`;
+const ITEMS_API_BASE = `https://api.github.com/repos/${REPO}/contents/${ITEMS_PATH}`;
 
 const getToken = ()=> localStorage.getItem('ck_token') || '';
 const getUser  = ()=> localStorage.getItem('ck_user') || '';
@@ -10094,7 +10109,53 @@ function logout(){
   applyAuthUI(); render(); toast('已退出登录，当前为只读浏览');
 }
 
-/* 图片增量同步：只处理本机此后主动新增/更换的图片，不扫描、重传历史 Base64 图库。 */
+/* 完整物品同步状态：本地未同步修改优先，云端不得直接覆盖。 */
+const ITEM_DIRTY_KEY = 'ck_items_dirty';
+const CATS_TIME_KEY = 'ck_cats_updated';
+function getItemDirtySet(){
+  try{ return new Set(JSON.parse(localStorage.getItem(ITEM_DIRTY_KEY) || '[]').map(String)); }catch(e){ return new Set(); }
+}
+function saveItemDirtySet(set){
+  try{ localStorage.setItem(ITEM_DIRTY_KEY, JSON.stringify([...set])); }catch(e){}
+}
+function markItemDirty(id){
+  const s = getItemDirtySet(); s.add(String(id)); saveItemDirtySet(s);
+}
+function clearItemDirty(){
+  saveItemDirtySet(new Set());
+}
+function getCatsTime(){ return Number(localStorage.getItem(CATS_TIME_KEY) || 0); }
+function touchCats(){
+  localStorage.setItem(CATS_TIME_KEY, String(Date.now()));
+  persist();
+}
+function itemTime(value){
+  if(typeof value === 'number' && Number.isFinite(value)) return value;
+  const n = Number(value);
+  if(Number.isFinite(n) && n > 0) return n;
+  const t = Date.parse(value || '');
+  return Number.isFinite(t) ? t : 0;
+}
+function queueDataImagesForSync(){
+  const dirty = getImageDirtySet();
+  let changed = false;
+  for(const it of items){
+    if(String(it.imgProduct || '').startsWith('data:image/') || String(it.imgCover || '').startsWith('data:image/')){
+      dirty.add(String(it.id)); changed = true;
+    }
+  }
+  if(changed) saveImageDirtySet(dirty);
+}
+function cloudItem(it){
+  const copy = JSON.parse(JSON.stringify(it));
+  if(String(copy.imgProduct || '').startsWith('data:image/') || String(copy.imgCover || '').startsWith('data:image/')){
+    throw new Error(`物品「${copy.name || copy.id}」的图片尚未上传完成`);
+  }
+  delete copy.deleted;
+  return copy;
+}
+
+/* 图片增量同步：完整同步前会排队处理仍在浏览器内的 Base64 图片。 */
 const IMAGE_DIRTY_KEY = 'ck_image_dirty';
 function getImageDirtySet(){
   try{ return new Set(JSON.parse(localStorage.getItem(IMAGE_DIRTY_KEY) || '[]').map(String)); }catch(e){ return new Set(); }
@@ -10172,11 +10233,23 @@ async function syncImages(){
       finished.push(id);
       continue;
     }
-    if(String(it.imgProduct || '').startsWith('data:image/')){
-      const oldSource = it.imgProduct;
-      const path = await uploadImageToGitHub(id, oldSource);
-      it.imgProduct = path;
-      if(!it.imgCover || it.imgCover === oldSource || String(it.imgCover).startsWith('data:image/')) it.imgCover = path;
+    let localImageChanged = false;
+    let productPath = '';
+    const oldProduct = it.imgProduct;
+    const oldCover = it.imgCover;
+    if(String(oldProduct || '').startsWith('data:image/')){
+      productPath = await uploadImageToGitHub(id, oldProduct);
+      it.imgProduct = productPath;
+      localImageChanged = true;
+    }
+    if(String(oldCover || '').startsWith('data:image/')){
+      it.imgCover = oldCover === oldProduct && productPath ? productPath : await uploadImageToGitHub(`${id}_cover`, oldCover);
+      localImageChanged = true;
+    }else if(productPath && !it.imgCover){
+      it.imgCover = productPath;
+      localImageChanged = true;
+    }
+    if(localImageChanged){
       it.updatedAt = Date.now();
       await dbPut(it);
     }
@@ -10213,6 +10286,7 @@ async function pullImages(){
     const dirty = getImageDirtySet();
     let changed = 0;
     for(const it of items){
+      if(cloudItemIds.has(String(it.id))) continue; // 完整物品清单已包含图片字段。
       if(dirty.has(String(it.id))) continue; // 本地新图尚未推送时，不用云端旧图覆盖。
       const e = entries[it.id];
       if(!e) continue;
@@ -10225,7 +10299,172 @@ async function pullImages(){
   }catch(err){ /* 离线或清单不存在不影响本地图片 */ }
 }
 
-// 拉取云端评级/评语，合并进本地条目（不覆盖基线清单字段）
+/* 完整物品清单：保存所有字段，支持新增、修改、删除及清空浏览器后的恢复。 */
+let cloudItemIds = new Set();
+function itemFromCloud(id, entry){
+  const item = JSON.parse(JSON.stringify(entry));
+  delete item.deleted;
+  item.id = String(item.id || id);
+  return item;
+}
+async function putLocalFromCloud(id, entry){
+  const record = itemFromCloud(id, entry);
+  const idx = items.findIndex(x=> String(x.id) === String(id));
+  if(idx >= 0) items[idx] = record; else items.push(record);
+  await dbPut(record);
+}
+async function pullItems(){
+  try{
+    const r = await fetch(`${RAW_BASE}/${ITEMS_PATH}?t=${Date.now()}`);
+    if(r.status === 404 || !r.ok) return;
+    const data = await r.json();
+    const entries = data.entries || {};
+    cloudItemIds = new Set(Object.keys(entries).map(String));
+    const dirty = getItemDirtySet();
+    const delSet = getDelSet();
+    const delTimes = getDelTimes();
+    let changed = 0;
+    let tombChanged = false;
+    for(const [id, e] of Object.entries(entries)){
+      if(dirty.has(String(id))) continue;
+      const idx = items.findIndex(x=> String(x.id) === String(id));
+      const local = idx >= 0 ? items[idx] : null;
+      if(e.deleted){
+        if(!delSet.has(String(id))){ delSet.add(String(id)); tombChanged = true; }
+        if(itemTime(delTimes[id]) < itemTime(e.updatedAt)){ delTimes[id] = e.updatedAt; tombChanged = true; }
+        if(local){ await dbDel(id); items.splice(idx, 1); changed++; }
+        continue;
+      }
+      const remoteT = itemTime(e.updatedAt);
+      if(delSet.has(String(id))){
+        if(itemTime(delTimes[id]) >= remoteT) continue;
+        delSet.delete(String(id)); delete delTimes[id]; tombChanged = true;
+      }
+      if(!local){
+        await putLocalFromCloud(id, e); changed++;
+      }else if(remoteT > itemTime(local.updatedAt)){
+        await putLocalFromCloud(id, e); changed++;
+      }
+    }
+    if(tombChanged){ saveDelSet(delSet); saveDelTimes(delTimes); }
+    const remoteCatsTime = itemTime(data.catsUpdatedAt);
+    if(Array.isArray(data.cats) && remoteCatsTime > getCatsTime()){
+      cats = [...new Set([...data.cats, ...DEFAULT_CATS])];
+      localStorage.setItem(CATS_TIME_KEY, String(remoteCatsTime));
+      persist(); fillCategorySelect(); changed++;
+    }
+    if(changed){ items.sort((a,b)=> itemTime(b.updatedAt) - itemTime(a.updatedAt)); render(); }
+  }catch(err){ /* 离线时继续使用本地完整数据 */ }
+}
+
+async function syncItems(){
+  let remote = {version:1, entries:{}, cats:[], catsUpdatedAt:0};
+  let manifestSha;
+  const g = await fetch(ITEMS_API_BASE, {headers:githubHeaders(false)});
+  if(g.ok){
+    const gj = await g.json();
+    manifestSha = gj.sha;
+    remote = JSON.parse(decodeBase64Utf8(gj.content));
+  }else if(g.status !== 404){
+    throw new Error(`读取完整物品清单失败 HTTP ${g.status}`);
+  }
+  const entries = remote.entries && typeof remote.entries === 'object' ? remote.entries : {};
+  const dirty = getItemDirtySet();
+  const delSet = getDelSet();
+  const delTimes = getDelTimes();
+  let manifestChanged = false;
+  let localChanged = 0;
+  let tombChanged = false;
+
+  // 先处理本机仍存在的物品；未同步的本地修改不会被无时间比较的旧清单覆盖。
+  for(const it of [...items]){
+    const id = String(it.id);
+    const remoteEntry = entries[id];
+    const localT = itemTime(it.updatedAt);
+    const remoteT = itemTime(remoteEntry?.updatedAt);
+    if(remoteEntry && remoteT > localT){
+      if(remoteEntry.deleted){
+        await dbDel(id);
+        items = items.filter(x=> String(x.id) !== id);
+        delSet.add(id); delTimes[id] = remoteT; tombChanged = true;
+      }else{
+        await putLocalFromCloud(id, remoteEntry);
+      }
+      localChanged++;
+      continue;
+    }
+    if(!remoteEntry || dirty.has(id) || localT > remoteT){
+      const next = cloudItem(it);
+      if(JSON.stringify(entries[id]) !== JSON.stringify(next)){ entries[id] = next; manifestChanged = true; }
+    }
+  }
+
+  // 云端有、本机没有的物品属于新增或待恢复数据；本地有墓碑的除外。
+  for(const [id, e] of Object.entries(entries)){
+    if(items.some(x=> String(x.id) === String(id)) || delSet.has(String(id))) continue;
+    if(e.deleted){
+      delSet.add(String(id)); delTimes[id] = e.updatedAt; tombChanged = true;
+    }else{
+      await putLocalFromCloud(id, e); localChanged++;
+    }
+  }
+
+  // 删除墓碑独立上传，确保种子数据和其他设备都不会把已删物品补回。
+  for(const id of delSet){
+    const remoteEntry = entries[id];
+    let t = itemTime(delTimes[id]);
+    if(!t) t = remoteEntry?.deleted && !dirty.has(id) ? itemTime(remoteEntry.updatedAt) : Date.now();
+    if(remoteEntry && !remoteEntry.deleted && itemTime(remoteEntry.updatedAt) > t){
+      // 另一设备在本地删除之后又做了更新，按最后写入优先恢复该物品。
+      delSet.delete(id); delete delTimes[id]; tombChanged = true;
+      await putLocalFromCloud(id, remoteEntry); localChanged++;
+      continue;
+    }
+    if(remoteEntry?.deleted && itemTime(remoteEntry.updatedAt) > t){
+      t = itemTime(remoteEntry.updatedAt);
+    }
+    delTimes[id] = t; tombChanged = true;
+    const next = {id, deleted:true, updatedAt:t};
+    if(JSON.stringify(remoteEntry) !== JSON.stringify(next)){ entries[id] = next; manifestChanged = true; }
+    const local = items.find(x=> String(x.id) === id);
+    if(local){ await dbDel(id); items = items.filter(x=> String(x.id) !== id); localChanged++; }
+  }
+  if(tombChanged){ saveDelSet(delSet); saveDelTimes(delTimes); }
+
+  // 分类列表作为一个整体按最后修改时间同步，删除分类不会被简单并集复活。
+  let catsTime = getCatsTime();
+  const remoteCatsTime = itemTime(remote.catsUpdatedAt);
+  if(!Array.isArray(remote.cats) || catsTime >= remoteCatsTime){
+    if(!catsTime) catsTime = Date.now();
+    if(JSON.stringify(remote.cats) !== JSON.stringify(cats) || remoteCatsTime !== catsTime){
+      remote.cats = [...cats]; remote.catsUpdatedAt = catsTime; manifestChanged = true;
+    }
+    localStorage.setItem(CATS_TIME_KEY, String(catsTime));
+  }else{
+    cats = [...new Set([...remote.cats, ...DEFAULT_CATS])];
+    localStorage.setItem(CATS_TIME_KEY, String(remoteCatsTime));
+    persist(); fillCategorySelect(); localChanged++;
+  }
+
+  if(manifestChanged){
+    const body = {version:1, updatedAt:new Date().toISOString(), cats:remote.cats || cats, catsUpdatedAt:remote.catsUpdatedAt || getCatsTime(), entries};
+    const r = await fetch(ITEMS_API_BASE, {
+      method:'PUT', headers:githubHeaders(true),
+      body:JSON.stringify({
+        message:'sync: 完整物品增删改同步',
+        content:encodeBase64Utf8(JSON.stringify(body, null, 2)),
+        ...(manifestSha ? {sha:manifestSha} : {})
+      })
+    });
+    if(!r.ok) throw new Error(`写入完整物品清单失败 HTTP ${r.status}`);
+  }
+  clearItemDirty();
+  cloudItemIds = new Set(Object.keys(entries).map(String));
+  if(localChanged){ items.sort((a,b)=> itemTime(b.updatedAt) - itemTime(a.updatedAt)); render(); }
+  return {count:Object.values(entries).filter(e=> e && !e.deleted).length, changed:manifestChanged};
+}
+
+// 拉取旧版评级/评语；已有完整物品记录的 ID 以 items.json 为准。
 async function pullRatings(){
   try{
     const r = await fetch(`${RAW_BASE}/${RATINGS_PATH}?t=${Date.now()}`);
@@ -10237,6 +10476,7 @@ async function pullRatings(){
     const delSet = getDelSet();
     let tomb = false;
     for(const [id, e] of Object.entries(entries)){
+      if(cloudItemIds.has(String(id))) continue;
       if(!e || !e.deleted) continue;
       if(!delSet.has(String(id))){ delSet.add(String(id)); tomb = true; }
       if(items.some(i=> String(i.id) === String(id))){ await dbDel(id); changed++; }
@@ -10244,6 +10484,7 @@ async function pullRatings(){
     if(tomb) saveDelSet(delSet);
     if(changed) items = items.filter(i=> !delSet.has(String(i.id)));
     for(const it of items){
+      if(cloudItemIds.has(String(it.id))) continue;
       const e = entries[it.id];
       if(!e || e.deleted) continue;
       let touch = false;
@@ -10255,7 +10496,7 @@ async function pullRatings(){
   }catch(err){ /* 离线或拉取失败不影响本地浏览 */ }
 }
 
-// 把本地评级/评语推送到仓库 ratings.json
+// 完整同步：图片文件 → 全部物品与分类 → 旧版评级兼容数据。
 let syncDoneTimer = null;
 async function pushRatings(){
   const btn = $('syncBtn');
@@ -10267,14 +10508,18 @@ async function pushRatings(){
   btn.title = '正在同步…';
   const fail = msg => {
     btn.classList.remove('syncing','done');
-    btn.title = '同步评级和更新图片到 GitHub';
+    btn.title = '同步全部物品和修改到 GitHub';
     toast(msg);
   };
   let imageCount = 0;
+  let fullCount = 0;
   try{
+    queueDataImagesForSync();
     imageCount = await syncImages();
+    const fullResult = await syncItems();
+    fullCount = fullResult.count;
   }catch(err){
-    return fail('图片同步失败：' + (err.message || '网络异常'));
+    return fail('完整同步失败：' + (err.message || '网络异常'));
   }
   const entries = {};
   for(const it of items){
@@ -10306,9 +10551,9 @@ async function pushRatings(){
   btn.title = '已同步';
   syncDoneTimer = setTimeout(()=>{
     btn.classList.remove('done');
-    btn.title = '同步评级和更新图片到 GitHub';
+    btn.title = '同步全部物品和修改到 GitHub';
   }, 2600);
-  toast(imageCount ? `已同步到 GitHub，更新 ${imageCount} 张图片` : '已同步到 GitHub');
+  toast(`已完整同步 ${fullCount} 件物品${imageCount ? `，上传 ${imageCount} 张图片` : ''}`);
 }
 
 $('exportBtn').addEventListener('click', ()=>{
@@ -10347,14 +10592,18 @@ $('importFile').addEventListener('change', async e=>{
     if(!Array.isArray(data.items)) throw new Error('格式不正确');
     if(data.cats) cats = [...new Set([...data.cats, ...DEFAULT_CATS])];
     const ds = getDelSet();
+    const delTimes = getDelTimes();
     for(const it of data.items){
       if(!it.id) it.id = uid();
       ds.delete(String(it.id));   // 导入即视为恢复，清掉删除墓碑
+      delete delTimes[String(it.id)];
+      it.updatedAt = Date.now(); // 导入是明确恢复操作，应成为可同步的最新版本。
+      markItemDirty(it.id);
       await dbPut(it);
     }
-    saveDelSet(ds);
+    saveDelSet(ds); saveDelTimes(delTimes);
     items = await dbAll();
-    persist(); render();
+    touchCats(); render();
     toast(`已导入 ${data.items.length} 件物品`);
   }catch(err){
     toast('导入失败：' + err.message);
@@ -10489,8 +10738,8 @@ window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar
   fillCategorySelect();
   applyAuthUI();
   render();
-  // 云端评级与更新图片不阻塞首屏，等页面渲染完再按顺序拉取
-  setTimeout(async()=>{ await pullRatings(); await pullImages(); }, 1200);
+  // 完整物品优先；旧图片和评级清单仅用于兼容没有完整记录的历史数据。
+  setTimeout(async()=>{ await pullItems(); await pullImages(); await pullRatings(); }, 1200);
 })();
 </script>
 </body>
