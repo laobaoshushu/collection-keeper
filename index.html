@@ -9505,7 +9505,7 @@ function renderRatings(){
   const wrap = $('ratingList');
   const base = items.filter(i=> activeCat === '全部' || i.category === activeCat);
   const counts = {5:0,4:0,3:0,2:0,1:0};
-  const desc = {5:'非常值得推荐的好东西',4:'用着不错，值得推荐',3:'用着不错',2:'能用，说不上好',1:'不推荐'};
+  const desc = {5:'非常值得推荐的好东西',4:'用着不错，值得推荐',3:'用着还行',2:'能用，说不上好',1:'不推荐'};
   base.forEach(i=>{ const r = i.rating || 0; if(counts[r] !== undefined) counts[r]++; });
   wrap.innerHTML = [5,4,3,2,1].map(n=>`
     <div class="rate-item ${n===activeRating?'active':''}" data-rate="${n}">
