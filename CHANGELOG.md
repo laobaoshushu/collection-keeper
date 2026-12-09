@@ -1,0 +1,166 @@
+# 已购收藏夹完整更新日志
+
+本日志以 GitHub 仓库可核验的提交记录为依据，按时间正序记录项目从创建到文档整理前的全部 **80 次既有提交**。
+
+## 记录口径
+
+- **时间**：取自 Git 提交元数据，统一使用北京时间（UTC+8），精确到秒。
+- **范围**：从 2026-11-26 16:42:08 的 Initial commit，到 2026-12-09 14:15:45 的 README 更新。
+- **提交编号**：短 SHA 可点击，直接跳转到 GitHub 对应提交。
+- **早期提交还原**：对 `Add files via upload` 等无具体标题的提交，额外核对文件变更、物品 ID 和数量后补充说明。
+- **数据同步**：`sync: 评级与评语更新` 单独归类；它们属于用户数据写入，不代表页面功能迭代。
+- **文档边界**：本地未提交试作无法提供可核验时间，因此不虚构补录；本次正式使用说明和更新日志整理属于后续文档提交。
+
+## 总体概览
+
+- 既有提交总数：**80 次**。
+- 其中评级与个人评语同步：**30 次**；2026-12-02 引入删除墓碑后，同步数据也支持携带删除标记。
+- 图片外链资源上传：**6 次，共 540 张图片**。
+- 首个可运行页面：**117 条物品**。
+- 早期最大单次批量导入：**新增 492 条，117 → 609**。
+- 主要技术转折：单文件应用 → 管理员同步 → 复购与权限完善 → 图片外链与性能优化 → 剪贴板和商品链接辅助录入。
+
+## 阶段摘要
+
+| 阶段 | 主要进展 |
+| --- | --- |
+| 2026-11-26 | 仓库初始化、首个 117 条页面上线、订单批量导入至 609、折叠车补充至 610、酒水增加至 630 |
+| 2026-11-27 | 品牌标签云、手机端抽屉、到期日期和状态、多批物品录入 |
+| 2026-11-28 | 物品增至 764、星级修复、邮票清理、复购折叠、星级筛选和吸顶 |
+| 2026-11-29 | 京东订单导入、重复衬衫清理、淘宝/京东来源标注 |
+| 2026-11-30 | ratings.json 初始化、管理员鉴权、游客只读和在线同步 |
+| 2026-12-02 | 访客详情大图、绿色同步图标、删除墓碑 |
+| 2026-12-04 | 深度去重、搜索框残留问题第一轮修复 |
+| 2026-12-08 | 搜索框第二轮修复、首屏加速、16 条删除、540 张图片外链 |
+| 2026-12-09 | 搜索框根因修复、剪贴板图片、商品链接识别、权限和文档完善 |
+
+## 逐次修改记录
+
+### 2026-11-26
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 16:42:08 | 工程 | 创建 GitHub 仓库并新增 README，正式建立项目。 | [`7b755ba`](https://github.com/laobaoshushu/collection-keeper/commit/7b755bae64e67fa8e914a34e67d98acf4c5cda24) |
+| 16:44:43 | 工程 | 新增 probe.txt，验证仓库文件上传链路。 | [`dafc87e`](https://github.com/laobaoshushu/collection-keeper/commit/dafc87e62951a68cf992c6bbcb7b04109566b4d3) |
+| 16:45:27 | 工程 | 新增 probe2.txt，验证工作区路径与上传流程。 | [`c5b5cd0`](https://github.com/laobaoshushu/collection-keeper/commit/c5b5cd015299c235ec2e65b8e98ed1e16db2170f) |
+| 16:55:53 | 数据 | 首次上传收藏夹 index.html；页面包含 117 条物品记录，形成可浏览、可编辑的基础版本。 | [`03b4ff2`](https://github.com/laobaoshushu/collection-keeper/commit/03b4ff244d698b08be1e5cf8c022761d2b6c2833) |
+| 17:09:02 | 工程 | 删除 probe2.txt，清理路径测试文件。 | [`18e8bf5`](https://github.com/laobaoshushu/collection-keeper/commit/18e8bf5600f30ac8feead9a12f819fa2f4bba3d6) |
+| 17:09:12 | 工程 | 删除 probe.txt，完成上传测试文件清理。 | [`2bddc62`](https://github.com/laobaoshushu/collection-keeper/commit/2bddc624fbfb91448646475fc5f22749ca0c7559) |
+| 18:07:38 | 数据 | 批量导入订单候选物品，新增 492 条记录；物品总数由 117 增至 609。 | [`5a0349a`](https://github.com/laobaoshushu/collection-keeper/commit/5a0349add9382aedc6779c4305244808f7f8ca40) |
+| 21:09:01 | 数据 | 补充 1 条折叠车相关物品记录，物品总数由 609 增至 610。 | [`6d1eebe`](https://github.com/laobaoshushu/collection-keeper/commit/6d1eebea9f56db043604c2be5b65dfbe83ade0e8) |
+| 21:28:35 | 功能 | 核对酒水截图并新增 20 条酒水记录，物品总数增至 630。 | [`d0699e3`](https://github.com/laobaoshushu/collection-keeper/commit/d0699e35332b03ec0073f2d8a8c63f5852e8ee3f) |
+
+### 2026-11-27
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 08:59:11 | 功能 | 左侧新增品牌标签云，可按品牌及未填品牌筛选 630 条物品。 | [`8743e81`](https://github.com/laobaoshushu/collection-keeper/commit/8743e81f0ffb26246dfa1e3694b68ced4bda5f3b) |
+| 11:13:00 | 功能 | 手机端侧栏改为抽屉式隐藏，增加窄屏菜单交互，改善移动浏览。 | [`8b45acc`](https://github.com/laobaoshushu/collection-keeper/commit/8b45acc65c5d2a46673481539142a0e00aa818bb) |
+| 18:14:59 | 功能 | 详情页新增到期日期和全新/使用/已用状态，默认到期规则为购买后一年；移除订单截图展示。 | [`4136538`](https://github.com/laobaoshushu/collection-keeper/commit/4136538413220feeaf3d2b988b880628764ce4b4) |
+| 20:55:14 | 数据 | 追加鳄鱼恤、杉杉、雅戈尔三件商务衬衫，物品总数增至 633。 | [`9914c5c`](https://github.com/laobaoshushu/collection-keeper/commit/9914c5ce1bd77f9524e19675f364186c85ded1bc) |
+| 21:05:05 | 数据 | 追加网盘、iCloud、坚果云、绿钻、Office 等 8 条电子订阅会员，总数增至 641。 | [`1a4e3dc`](https://github.com/laobaoshushu/collection-keeper/commit/1a4e3dc6a0fa793228e9a195f8dda9a58ee71422) |
+| 21:32:10 | 数据 | 追加杜康酒、咖啡豆、鱼胶、毛巾、电池、手电等 14 件杂物，总数增至 655。 | [`7fd7818`](https://github.com/laobaoshushu/collection-keeper/commit/7fd781850fdf82b674a6176ec8f938274a26b883) |
+| 21:49:22 | 数据 | 追加阿司匹林、真空袋卷、头孢呋辛酯、太阳能板、折叠水桶 5 件应急杂物，总数增至 660。 | [`6b35748`](https://github.com/laobaoshushu/collection-keeper/commit/6b35748d9dac1f9c6393d09a8fabb3d87ef4824d) |
+
+### 2026-11-28
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 10:40:48 | 数据 | 追加王南建筑史诗系列、读库、财经学习类等 20 本图书，总数增至 680。 | [`307e919`](https://github.com/laobaoshushu/collection-keeper/commit/307e9199402ea53a91fd7f77cebcb8c21815b496) |
+| 11:11:58 | 数据 | 追加图书、家电、数码、鞋履、金饰和日用品等 84 件物品，总数增至 764。 | [`ed7cb58`](https://github.com/laobaoshushu/collection-keeper/commit/ed7cb584e34cc54bec3b4b0a3d9df99c790a4401) |
+| 12:42:55 | 修复 | 修复星级评分点击无反应；点击后即时高亮，再次点击同一星级可取消。 | [`2c24e2e`](https://github.com/laobaoshushu/collection-keeper/commit/2c24e2e1eb42dd5dc2f0eeb9e73edba82d6429ec) |
+| 17:48:00 | 数据 | 删除 212 条纯邮票收藏条目，保留极限片、首日封、集邮册、明信片和纪念币，物品总数调整为 552。 | [`e17ec27`](https://github.com/laobaoshushu/collection-keeper/commit/e17ec270f05343300bd64ba2a875e5f23d572274) |
+| 17:57:40 | 功能 | 初始化时自动清理已被种子移除的旧条目，同时保留用户自建和本地编辑记录。 | [`71e0df1`](https://github.com/laobaoshushu/collection-keeper/commit/71e0df162a9b3f4a24f19f61a9577c2ebd342e97) |
+| 18:23:46 | 功能 | 同品多次购买聚合为一张主卡片，历史购买记录支持折叠与展开。 | [`a915cdb`](https://github.com/laobaoshushu/collection-keeper/commit/a915cdb4b2f546b4b5d3232197e22c2cbc11bcf1) |
+| 20:01:45 | 功能 | 新增回顶浮动按钮、侧栏星级筛选和顶栏搜索区吸顶。 | [`9ea83d9`](https://github.com/laobaoshushu/collection-keeper/commit/9ea83d94bbf947d8bf5b508d86ff31ad540bb38e) |
+
+### 2026-11-29
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 10:36:11 | 功能 | 为星级筛选栏增加各档推荐度说明文案。 | [`4301f7f`](https://github.com/laobaoshushu/collection-keeper/commit/4301f7f1c814e2a864b030fde8e9844439677052) |
+| 10:50:29 | 数据 | 导入 64 条京东订单，并在订单备注中统一添加 [JD] 来源标记。 | [`f8332da`](https://github.com/laobaoshushu/collection-keeper/commit/f8332da1e832cddb0ed8d9d06b462eba51deca32) |
+| 21:01:21 | 数据 | 删除重复录入的杉杉衬衫旧记录，白色 40 码以京东订单为准。 | [`6667268`](https://github.com/laobaoshushu/collection-keeper/commit/6667268fdd065cc65ff8bd855212d470dc955ce3) |
+
+### 2026-11-30
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 00:01:08 | 功能 | 统一标注订单来源：淘宝使用 [T]、京东使用 [JD]，已有 JD 标记不重复添加。 | [`015017a`](https://github.com/laobaoshushu/collection-keeper/commit/015017a4605a4e1ad020d01d9e0326f87bdc87a9) |
+| 13:13:48 | 功能 | 创建 data/ratings.json，初始化评级与评语同步数据结构。 | [`2d906f3`](https://github.com/laobaoshushu/collection-keeper/commit/2d906f31304da8d346b0f1f70dedfeeac7474964) |
+| 13:14:42 | 功能 | 新增管理员 PAT 鉴权、游客只读和编辑权限控制，评级与评语可回传 ratings.json。 | [`ea5e6db`](https://github.com/laobaoshushu/collection-keeper/commit/ea5e6dbaeb76586c74ef5c4eea3223d8a80af3a1) |
+
+### 2026-12-02
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 11:58:52 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`029a937`](https://github.com/laobaoshushu/collection-keeper/commit/029a93784b592d8369692eeadfdf51440dfe1c59) |
+| 11:58:58 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`e7aa47f`](https://github.com/laobaoshushu/collection-keeper/commit/e7aa47fe7b9b5f8fa2fdb2a5fb885e86f53c5830) |
+| 11:59:01 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`229b7e6`](https://github.com/laobaoshushu/collection-keeper/commit/229b7e649d77acbef27148e5711bebceae80411a) |
+| 11:59:41 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`4e4c945`](https://github.com/laobaoshushu/collection-keeper/commit/4e4c94567875ee5b05e32c75a7c33a2ea888e473) |
+| 12:00:04 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`b427ab1`](https://github.com/laobaoshushu/collection-keeper/commit/b427ab17372be42fa5c417cc138c34297658edd4) |
+| 12:00:18 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`d439dd8`](https://github.com/laobaoshushu/collection-keeper/commit/d439dd8905de577864e388e16831b2738644c3cb) |
+| 12:00:38 | 功能 | 访客打开物品显示「物品详情」，管理员显示「物品修改」，并突出商品大图。 | [`6a8ab21`](https://github.com/laobaoshushu/collection-keeper/commit/6a8ab2147e8a5071384c7e7d4b95656736a3a65a) |
+| 13:06:02 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`9aa6e95`](https://github.com/laobaoshushu/collection-keeper/commit/9aa6e95e787bb81f8291fdafab9d4b33b55b4dff) |
+| 13:06:07 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`65937f2`](https://github.com/laobaoshushu/collection-keeper/commit/65937f2b49ab6d7dd1165237925459a2ae2c581c) |
+| 13:08:02 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`7d5631d`](https://github.com/laobaoshushu/collection-keeper/commit/7d5631d87952109d1f4cfdcaa7d6c5cee815bca1) |
+| 13:11:27 | 功能 | 同步评级入口由文字链接改为绿色同步图标。 | [`4a4e783`](https://github.com/laobaoshushu/collection-keeper/commit/4a4e783058714a309c912ec0b8e8cd6276c7a87e) |
+| 14:23:09 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`43b9d9f`](https://github.com/laobaoshushu/collection-keeper/commit/43b9d9f1fe94bdf43cb6e4f17deea57c3dd944c1) |
+| 17:13:40 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`88259e7`](https://github.com/laobaoshushu/collection-keeper/commit/88259e742fc591f2f1ba688681b5533f0c50d04c) |
+| 17:19:54 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`2bea594`](https://github.com/laobaoshushu/collection-keeper/commit/2bea5945ed37a6a1827da70cbb3e467759367072) |
+| 17:25:43 | 数据 | 引入删除墓碑机制，删除标记随评级同步上传，避免其他设备刷新后补回已删条目。 | [`f70d178`](https://github.com/laobaoshushu/collection-keeper/commit/f70d178060450563f14867b17d2609825e894e55) |
+
+### 2026-12-04
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 00:16:31 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`6f0e516`](https://github.com/laobaoshushu/collection-keeper/commit/6f0e516ae605e6f086a8a383b71ec2512803ee04) |
+| 00:32:21 | 数据 | 深度合并 12 条重复登记，保留有图记录和有用订单信息，种子物品数调整为 603。 | [`77df61d`](https://github.com/laobaoshushu/collection-keeper/commit/77df61d58957acd946977a01b51e415c07e7dc9d) |
+| 08:43:36 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`b6e4050`](https://github.com/laobaoshushu/collection-keeper/commit/b6e405061ab12b50c076c559d44c9ab5e01c3f30) |
+| 09:02:33 | 修复 | 搜索框增加一键清空按钮，并尝试清除浏览器残留搜索值。 | [`84b0179`](https://github.com/laobaoshushu/collection-keeper/commit/84b0179540850bf3ce7baebba7247dea53b4ba17) |
+
+### 2026-12-08
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 11:57:03 | 修复 | 通过随机化输入框名称、聚焦检测和延时清理，进一步阻止浏览器回填旧搜索词。 | [`fc282bf`](https://github.com/laobaoshushu/collection-keeper/commit/fc282bfea322e6f001ab3144229693f0ee9f5bb2) |
+| 14:52:15 | 性能 | 首屏性能优化：卡片分块渲染、事件委托、图片懒加载、批量入库，并剥离未展示的订单截图。 | [`3c5ee40`](https://github.com/laobaoshushu/collection-keeper/commit/3c5ee40319987b5c1f3aedc1eb1f36e0dc85b50f) |
+| 14:54:20 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`0776244`](https://github.com/laobaoshushu/collection-keeper/commit/0776244da9082adf2d3107476f95b36a5a551917) |
+| 14:56:02 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`0911a34`](https://github.com/laobaoshushu/collection-keeper/commit/0911a349b886a7b3239d276ae4cfcedfa80645ac) |
+| 14:59:42 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`a564ebd`](https://github.com/laobaoshushu/collection-keeper/commit/a564ebd1dc55a35e0965e43fc18dbbab8669b585) |
+| 15:04:46 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`d98d8c4`](https://github.com/laobaoshushu/collection-keeper/commit/d98d8c487b64ecc3114193cddf68cecc7879f5b4) |
+| 15:21:50 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`bee4d56`](https://github.com/laobaoshushu/collection-keeper/commit/bee4d5631ed99de5540927f9bb66a9d43ad9b227) |
+| 15:24:40 | 数据 | 按截图批量删除 16 条无图片的极限片、明信片条目。 | [`9ff7368`](https://github.com/laobaoshushu/collection-keeper/commit/9ff73682f972f8b9229a1a164ba68a193ada3ae2) |
+| 15:25:09 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`381c2ca`](https://github.com/laobaoshushu/collection-keeper/commit/381c2caaf0c18f97067d583c6722ecaa72845dcb) |
+| 15:31:21 | 性能 | 上传第 1/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`cf4ee39`](https://github.com/laobaoshushu/collection-keeper/commit/cf4ee39841b33e78204451f8963cf28374944bc6) |
+| 15:33:45 | 性能 | 上传第 2/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`9a379f6`](https://github.com/laobaoshushu/collection-keeper/commit/9a379f672e443f070c0c595e0fee6dc653a102a2) |
+| 15:35:30 | 性能 | 上传第 3/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`2b93dd1`](https://github.com/laobaoshushu/collection-keeper/commit/2b93dd17287c46304e2cfbad2e6e1490d2940214) |
+| 15:38:06 | 性能 | 上传第 4/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`cdee594`](https://github.com/laobaoshushu/collection-keeper/commit/cdee594e1923bb5d9f0f781ef7df745298ee3b85) |
+| 15:40:23 | 性能 | 上传第 5/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`a73db5b`](https://github.com/laobaoshushu/collection-keeper/commit/a73db5b43d0a118b7c8379740e48ef34900366ad) |
+| 15:42:03 | 性能 | 上传第 6/6 批、每批 90 张商品图片到 index_img/，为图片外链改造准备静态资源。 | [`3afc873`](https://github.com/laobaoshushu/collection-keeper/commit/3afc8738c2d8f427ed3e5f70aeb31ca617398b8c) |
+| 15:43:39 | 性能 | 完成图片外链改造；HTML 降至约 362K，商品图改为 index_img 相对路径并按需加载。 | [`9ea41eb`](https://github.com/laobaoshushu/collection-keeper/commit/9ea41ebd67aadf6b5c66e54013101af91d0b548a) |
+| 17:58:47 | 功能 | 删除星级评价说明末尾句号；选择图片支持优先读取剪贴板，并支持编辑页直接粘贴图片。 | [`1f710e5`](https://github.com/laobaoshushu/collection-keeper/commit/1f710e5366fcae96e993492a4f07ae778c33c300) |
+
+### 2026-12-09
+
+| 时间 | 类型 | 修改内容 | 提交 |
+| --- | --- | --- | --- |
+| 11:24:44 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`79a7148`](https://github.com/laobaoshushu/collection-keeper/commit/79a71488371742646c2ee371fcdd4dfffc9e8580) |
+| 11:28:09 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`6fe14ed`](https://github.com/laobaoshushu/collection-keeper/commit/6fe14ed935b47f12e279ac46868ad14a21e39585) |
+| 11:28:38 | 修复 | 彻底修复搜索框自动回填：拦截 insertReplacementText、延长聚焦看守，并处理刷新和前进后退的表单恢复。 | [`5887da3`](https://github.com/laobaoshushu/collection-keeper/commit/5887da3e9dda3da48a2de911e48c32c46a234a8a) |
+| 11:50:14 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`9ca1011`](https://github.com/laobaoshushu/collection-keeper/commit/9ca1011675596cecfe243e49dc21ff3c8a885891) |
+| 11:52:08 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`16bccb2`](https://github.com/laobaoshushu/collection-keeper/commit/16bccb24b6edaabc095f8f1252de7e5331823324) |
+| 11:55:17 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`587fbaf`](https://github.com/laobaoshushu/collection-keeper/commit/587fbaf99e38cd3d352b1d64807f6b01d8600206) |
+| 11:55:23 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`661e05a`](https://github.com/laobaoshushu/collection-keeper/commit/661e05ada6b76b17b939b7e961bd3e18d16768e6) |
+| 12:07:51 | 功能 | 添加收藏可识别剪贴板中的淘宝、天猫和京东链接，尽力填充名称、主图和公开价格；添加按钮改为默认隐藏、仅管理员显示。 | [`8f91d9e`](https://github.com/laobaoshushu/collection-keeper/commit/8f91d9e400d9127e2e10caaff9c225f07b4aba36) |
+| 12:53:20 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`597733b`](https://github.com/laobaoshushu/collection-keeper/commit/597733b828ae8e1c0c05a73377efb1adeb328c9b) |
+| 13:04:58 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`dc0a80e`](https://github.com/laobaoshushu/collection-keeper/commit/dc0a80ee9a5baf1af8738b9e57e662204715b70b) |
+| 13:07:30 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`6cb9a2c`](https://github.com/laobaoshushu/collection-keeper/commit/6cb9a2c5c72fda96b1a08c9c09350b45c4773042) |
+| 13:08:44 | 功能 | 三星评价说明由「用着不错」改为「用着还行」。 | [`617e9d1`](https://github.com/laobaoshushu/collection-keeper/commit/617e9d154f907527f63690ed097bfcd3de6453dd) |
+| 13:12:08 | 功能 | 品牌标签标题旁新增折叠/展开按钮，折叠时保留品牌筛选状态。 | [`824ca1c`](https://github.com/laobaoshushu/collection-keeper/commit/824ca1c03d5db9ba1ee77ccc5c9f7e9cf6e23d8c) |
+| 14:13:45 | 数据同步 | 管理员执行评级与个人评语同步，写入 data/ratings.json；该提交属于用户数据更新。 | [`c742d39`](https://github.com/laobaoshushu/collection-keeper/commit/c742d391989a00b3ccb3592152ece955d0331c2e) |
+| 14:15:45 | 文档 | 重写 README，补充本轮功能、性能、权限、同步边界和已知限制说明。 | [`a6b0ee3`](https://github.com/laobaoshushu/collection-keeper/commit/a6b0ee3c1643f218e06f838683c491018b370b2d) |
+
+## 后续维护约定
+
+后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
