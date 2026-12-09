@@ -124,6 +124,10 @@
   .card-cover .ph{color:var(--ink-3);font-size:13px}
   .card-body{padding:14px 15px 15px}
   .card-cat{display:inline-block;font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+  .card-src{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:2px 8px;margin-bottom:8px;margin-left:6px;border:1px solid transparent}
+  .src-taobao{color:#ff5000;background:#fff2ec;border-color:#ffd9c8}
+  .src-jd{color:#e1251b;background:#fff0ef;border-color:#ffd2cf}
+  .src-other{color:#5b6472;background:#f2f4f7;border-color:#e3e7ee}
   .card-status{display:inline-block;font-size:11px;border-radius:6px;padding:2px 8px;margin-bottom:8px;margin-left:6px}
   .st-new{color:#2ea121;background:#eaf7ea}
   .st-use{color:var(--brand);background:var(--brand-soft)}
@@ -360,6 +364,14 @@
         <div class="field">
           <label>分类</label>
           <select id="fCategory"></select>
+        </div>
+        <div class="field">
+          <label>订单来源</label>
+          <select id="fSource">
+            <option value="淘宝">淘宝</option>
+            <option value="京东">京东</option>
+            <option value="其他">其他</option>
+          </select>
         </div>
         <div class="field">
           <label>我的评级</label>
@@ -9533,6 +9545,21 @@ function starsHtml(n){
   return `<div class="stars">${s}</div>`;
 }
 
+/* 订单来源：优先用条目自带的 source 字段；老数据按备注前缀推断 */
+function inferSource(it){
+  const s = String((it && it.source) || '').trim();
+  if(s === '淘宝' || s === '京东' || s === '其他') return s;
+  const c = String((it && it.comment) || '').trim();
+  if(c.startsWith('[JD]')) return '京东';
+  if(c.startsWith('[T]')) return '淘宝';
+  return '其他';
+}
+function srcHtml(it){
+  const s = inferSource(it);
+  const cls = s === '淘宝' ? 'src-taobao' : (s === '京东' ? 'src-jd' : 'src-other');
+  return `<span class="card-src ${cls}">${s}</span>`;
+}
+
 function cardHtml(g, stMap, today, coverHtml){
   const it = g.main;
   const hist = g.history;
@@ -9561,7 +9588,7 @@ function cardHtml(g, stMap, today, coverHtml){
       </div>
       <div class="card-cover">${coverHtml(it)}</div>
       <div class="card-body">
-        <span class="card-cat">${esc(it.category || '未分类')}</span>
+        <span class="card-cat">${esc(it.category || '未分类')}</span>${srcHtml(it)}
         ${it.status ? `<span class="card-status ${stMap[it.status]||''}">${esc(it.status)}</span>` : ''}
         <div class="card-name">${esc(it.name)}</div>
         <div class="card-brand">${esc(it.brand || '—')}</div>
@@ -9578,6 +9605,7 @@ function cardHtml(g, stMap, today, coverHtml){
 }
 
 let renderToken = 0;
+let keepScrollOnce = false;
 function renderGrid(){
   const list = filteredItems();
   const groups = buildGroups();
@@ -9595,6 +9623,8 @@ function renderGrid(){
   const coverHtml = it=> it.imgCover ? `<img src="${it.imgCover}" alt="" loading="lazy" decoding="async">` : it.imgProduct ? `<img src="${it.imgProduct}" alt="" loading="lazy" decoding="async">` : '<span class="ph">暂无图片</span>';
   /* 先出首屏一小批，剩下的分块补上，避免一次性生成几百张卡片把页面卡死 */
   const cards = groups.map(g=> cardHtml(g, stMap, today, coverHtml));
+  /* 编辑保存后重建时一次性铺满，避免分批插入导致页面高度骤降、滚动位置跳走 */
+  if(keepScrollOnce){ grid.innerHTML = cards.join(''); return; }
   const FIRST = 30, STEP = 80;
   grid.innerHTML = cards.slice(0, FIRST).join('');
   if(cards.length <= FIRST) return;
@@ -9694,7 +9724,7 @@ function setModalMode(readonly){
     const el = $(k); if(!el) return;
     el.readOnly = readonly;
   });
-  ['fStatus','fCategory'].forEach(k=>{ const el = $(k); if(el) el.disabled = readonly; });
+  ['fStatus','fCategory','fSource'].forEach(k=>{ const el = $(k); if(el) el.disabled = readonly; });
   $('uploadRow').hidden = readonly;
   $('saveBtn').hidden = readonly;
   $('cancelBtn').textContent = readonly ? '关闭' : '取消';
@@ -9711,6 +9741,7 @@ function resetForm(){
   form.rating = 0;
   $('fName').value = ''; $('fBrand').value = ''; $('fPrice').value = '';
   $('fDate').value = ''; $('fExpiry').value = ''; $('fStatus').value = '全新';
+  $('fSource').value = '其他';
   $('fComment').value = '';
   $('previewProduct').innerHTML = '<span class="ph">上传商品页图片</span>';
   $('statusProduct').textContent = '';
@@ -9767,6 +9798,7 @@ function openModal(id){
     $('fStatus').value = it.status || '全新';
     $('fComment').value = it.myNote || '';
     $('fCategory').value = it.category || cats[cats.length-1];
+    $('fSource').value = inferSource(it);
     form.rating = it.rating || 0;
     form.imgProduct = it.imgProduct || null;
     if(it.imgProduct) $('previewProduct').innerHTML = `<img src="${it.imgProduct}">`;
@@ -9989,6 +10021,9 @@ async function importClipboardProduct(){
   const token = ++productImportToken;
   const statusEl = $('statusProduct');
   const platform = productPlatform(url);
+  if(!$('fSource').value || $('fSource').value === '其他'){
+    $('fSource').value = platform === '京东' ? '京东' : '淘宝';
+  }
   statusEl.className = 'img-status doing';
   statusEl.textContent = `正在从${platform}读取商品信息…`;
   try{
@@ -10034,6 +10069,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     expiryDate: $('fExpiry').value,
     status: $('fStatus').value,
     category: $('fCategory').value,
+    source: $('fSource').value,
     rating: form.rating,
     comment: old ? (old.comment || '') : '',
     myNote: $('fComment').value.trim(),
@@ -10047,7 +10083,12 @@ $('saveBtn').addEventListener('click', async ()=>{
   if(imageChanged) markImageDirty(record.id);
   const idx = items.findIndex(i=> i.id === record.id);
   if(idx >= 0) items[idx] = record; else items.unshift(record);
-  persist(); render(); closeModal();
+  /* 保存后保持主页原来的滚动位置，不因重建列表而跳回顶部 */
+  const scrollY = window.scrollY;
+  keepScrollOnce = true;
+  try{ persist(); render(); } finally { keepScrollOnce = false; }
+  window.scrollTo(0, scrollY);
+  closeModal();
   toast((editingId ? '已更新' : '已加入收藏') + (imageChanged ? '；图片待同步' : ''));
 });
 
