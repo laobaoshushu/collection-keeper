@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T10:35:57.040Z",
+  "updatedAt": "2026-12-09T10:37:26.150Z",
   "entries": {
     "seed_260": {
       "rating": 2,
@@ -510,6 +510,10 @@
       "rating": 3,
       "myNote": "简洁美观"
     },
+    "seed_new_353": {
+      "rating": 3,
+      "myNote": "东西一般，重在性价比，二手买来的，能用就行"
+    },
     "seed_new_359": {
       "rating": 3,
       "myNote": ""
@@ -841,6 +845,9 @@
       "deleted": true
     },
     "it_mxfnvgsycqznn": {
+      "deleted": true
+    },
+    "seed_new_352": {
       "deleted": true
     }
   }
