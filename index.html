@@ -660,6 +660,70 @@ async function runOcr(dataUrl){
   }
 }
 
+/* ---------- 订单页 / 商品页截图：预处理 + 字段解析 + 自动分类 ---------- */
+
+// 分类关键词表：按命中关键词的总长度打分，分高者胜；都不命中就是「其他」
+const CAT_RULES = [
+  ['家居生活', ['温湿度计','温度计','湿度计','收纳','整理箱','垃圾袋','抽纸','纸巾','毛巾','浴巾','炒锅','汤锅','马克杯','保温杯','枕套','被子','床单','床垫','毛毯','衣架','晾衣','粘钩','挂钩','拖把','扫把','抹布','洗衣液','柔顺剂','洗洁精','风扇','加湿器','除湿','台灯','落地灯','灯泡','窗帘','地垫','垃圾桶','置物架','鞋架','雨伞','剪刀','工具箱','水壶','保鲜','密封','餐具','厨具','果盘','桌布','地毯','门贴','地漏','花洒','马桶','水龙头','插座面板','收纳袋','压缩袋']],
+  ['食品茶饮', ['茶叶','茶包','咖啡','牛奶','酸奶','饼干','坚果','瓜子','花生','燕麦','麦片','大米','面粉','食用油','酱油','醋','零食','巧克力','糖果','饮料','果汁','啤酒','白酒','红酒','黄酒','香肠','午餐肉','罐头','调味','蜂蜜','干果','果干','肉干','火锅底料','粉丝','挂面','坚果仁','开心果','腰果','榛子','山楂','陈皮','果茶','花茶']],
+  ['服饰鞋包', ['T恤','衬衫','卫衣','外套','羽绒服','风衣','西服','西装','裤子','牛仔裤','短裤','裙子','连衣裙','内衣','内裤','袜','运动鞋','跑鞋','板鞋','靴','拖鞋','凉鞋','帽子','鸭舌帽','围巾','手套','腰带','皮带','背包','双肩包','手提包','钱包','行李箱','泳衣','睡衣','棉服','马甲']],
+  ['数码电子', ['手机','平板','笔记本电脑','耳机','蓝牙耳机','音响','音箱','充电器','充电宝','数据线','扩展坞','移动硬盘','固态硬盘','内存卡','U盘','键盘','鼠标','显示器','摄像头','路由器','打印机','墨盒','硒鼓','智能手表','手环','相机','镜头','三脚架','投影仪','电视机','电池','充电头','贴膜','手机壳','读卡器','网线','插排','集线器']],
+  ['个护健康', ['牙刷','牙膏','漱口水','洗发','护发','沐浴','香皂','洗手液','口罩','体温计','血压计','血糖','创可贴','棉签','卫生巾','纸尿裤','湿巾','剃须','刀片','止痛','维生素','钙片','保健品','按摩','护膝','护腰','艾灸','驱蚊','防蚊','消毒','酒精','牙龈','漱口','牙线','冲牙','鼻贴','暖宝宝']],
+  ['美妆个护', ['口红','唇膏','粉底','气垫','遮瑕','散粉','眼影','眼线','睫毛','腮红','高光','修容','香水','面膜','化妆棉','卸妆','洗面奶','洁面','爽肤水','精华','乳液','面霜','防晒','隔离','指甲油','美甲','化妆刷','化妆包','眉笔']],
+  ['图书文具', ['图书','书籍','小说','散文','诗集','教材','课本','词典','字帖','笔记本','中性笔','钢笔','铅笔','马克笔','荧光笔','橡皮','尺子','文件夹','资料册','订书机','胶带','便利贴','便签','打印纸','复印纸','书签','明信片','卡片','贴纸','手账','印章','墨水','画框']],
+  ['车品出行', ['轮胎','机油','雨刮','车载','车充','行车记录仪','座套','脚垫','后备箱','洗车','玻璃水','倒车','车灯','车膜','安全座椅','头盔','车衣','轮毂','车蜡']],
+  ['收藏爱好', ['邮票','纪念币','钱币','古币','模型','手办','积木','乐高','徽章','邮册','首日封','极限片','藏品','字画','文玩','串珠','摆件','纪念章']]
+];
+function guessCategory(text){
+  const s = String(text || '');
+  if(!s) return '';
+  let best = '', bestScore = 0;
+  for(const [cat, words] of CAT_RULES){
+    let score = 0;
+    for(const w of words){ if(s.includes(w)) score += w.length; }
+    if(score > bestScore){ bestScore = score; best = cat; }
+  }
+  return best;
+}
+
+// 金额：实付价 > 先用后付自动扣款 > 实付款(>0) > 合计 > 任意 ¥（「起」是起价，不收）
+function numOf(s){
+  const v = parseFloat(String(s).replace(/[^0-9.]/g, ''));
+  return isNaN(v) ? null : v;
+}
+function pickAmount(text){
+  const t = String(text || '');
+  let m;
+  if((m = t.match(/实\s*付\s*价\s*[：:]?\s*[¥￥Yy]?\s*([0-9]+(?:\.[0-9]{1,2})?)/))) return numOf(m[1]);
+  if((m = t.match(/自动扣款\s*([0-9]+(?:\.[0-9]{1,2})?)\s*元/))) return numOf(m[1]);
+  if((m = t.match(/实\s*付\s*款\s*[：:]?\s*[¥￥Yy]?\s*([0-9]+(?:\.[0-9]{1,2})?)/)) && numOf(m[1]) > 0) return numOf(m[1]);
+  if((m = t.match(/(?:合计|总计|付款金额)\s*[：:]?\s*[¥￥Yy]?\s*([0-9]+(?:\.[0-9]{1,2})?)/)) && numOf(m[1]) > 0) return numOf(m[1]);
+  const re = /[¥￥Yy]\s*([0-9]+(?:\.[0-9]{1,2})?)/g;
+  while((m = re.exec(t))){ 
+    const tail = t.slice(m.index + m[0].length, m.index + m[0].length + 3);
+    if(/^\s*起/.test(tail)) continue;          // 「¥4.5起」是起价，不是成交价
+    const v = numOf(m[1]);
+    if(v != null && v > 0) return v;
+  }
+  return null;
+}
+
+// 日期：带年份优先；只有「12月8日」时按当年推算，晚于今天就退回上一年
+function dateFromText(text){
+  const t = String(text || '');
+  let m = t.match(/(20\d{2})\s*[-/年.]\s*(\d{1,2})\s*[-/月.]\s*(\d{1,2})/);
+  if(m) return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+  m = t.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日/);
+  if(m){
+    const now = new Date();
+    let y = now.getFullYear();
+    const md = `${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+    if(new Date(`${y}-${md}T00:00:00`) > now) y -= 1;
+    return `${y}-${md}`;
+  }
+  return '';
+}
+
 /* ---------- 订单截图识别：预处理 + 字段解析 ---------- */
 let orderPasteMode = false;
 
@@ -698,35 +762,41 @@ function parseOrderText(raw){
   const lines = text.split(/\n+/).map(l=> l.trim()).filter(Boolean);
   const out = {};
 
-  if(/淘宝|天猫/.test(text)) out.source = '淘宝';
-  else if(/京东/.test(text)) out.source = '京东';
+  if(/淘宝|天猫|淘金币|88VIP/.test(text)) out.source = '淘宝';
+  else if(/京东|京喜|京豆|PLUS会员|自营/.test(text)) out.source = '京东';
 
   // 订单号：优先“订单号：”之后的串，退化为 18–20 位纯数字
   const om = text.match(/订单(?:号|编号)\s*[：:]?\s*([A-Za-z0-9]{12,24})/) || text.match(/([0-9]{18,20})/);
   if(om) out.orderNo = om[1];
 
-  // 店铺名：以“店/工作室”结尾的短行（允许尾部有 > 之类的箭头）
-  const shopLine = lines.find(l=>
-    l.length <= 26 &&
-    /(旗舰店|专卖店|专营店|工厂店|官方店|工作室|小店|店铺|店)[>\s·]*$/.test(l) &&
-    !/[¥￥]/.test(l)
-  );
-  if(shopLine) out.shop = shopLine.replace(/^(店铺|卖家)\s*[：:]\s*/, '').replace(/[>\s·]+$/, '').slice(0, 26);
+  // 店铺名：优先“旗舰店 / 工作室 / 生活馆”这类结尾的短行；否则取 88VIP、好评率 前面的店名
+  const shopTail = /(旗舰店|专卖店|专营店|工厂店|官方店|工作室|生活馆|小店|店铺|超市|商行|店)[>\s·]*$/;
+  const shopLine = lines.find(l=> l.length <= 26 && shopTail.test(l) && !/[¥￥]/.test(l));
+  if(shopLine) out.shop = shopLine.replace(/^(店铺|卖家|商家)\s*[：:]\s*/, '').replace(/[>\s·]+$/, '').slice(0, 26);
+  if(!out.shop){
+    const sm = text.match(/([\u4e00-\u9fa5·（）()]{2,20})\s*(?:88VIP|好评率|客服满意度|进店逛逛)/);
+    if(sm) out.shop = sm[1].replace(/^(店铺|卖家|商家)\s*[：:]\s*/, '').trim();
+  }
 
-  // 金额：实付优先（订单里通常同时有单价和实付款，记实付更贴近实际花费）
-  const paid = text.match(/实\s*付\s*款?\s*[：:]?\s*[¥￥]?\s*([0-9]+(?:[.,][0-9]{1,2})?)/)
-            || text.match(/(?:合计|总计|付款金额)\s*[：:]?\s*[¥￥]?\s*([0-9]+(?:[.,][0-9]{1,2})?)/)
-            || text.match(/[¥￥]\s*([0-9]+(?:\.[0-9]{1,2})?)/);
-  if(paid) out.price = parseFloat(paid[1].replace(/,/g, ''));
+  // 金额：实付价 / 自动扣款 / 实付款 / 合计，四档取到就不再往下走
+  const amount = pickAmount(text);
+  if(amount != null) out.price = amount;
 
-  // 日期：下单时间优先
-  const dm = text.match(/下单时间\s*[：:]?\s*(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/)
-          || text.match(/(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/);
-  if(dm) out.date = `${dm[1]}-${String(dm[2]).padStart(2,'0')}-${String(dm[3]).padStart(2,'0')}`;
+  // 日期：带年份优先，只有「12月8日」时按当年推算
+  const d = dateFromText(text);
+  if(d) out.date = d;
 
-  // 规格：颜色/尺码/型号等
-  const spec = lines.find(l=> /^(规格|颜色|颜色分类|尺码|型号|款式)[：:]/.test(l));
-  if(spec) out.spec = spec.replace(/^(规格|颜色|颜色分类|尺码|型号|款式)[：:]\s*/, '').slice(0, 40);
+  // 规格：颜色/尺码/型号等，或「【1个】」这类包装规格（OCR 常把【】认成半角括号）
+  const specLine = lines.find(l=> /^(规格|颜色|颜色分类|尺码|型号|款式)[：:]/.test(l));
+  let spec = '';
+  if(specLine) spec = specLine.replace(/^(规格|颜色|颜色分类|尺码|型号|款式)[：:]\s*/, '');
+  if(!spec){
+    const pack = text.match(/[\[【｛{]\s*(\d+\s*(?:个|件|只|套|盒|包|瓶|袋))\s*[\]】｝}]/);
+    if(pack) spec = pack[1];
+  }
+  if(spec){
+    out.spec = spec.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '').replace(/\s+/g, '').trim().slice(0, 40);
+  }
 
   // 标题：候选行（剔除状态、金额、订单号、规格等噪音），相邻两行视为一个跨行标题
   const noise = /(订单号|订单编号|实付|合计|总计|运费|优惠|红包|积分|待收货|待发货|已收货|已完成|交易成功|确认收货|退款|售后|客服|店铺|卖家|收货地址|查看物流|淘金币|淘宝|天猫|京东|评价|晒单|数量|单价)/;
@@ -750,6 +820,168 @@ function parseOrderText(raw){
   return out;
 }
 
+// 商品页截图：标题不在「最长行」这条路上，先定位价格/销量锚点，再取锚点后两行拼成标题
+function parseProductText(raw){
+  const base = parseOrderText(raw);
+  const text = String(raw || '').replace(/\r/g, '').replace(/(?<=[\u4e00-\u9fa5])[ \t]+(?=[\u4e00-\u9fa5])/g, '');
+  const lines = text.split(/\n+/).map(l=> l.trim()).filter(Boolean);
+  const junk = /([¥￥]|已售|店铺|优惠|券|红包|开通|加入购物车|领券|收藏|客服|发货|送达|评价|回头客|好评|人气|图集|送礼|包邮|运费|保障|退货|次日达|当日达|立即购买|请选择|发货地|月销|人付款)/;
+  const ok = l => l.length >= 6 && l.length <= 60 && !junk.test(l) && !/^(20\d{2}|[0-9]{5,})/.test(l);
+
+  let start = -1;
+  for(let i=0; i<lines.length; i++){
+    if(/(已售|店铺优惠后|优惠前|券满|平台红包|月销|人付款)/.test(lines[i])) start = i + 1;
+  }
+  if(start > 0){
+    const parts = [];
+    for(let i=start; i<Math.min(lines.length, start+5) && parts.length < 2; i++){
+      const l = lines[i].replace(/\s*[|｜]\s*.*$/, '').replace(/\s*(送礼|包邮)\s*$/, '').trim();
+      if(ok(l)) parts.push(l);
+      else if(parts.length) break;
+    }
+    const t = parts.join('').replace(/[曾]\s*$/, '').trim();   // OCR 会把「送礼」之类串成孤字，去掉尾字噪音
+    if(t.length >= 8 && t.length <= 90) base.title = t;
+  }
+  return base;
+}
+
+/* ---------- 两张截图的信息合并：订单页定金额和日期，商品页定名称和分类 ---------- */
+let infoOrder = {}, infoProduct = {};
+
+function mergeInfo(){
+  const titles = [infoProduct.title, infoOrder.title].filter(Boolean);
+  const title = titles.sort((a,b)=> b.length - a.length)[0] || '';
+  const source = infoOrder.source || infoProduct.source;
+  const price = (infoOrder.price != null) ? infoOrder.price : infoProduct.price;
+  const date = infoOrder.date || infoProduct.date;
+  const spec = infoProduct.spec || infoOrder.spec || '';
+
+  if(title && !$('fName').value.trim()) $('fName').value = title;
+  if(!$('fBrand').value.trim()){
+    const b = extractBrand(title + ' ' + (infoOrder.shop || ''));
+    if(b) $('fBrand').value = canonicalBrand(b);
+  }
+  if(price != null && !$('fPrice').value) $('fPrice').value = price;
+  if(date && !$('fDate').value){
+    $('fDate').value = date;
+    if(!$('fExpiry').value) $('fExpiry').value = defaultExpiry(date);
+  }
+  if(source) $('fSource').value = source;
+
+  // 分类：用户没手动选过时按名称和规格自动判断（默认停在第一项不算选过）
+  const catEl = $('fCategory');
+  if(catEl && catEl.dataset.touched !== '1'){
+    const guess = guessCategory(title + ' ' + spec);
+    if(guess) catEl.value = guess;
+  }
+  buildComment();
+}
+
+// 备注：只用识别结果拼一次，字段空着就补；用户手动改过就不再覆盖
+function buildComment(){
+  const el = $('fComment');
+  if(!el) return;
+  if(el.value.trim() && el.dataset.auto !== '1') return;
+  const parts = [];
+  if(infoOrder.shop) parts.push('店铺：' + infoOrder.shop);
+  const spec = infoProduct.spec || infoOrder.spec || '';
+  if(spec) parts.push('规格：' + spec);
+  if(infoOrder.orderNo) parts.push('订单号 ' + infoOrder.orderNo);
+  if(!parts.length) return;
+  const src = infoOrder.source || infoProduct.source;
+  const tag = src === '京东' ? '[JD]' : (src === '淘宝' ? '[T]' : '');
+  el.value = (tag ? tag + ' ' : '') + parts.join('；') + '。';
+  el.dataset.auto = '1';
+}
+
+/* 手机整屏截图（长宽比 ≥1.55）视为商品页截图：自动裁出主图当封面 */
+function isPhoneScreenshot(img){ return !!img && img.height / img.width >= 1.55; }
+function loadImage(src){
+  return new Promise((res,rej)=>{ const i = new Image(); i.onload = ()=> res(i); i.onerror = rej; i.src = src; });
+}
+async function cropProductShot(dataUrl){
+  const img = await loadImage(dataUrl);
+  const w = img.width, h = img.height;
+  // 淘宝 / 京东商品页：状态栏之下、缩略图条之上是主图，约占 11%–37.5% 高度，按 4:3 居中裁
+  const y0 = Math.round(h * 0.110), y1 = Math.round(h * 0.375);
+  const bh = Math.max(1, y1 - y0);
+  let bw = Math.round(bh * 4 / 3);
+  if(bw > w) bw = w;
+  const x0 = Math.round((w - bw) / 2);
+  const scale = Math.min(1, 1200 / bw);
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(bw * scale); cv.height = Math.round(bh * scale);
+  const ctx = cv.getContext('2d');
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, x0, y0, bw, bh, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/jpeg', 0.88);
+}
+
+/* 店铺名字号小、位置在顶部，正文里容易认错：把店铺名那一块裁出来放大再认一次 */
+async function ocrShopName(dataUrl){
+  try{
+    const img = await loadImage(dataUrl);
+    const w = img.width, h = img.height;
+    // 只取店名那一行，避开左侧 logo 和右侧「进店逛逛」按钮
+    const x0 = Math.round(w * 0.10), x1 = Math.round(w * 0.68);
+    const y0 = Math.round(h * 0.130), y1 = Math.round(h * 0.176);
+    const bw = Math.max(1, x1 - x0), bh = Math.max(1, y1 - y0);
+    const cv = document.createElement('canvas');
+    const scale = Math.min(2.5, 1400 / bw);
+    cv.width = Math.round(bw * scale);
+    cv.height = Math.round(bh * scale);
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, x0, y0, bw, bh, 0, 0, cv.width, cv.height);
+    const id = ctx.getImageData(0, 0, cv.width, cv.height), d = id.data;
+    for(let i=0; i<d.length; i+=4){
+      let g = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+      g = (g - 128) * 1.15 + 128;
+      d[i] = d[i+1] = d[i+2] = g < 0 ? 0 : (g > 255 ? 255 : g);
+    }
+    ctx.putImageData(id, 0, 0);
+    const text = await recognizeImage(cv.toDataURL('image/png'));
+    const lines = text.replace(/(?<=[\u4e00-\u9fa5])[ \t]+(?=[\u4e00-\u9fa5])/g, '')
+                      .split(/\n+/).map(s=> s.trim()).filter(Boolean);
+    // 只认「纯中文、含店/馆」的结果，带英文或符号多半是认歪了，宁可不填
+    const cand = lines.find(l=> l.length >= 2 && l.length <= 20
+      && /^[\u4e00-\u9fa5·（）()]+$/.test(l)
+      && /(旗舰店|专卖店|专营店|官方店|工作室|生活馆|超市|商行|店|馆)/.test(l));
+    return cand ? cand.replace(/[>\s·]+$/, '').slice(0, 20) : '';
+  }catch(e){ return ''; }
+}
+
+async function runOcrProductShot(dataUrl){
+  const st = $('statusProduct');
+  st.className = 'img-status doing';
+  st.textContent = '识别中…';
+  ocrRunning++;
+  $('ocrBanner').hidden = false;
+  $('ocrBannerText').textContent = '正在识别商品页截图…';
+  try{
+    const pre = await prepForOcr(dataUrl);
+    const text = await recognizeImage(pre);
+    form.textProduct = text;
+    st.dataset.ocr = text;         // 识别原文留在 data 属性里，便于排查
+    infoProduct = parseProductText(text);
+    mergeInfo();
+    const got = [];
+    if(infoProduct.title) got.push('标题');
+    if(infoProduct.spec) got.push('规格');
+    const catEl = $('fCategory');
+    if(catEl && catEl.value) got.push('分类');
+    st.className = 'img-status done';
+    st.textContent = text ? `识别 ${text.length} 字，已填：${got.join('、') || '无'}` : '未识别到文字';
+    toast('商品页截图已识别，封面按主图自动裁好');
+  }catch(err){
+    st.className = 'img-status err';
+    st.textContent = '识别失败，封面照原图使用，其余请手工填写';
+  }finally{
+    ocrRunning = Math.max(0, ocrRunning - 1);
+    if(ocrRunning === 0) $('ocrBanner').hidden = true;
+  }
+}
+
 async function runOcrOrder(dataUrl){
   const st = $('statusOrder');
   st.className = 'img-status doing';
@@ -761,33 +993,23 @@ async function runOcrOrder(dataUrl){
     const pre = await prepForOcr(dataUrl);
     const text = await recognizeImage(pre);
     form.textOrder = text;
-    const p = parseOrderText(text);
-    if(p.title && !$('fName').value.trim()) $('fName').value = p.title;
-    if(p.price != null && !$('fPrice').value) $('fPrice').value = p.price;
-    if(p.date && !$('fDate').value){
-      $('fDate').value = p.date;
-      if(!$('fExpiry').value) $('fExpiry').value = defaultExpiry(p.date);
+    st.dataset.ocr = text;         // 识别原文留在 data 属性里，便于排查
+    infoOrder = parseOrderText(text);
+    // 正文里的店铺名常被认错（“小鹿家生活馆”→“个展家生活从”），裁顶部再认一次
+    if(!infoOrder.shop || !/(旗舰店|专卖店|专营店|官方店|工作室|生活馆|超市|商行|店|馆)/.test(infoOrder.shop)){
+      $('ocrBannerText').textContent = '正在识别店铺名…';
+      const shop2 = await ocrShopName(dataUrl);
+      if(shop2) infoOrder.shop = shop2;
     }
-    if(p.source) $('fSource').value = p.source;
-    if(p.shop && !$('fBrand').value.trim()){
-      const guess = extractBrand(p.shop);
-      if(guess) $('fBrand').value = canonicalBrand(guess);
-    }
-    const bits = [];
-    if(p.shop) bits.push('店铺：' + p.shop);
-    if(p.spec) bits.push('规格：' + p.spec);
-    if(p.orderNo) bits.push('订单号 ' + p.orderNo);
-    if(bits.length && !$('fComment').value.trim()){
-      const tag = p.source === '京东' ? '[JD]' : (p.source === '淘宝' ? '[T]' : '');
-      $('fComment').value = (tag ? tag + ' ' : '') + bits.join('；') + '。';
-    }
+    mergeInfo();
     const got = [];
-    if(p.title) got.push('标题');
-    if(p.price != null) got.push('价格');
-    if(p.date) got.push('日期');
-    if(p.orderNo) got.push('订单号');
+    if(infoOrder.price != null) got.push('实付金额');
+    if(infoOrder.date) got.push('下单时间');
+    if(infoOrder.orderNo) got.push('订单号');
+    if(infoOrder.shop) got.push('店铺');
     st.className = 'img-status done';
     st.textContent = text ? `识别 ${text.length} 字，已填：${got.join('、') || '无'}` : '未识别到文字';
+    if(!infoOrder.shop) st.textContent += '；店铺名没认出，可手填';
     toast(got.length ? '订单截图识别完成，请核对字段' : '没认出有效信息，可改用手工填写');
   }catch(err){
     st.className = 'img-status err';
@@ -1287,6 +1509,9 @@ function resetForm(){
   form.imgProduct = null;
   form.textProduct = '';
   form.rating = 0;
+  infoOrder = {}; infoProduct = {};
+  delete $('fComment').dataset.auto;
+  delete $('fCategory').dataset.touched;
   $('fName').value = ''; $('fBrand').value = ''; $('fPrice').value = '';
   $('fDate').value = ''; $('fExpiry').value = ''; $('fStatus').value = '全新';
   $('fSource').value = '其他';
@@ -1421,6 +1646,7 @@ function openModal(id){
     $('fStatus').value = it.status || '全新';
     $('fComment').value = it.myNote || '';
     $('fCategory').value = it.category || cats[cats.length-1];
+    $('fCategory').dataset.touched = '1';   // 已有物品的分类是用户定过的，识别不再改
     $('fSource').value = inferSource(it);
     form.rating = it.rating || 0;
     form.imgProduct = it.imgProduct || null;
@@ -1438,6 +1664,34 @@ function closeModal(){ productImportToken++; $('mask').hidden = true; const bs=$
 
 async function handleFile(file){
   if(!file) return;
+  const raw = await new Promise((res,rej)=>{
+    const r = new FileReader(); r.onload = ()=>res(r.result); r.onerror = rej; r.readAsDataURL(file);
+  }).catch(()=> null);
+  if(!raw){ toast('图片读取失败'); return; }
+
+  let img = null;
+  try{ img = await loadImage(raw); }catch(e){}
+
+  // 手机整屏截图（淘宝 / 京东商品页）先裁出主图当封面，再用整图识别标题和规格
+  if(isPhoneScreenshot(img)){
+    let cover = null;
+    try{ cover = await cropProductShot(raw); }catch(e){}
+    const shown = cover || await compressImage(file);
+    if(shown){
+      form.imgProduct = shown;
+      $('previewProduct').innerHTML = `<img src="${shown}">`;
+      setHero(shown);
+    }
+    if(typeof Tesseract === 'undefined'){
+      $('statusProduct').className = 'img-status err';
+      $('statusProduct').textContent = 'OCR 库未加载，封面已裁好，其余请手工填写';
+      return;
+    }
+    await runOcrProductShot(raw);
+    return;
+  }
+
+  // 普通商品图：原样当封面
   const dataUrl = await compressImage(file);
   if(!dataUrl){ toast('图片读取失败'); return; }
   form.imgProduct = dataUrl;
@@ -1487,6 +1741,8 @@ async function chooseProductImage(){
 
 $('pickProduct').addEventListener('click', chooseProductImage);
 $('fileProduct').addEventListener('change', e=> handleFile(e.target.files[0]));
+$('fComment').addEventListener('input', ()=>{ $('fComment').dataset.auto = ''; });
+$('fCategory').addEventListener('change', ()=>{ $('fCategory').dataset.touched = '1'; });
 
 document.addEventListener('paste', e=>{
   if($('mask').hidden || $('uploadRow').hidden) return;
