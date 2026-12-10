@@ -314,7 +314,7 @@
       </div>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
-    <div class="app-ver" id="appVer" title="软件版本"><b>V1.0</b> · 2026-12-09</div>
+    <div class="app-ver" id="appVer" title="软件版本"><b>V1.1</b> · 2026-12-10</div>
   </aside>
   <div class="backdrop" id="sideBackdrop"></div>
 
@@ -357,6 +357,14 @@
           <input type="file" id="fileProduct" accept="image/*">
           <div class="paste-hint">支持截图后直接粘贴图片</div>
           <div class="img-status" id="statusProduct"></div>
+        </div>
+        <div class="img-slot" id="slotOrder">
+          <label>订单截图（只用来识别，不当封面）</label>
+          <div class="preview" id="previewOrder"><span class="ph">粘贴淘宝 / 京东订单页截图</span></div>
+          <button type="button" class="pick" id="pickOrder" title="识别下单信息：标题、价格、日期、店铺、订单号">选择订单截图</button>
+          <input type="file" id="fileOrder" accept="image/*">
+          <div class="paste-hint">点这块区域后 Ctrl+V 粘贴；识别完请核对字段</div>
+          <div class="img-status" id="statusOrder"></div>
         </div>
       </div>
 
@@ -651,6 +659,168 @@ async function runOcr(dataUrl){
     if(ocrRunning === 0) $('ocrBanner').hidden = true;
   }
 }
+
+/* ---------- 订单截图识别：预处理 + 字段解析 ---------- */
+let orderPasteMode = false;
+
+// 订单截图多为长截图 + 小字，先放大并提对比度，再交给 OCR
+async function prepForOcr(dataUrl){
+  try{
+    const img = await new Promise((res,rej)=>{
+      const i = new Image(); i.onload = ()=>res(i); i.onerror = rej; i.src = dataUrl;
+    });
+    const scale = img.width < 1100 ? Math.min(2, 1400 / img.width) : 1;
+    const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    const id = ctx.getImageData(0, 0, w, h);
+    const d = id.data;
+    for(let i=0; i<d.length; i+=4){
+      let g = d[i]*0.299 + d[i+1]*0.587 + d[i+2]*0.114;
+      g = (g - 128) * 1.35 + 128;          // 提对比，压掉浅底噪点
+      g = g < 0 ? 0 : (g > 255 ? 255 : g);
+      d[i] = d[i+1] = d[i+2] = g;
+    }
+    ctx.putImageData(id, 0, 0);
+    return cv.toDataURL('image/png');
+  }catch(e){
+    return dataUrl;
+  }
+}
+
+function parseOrderText(raw){
+  let text = String(raw || '').replace(/\r/g, '');
+  // OCR 常把中文按字切开（“珠光 满 天 星”），先把汉字之间的空格并回去，否则标题和店铺都会判歪
+  text = text.replace(/(?<=[\u4e00-\u9fa5])[ \t]+(?=[\u4e00-\u9fa5])/g, '');
+  const lines = text.split(/\n+/).map(l=> l.trim()).filter(Boolean);
+  const out = {};
+
+  if(/淘宝|天猫/.test(text)) out.source = '淘宝';
+  else if(/京东/.test(text)) out.source = '京东';
+
+  // 订单号：优先“订单号：”之后的串，退化为 18–20 位纯数字
+  const om = text.match(/订单(?:号|编号)\s*[：:]?\s*([A-Za-z0-9]{12,24})/) || text.match(/([0-9]{18,20})/);
+  if(om) out.orderNo = om[1];
+
+  // 店铺名：以“店/工作室”结尾的短行（允许尾部有 > 之类的箭头）
+  const shopLine = lines.find(l=>
+    l.length <= 26 &&
+    /(旗舰店|专卖店|专营店|工厂店|官方店|工作室|小店|店铺|店)[>\s·]*$/.test(l) &&
+    !/[¥￥]/.test(l)
+  );
+  if(shopLine) out.shop = shopLine.replace(/^(店铺|卖家)\s*[：:]\s*/, '').replace(/[>\s·]+$/, '').slice(0, 26);
+
+  // 金额：实付优先（订单里通常同时有单价和实付款，记实付更贴近实际花费）
+  const paid = text.match(/实\s*付\s*款?\s*[：:]?\s*[¥￥]?\s*([0-9]+(?:[.,][0-9]{1,2})?)/)
+            || text.match(/(?:合计|总计|付款金额)\s*[：:]?\s*[¥￥]?\s*([0-9]+(?:[.,][0-9]{1,2})?)/)
+            || text.match(/[¥￥]\s*([0-9]+(?:\.[0-9]{1,2})?)/);
+  if(paid) out.price = parseFloat(paid[1].replace(/,/g, ''));
+
+  // 日期：下单时间优先
+  const dm = text.match(/下单时间\s*[：:]?\s*(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/)
+          || text.match(/(20\d{2})[-/年.](\d{1,2})[-/月.](\d{1,2})/);
+  if(dm) out.date = `${dm[1]}-${String(dm[2]).padStart(2,'0')}-${String(dm[3]).padStart(2,'0')}`;
+
+  // 规格：颜色/尺码/型号等
+  const spec = lines.find(l=> /^(规格|颜色|颜色分类|尺码|型号|款式)[：:]/.test(l));
+  if(spec) out.spec = spec.replace(/^(规格|颜色|颜色分类|尺码|型号|款式)[：:]\s*/, '').slice(0, 40);
+
+  // 标题：候选行（剔除状态、金额、订单号、规格等噪音），相邻两行视为一个跨行标题
+  const noise = /(订单号|订单编号|实付|合计|总计|运费|优惠|红包|积分|待收货|待发货|已收货|已完成|交易成功|确认收货|退款|售后|客服|店铺|卖家|收货地址|查看物流|淘金币|淘宝|天猫|京东|评价|晒单|数量|单价)/;
+  const isTitle = (l)=> l.length >= 6 && l.length <= 60
+    && !noise.test(l) && !/[¥￥]/.test(l)
+    && !/^(规格|颜色|颜色分类|尺码|型号|款式)/.test(l)
+    && !/^(20\d{2}|[0-9]{6,})/.test(l)
+    && !/^[0-9\s.,:：/\-年月日]+$/.test(l);
+  const idxs = lines.map((l,i)=> isTitle(l) ? i : -1).filter(i=> i >= 0);
+  if(idxs.length){
+    let best = '';
+    for(const i of idxs){
+      const cur = lines[i];
+      const prev = idxs.includes(i-1) ? lines[i-1] : '';
+      const next = idxs.includes(i+1) ? lines[i+1] : '';
+      const cand = prev ? (prev + cur) : (cur.length >= 12 && next ? cur + next : cur);
+      if(cand.length > best.length) best = cand;
+    }
+    out.title = best.slice(0, 90);
+  }
+  return out;
+}
+
+async function runOcrOrder(dataUrl){
+  const st = $('statusOrder');
+  st.className = 'img-status doing';
+  st.textContent = '识别中…';
+  ocrRunning++;
+  $('ocrBanner').hidden = false;
+  $('ocrBannerText').textContent = '正在识别订单截图…';
+  try{
+    const pre = await prepForOcr(dataUrl);
+    const text = await recognizeImage(pre);
+    form.textOrder = text;
+    const p = parseOrderText(text);
+    if(p.title && !$('fName').value.trim()) $('fName').value = p.title;
+    if(p.price != null && !$('fPrice').value) $('fPrice').value = p.price;
+    if(p.date && !$('fDate').value){
+      $('fDate').value = p.date;
+      if(!$('fExpiry').value) $('fExpiry').value = defaultExpiry(p.date);
+    }
+    if(p.source) $('fSource').value = p.source;
+    if(p.shop && !$('fBrand').value.trim()){
+      const guess = extractBrand(p.shop);
+      if(guess) $('fBrand').value = canonicalBrand(guess);
+    }
+    const bits = [];
+    if(p.shop) bits.push('店铺：' + p.shop);
+    if(p.spec) bits.push('规格：' + p.spec);
+    if(p.orderNo) bits.push('订单号 ' + p.orderNo);
+    if(bits.length && !$('fComment').value.trim()){
+      const tag = p.source === '京东' ? '[JD]' : (p.source === '淘宝' ? '[T]' : '');
+      $('fComment').value = (tag ? tag + ' ' : '') + bits.join('；') + '。';
+    }
+    const got = [];
+    if(p.title) got.push('标题');
+    if(p.price != null) got.push('价格');
+    if(p.date) got.push('日期');
+    if(p.orderNo) got.push('订单号');
+    st.className = 'img-status done';
+    st.textContent = text ? `识别 ${text.length} 字，已填：${got.join('、') || '无'}` : '未识别到文字';
+    toast(got.length ? '订单截图识别完成，请核对字段' : '没认出有效信息，可改用手工填写');
+  }catch(err){
+    st.className = 'img-status err';
+    st.textContent = '识别失败，请手工填写';
+  }finally{
+    ocrRunning = Math.max(0, ocrRunning - 1);
+    if(ocrRunning === 0) $('ocrBanner').hidden = true;
+  }
+}
+
+async function handleOrderFile(file){
+  if(!file) return;
+  // 订单截图保留原始分辨率，避免压缩把字压糊；只用于识别，不写入数据
+  const dataUrl = await new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=> res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  }).catch(()=> null);
+  if(!dataUrl){ toast('图片读取失败'); return; }
+  $('previewOrder').innerHTML = `<img src="${dataUrl}" alt="订单截图">`;
+  await runOcrOrder(dataUrl);
+}
+
+$('slotOrder').addEventListener('pointerdown', ()=>{ orderPasteMode = true; });
+$('slotOrder').addEventListener('click', ()=>{ orderPasteMode = true; });
+$('slotProduct').addEventListener('pointerdown', ()=>{ orderPasteMode = false; });
+$('pickOrder').addEventListener('click', ()=>{
+  orderPasteMode = true;
+  $('fileOrder').value = '';
+  $('fileOrder').click();
+});
+$('fileOrder').addEventListener('change', e=> handleOrderFile(e.target.files[0]));
 
 /* ============================================================
  * 渲染
@@ -1124,6 +1294,10 @@ function resetForm(){
   $('previewProduct').innerHTML = '<span class="ph">上传商品页图片</span>';
   $('statusProduct').textContent = '';
   $('statusProduct').className = 'img-status';
+  $('previewOrder').innerHTML = '<span class="ph">粘贴淘宝 / 京东订单页截图</span>';
+  $('statusOrder').textContent = '';
+  $('statusOrder').className = 'img-status';
+  orderPasteMode = false;
   $('ocrBanner').hidden = true;
   setHero('');
   renderRate(); fillCategorySelect();
@@ -1322,8 +1496,14 @@ document.addEventListener('paste', e=>{
   const file = item ? item.getAsFile() : [...(clipboard.files || [])].find(f=> f.type.startsWith('image/'));
   if(!file) return;
   e.preventDefault();
-  toast('已粘贴剪贴板图片');
-  handleFile(file);
+  if(orderPasteMode){
+    orderPasteMode = false;
+    toast('已粘贴订单截图，正在识别');
+    handleOrderFile(file);
+  }else{
+    toast('已粘贴剪贴板图片');
+    handleFile(file);
+  }
 });
 
 /* ===== 添加收藏：识别剪贴板中的淘宝 / 天猫 / 京东商品链接 ===== */
