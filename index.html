@@ -87,6 +87,11 @@
   @keyframes syncspin{to{transform:rotate(360deg)}}
   .login-tip{font-size:12px;color:var(--ink-3);line-height:1.6;margin-bottom:12px}
   #tokenInput{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:monospace;box-sizing:border-box}
+  .ai-cfg{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .ai-cfg-title{font-weight:600;font-size:13px;margin-bottom:6px}
+  .ai-input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:12px;margin-top:8px;box-sizing:border-box;font-family:monospace}
+  .ai-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .ai-hint{font-size:12px;color:var(--muted)}
   .card-note{font-size:12px;color:var(--ink-2);margin-top:5px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   /* 游客（未登录）隐藏所有写操作入口 */
   body:not(.is-admin) .card-actions,
@@ -444,6 +449,18 @@
     <div class="modal-body">
       <p class="login-tip">粘贴具有本仓库读写权限的 GitHub 个人访问令牌（PAT）。令牌只保存在本机浏览器，不会写入页面或上传到仓库；未登录时为只读浏览。</p>
       <input id="tokenInput" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false">
+      <div class="ai-cfg">
+        <div class="ai-cfg-title">AI 识别（可选，比内置识别准）</div>
+        <p class="login-tip">填了这三项，订单页和商品页截图会交给你指定的多模态模型识别，标题、店铺、金额比内置离线识别准得多；不填就继续用内置识别。Key 只存在本机浏览器，但截图会上传到该服务商。</p>
+        <input id="aiBase" class="ai-input" placeholder="接口地址，如 https://ark.cn-beijing.volces.com/api/v3" autocomplete="off" spellcheck="false">
+        <input id="aiModel" class="ai-input" placeholder="模型名，如 doubao-seed-1-6-vision-250815" autocomplete="off" spellcheck="false">
+        <input id="aiKey" class="ai-input" type="password" placeholder="API Key，如 ark-… 或 sk-…" autocomplete="off" spellcheck="false">
+        <div class="ai-actions">
+          <button class="btn-ghost" id="aiSave">保存识别配置</button>
+          <button class="btn-ghost" id="aiClear">清除</button>
+          <span id="aiHint" class="ai-hint"></span>
+        </div>
+      </div>
     </div>
     <div class="modal-foot">
       <button class="btn-ghost" id="loginCancel">取消</button>
@@ -660,6 +677,71 @@ async function runOcr(dataUrl){
   }
 }
 
+/* ---------- AI 识别：可选的云端多模态，配置只存本机 ---------- */
+const AI_KEY = 'ck_ai_ocr';
+const AI_CATS = ['数码电子','服饰鞋包','家居生活','个护健康','食品茶饮','车品出行','美妆个护','图书文具','收藏爱好','其他','订阅服务'];
+function getAiCfg(){
+  try{
+    const c = JSON.parse(localStorage.getItem(AI_KEY) || 'null');
+    return (c && c.base && c.model && c.key) ? c : null;
+  }catch(e){ return null; }
+}
+function fillAiConfig(){
+  const c = getAiCfg();
+  if(!c) return;
+  if($('aiBase')) $('aiBase').value = c.base;
+  if($('aiModel')) $('aiModel').value = c.model;
+  if($('aiKey')) $('aiKey').value = c.key;
+}
+// 走 OpenAI 兼容的 /chat/completions 接口，接方舟、通义、智谱、Moonshot 都行
+async function aiOcr(dataUrl, kind){
+  const cfg = getAiCfg();
+  if(!cfg) return null;
+  const cats = AI_CATS.join('、');
+  const prompt = kind === 'order'
+    ? `这是一张淘宝或京东的订单详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、price（实付金额，数字；不要商品单价，不要带“起”的起价；没有就 null）、date（下单日期，YYYY-MM-DD；没有就空串）、orderNo（订单号）、shop（店铺名）、spec（规格/颜色/尺码/件数）、title（商品标题）、category（只能取：${cats}）。看不清的字段留空，不要猜。`
+    : `这是一张淘宝或京东的商品详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、title（完整商品标题，去掉“已售”“优惠”“加入购物车”等界面文字）、spec（规格/件数）、shop（店铺名）、price（null）、date（空串）、orderNo（空串）、category（只能取：${cats}）。看不清的字段留空，不要猜。`;
+
+  const ctl = new AbortController();
+  const timer = setTimeout(()=> ctl.abort(), 30000);
+  let resp;
+  try{
+    resp = await fetch(cfg.base.replace(/\/+$/,'') + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify({
+        model: cfg.model,
+        temperature: 0,
+        messages: [{ role: 'user', content: [
+          { type: 'text', text: prompt },
+          { type: 'image_url', image_url: { url: dataUrl } }
+        ]}]
+      }),
+      signal: ctl.signal
+    });
+  }finally{ clearTimeout(timer); }
+  if(!resp.ok) throw new Error('AI 接口返回 HTTP ' + resp.status);
+
+  const j = await resp.json();
+  let txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+  if(Array.isArray(txt)) txt = txt.map(p=> typeof p === 'string' ? p : (p.text || '')).join(' ');
+  txt = String(txt);
+  const m = txt.match(/\{[\s\S]*\}/);
+  if(!m) throw new Error('AI 未返回 JSON');
+  const o = JSON.parse(m[0]);
+  const num = v=> { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; };
+  return {
+    source: /淘宝|天猫/.test(String(o.source || '')) ? '淘宝' : (/京东/.test(String(o.source || '')) ? '京东' : ''),
+    price: num(o.price),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || '')) ? String(o.date) : '',
+    orderNo: String(o.orderNo || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 24),
+    shop: String(o.shop || '').replace(/\s+/g, '').slice(0, 26),
+    spec: String(o.spec || '').replace(/\s+/g, '').slice(0, 40),
+    title: String(o.title || '').replace(/\s+/g, ' ').trim().slice(0, 90),
+    category: AI_CATS.includes(o.category) ? o.category : ''
+  };
+}
+
 /* ---------- 订单页 / 商品页截图：预处理 + 字段解析 + 自动分类 ---------- */
 
 // 分类关键词表：按命中关键词的总长度打分，分高者胜；都不命中就是「其他」
@@ -868,10 +950,10 @@ function mergeInfo(){
   }
   if(source) $('fSource').value = source;
 
-  // 分类：用户没手动选过时按名称和规格自动判断（默认停在第一项不算选过）
+  // 分类：AI 直接给的最优先；否则按名称和规格自动判断（默认停在第一项不算选过）
   const catEl = $('fCategory');
   if(catEl && catEl.dataset.touched !== '1'){
-    const guess = guessCategory(title + ' ' + spec);
+    const guess = infoProduct.category || infoOrder.category || guessCategory(title + ' ' + spec);
     if(guess) catEl.value = guess;
   }
   buildComment();
@@ -959,6 +1041,19 @@ async function runOcrProductShot(dataUrl){
   $('ocrBanner').hidden = false;
   $('ocrBannerText').textContent = '正在识别商品页截图…';
   try{
+    const ai = await aiOcr(dataUrl, 'product').catch(()=> null);
+    if(ai){
+      infoProduct = ai;
+      mergeInfo();
+      const got = [];
+      if(ai.title) got.push('标题');
+      if(ai.spec) got.push('规格');
+      if(ai.category) got.push('分类');
+      st.className = 'img-status done';
+      st.textContent = `AI 识别完成，已填：${got.join('、') || '无'}`;
+      toast('商品页截图已识别（AI），封面按主图自动裁好');
+      return;
+    }
     const pre = await prepForOcr(dataUrl);
     const text = await recognizeImage(pre);
     form.textProduct = text;
@@ -990,6 +1085,21 @@ async function runOcrOrder(dataUrl){
   $('ocrBanner').hidden = false;
   $('ocrBannerText').textContent = '正在识别订单截图…';
   try{
+    const ai = await aiOcr(dataUrl, 'order').catch(()=> null);
+    if(ai){
+      infoOrder = ai;
+      mergeInfo();
+      const got = [];
+      if(ai.price != null) got.push('实付金额');
+      if(ai.date) got.push('下单时间');
+      if(ai.orderNo) got.push('订单号');
+      if(ai.shop) got.push('店铺');
+      st.className = 'img-status done';
+      st.textContent = `AI 识别完成，已填：${got.join('、') || '无'}`;
+      if(!ai.shop) st.textContent += '；店铺名没认出，可手填';
+      toast(got.length ? '订单截图已识别（AI），请核对字段' : '没认出有效信息，可改用手工填写');
+      return;
+    }
     const pre = await prepForOcr(dataUrl);
     const text = await recognizeImage(pre);
     form.textOrder = text;
@@ -2538,7 +2648,22 @@ $('exportBtn').addEventListener('click', ()=>{
   a.click(); URL.revokeObjectURL(a.href);
 });
 
-$('loginBtn').addEventListener('click', ()=>{ $('tokenInput').value=''; $('loginMask').hidden = false; });
+/* ---- AI 识别配置：只存本机浏览器 ---- */
+fillAiConfig();
+$('aiSave').addEventListener('click', ()=>{
+  const base = $('aiBase').value.trim(), model = $('aiModel').value.trim(), key = $('aiKey').value.trim();
+  if(!base || !model || !key){ $('aiHint').textContent = '三项都要填：地址、模型名、Key'; return; }
+  if(!/^https:\/\//i.test(base)){ $('aiHint').textContent = '接口地址要以 https:// 开头'; return; }
+  localStorage.setItem(AI_KEY, JSON.stringify({ base, model, key }));
+  $('aiHint').textContent = '已保存，本机生效；之后识别自动走 AI';
+});
+$('aiClear').addEventListener('click', ()=>{
+  localStorage.removeItem(AI_KEY);
+  ['aiBase','aiModel','aiKey'].forEach(k=> { $(k).value = ''; });
+  $('aiHint').textContent = '已清除，回到内置离线识别';
+});
+
+$('loginBtn').addEventListener('click', ()=>{ $('tokenInput').value=''; fillAiConfig(); $('loginMask').hidden = false; });
 $('loginClose').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
 $('loginCancel').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
 $('loginMask').addEventListener('click', e=>{ if(e.target === $('loginMask')) $('loginMask').hidden = true; });
