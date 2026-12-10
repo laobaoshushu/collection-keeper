@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T00:31:38.904Z",
+  "updatedAt": "2026-12-10T00:59:49.268Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -8575,6 +8575,24 @@
       "id": "seed_292",
       "deleted": true,
       "updatedAt": 1796800153722
+    },
+    "seed_new_648": {
+      "id": "seed_new_648",
+      "name": "新款彩屏温湿度计小型高精准室内家用婴儿房温度计数显干湿度计",
+      "brand": "",
+      "price": 10.5,
+      "purchaseDate": "2026-12-08",
+      "expiryDate": "2027-12-08",
+      "status": "全新",
+      "category": "家居生活",
+      "source": "淘宝",
+      "rating": 0,
+      "comment": "[T] 店铺：小鹿家生活馆；规格：旗舰彩屏款 【1个】高精测量；商品总价 ¥12.5，店铺优惠 ¥2，实付 ¥10.5；12月8日下单；订单号 5127467475011006732。",
+      "myNote": "",
+      "imgProduct": "index_img/seed_new_648_6971be53760b.jpg",
+      "imgCover": "index_img/seed_new_648_6971be53760b.jpg",
+      "createdAt": "2026-12-08",
+      "updatedAt": 1796864389268
     }
   }
 }
