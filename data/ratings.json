@@ -1,7 +1,35 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:26:25.556Z",
+  "updatedAt": "2026-12-10T00:31:41.647Z",
   "entries": {
+    "seed_new_308": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_029": {
+      "rating": 2,
+      "myNote": "没啥用，塑料感太重，容积小，不好用。"
+    },
+    "seed_new_045": {
+      "rating": 1,
+      "myNote": "没什么卵用"
+    },
+    "seed_new_266": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_312": {
+      "rating": 1,
+      "myNote": "没啥卵用"
+    },
+    "seed_new_309": {
+      "rating": 2,
+      "myNote": "太薄"
+    },
+    "seed_197": {
+      "rating": 4,
+      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
+    },
     "seed_new_299": {
       "rating": 3,
       "myNote": "挺有惠州特色"
@@ -66,17 +94,9 @@
       "rating": 4,
       "myNote": "东西不错，用来盖戳很好"
     },
-    "seed_317": {
-      "rating": 3,
-      "myNote": ""
-    },
     "seed_jd_033": {
       "rating": 1,
       "myNote": "诈骗，就是洗衣粉"
-    },
-    "seed_296": {
-      "rating": 2,
-      "myNote": "不是纯棉的"
     },
     "seed_jd_029": {
       "rating": 3,
@@ -102,10 +122,6 @@
       "rating": 3,
       "myNote": ""
     },
-    "seed_197": {
-      "rating": 4,
-      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
-    },
     "seed_199": {
       "rating": 3,
       "myNote": "穿起来跑步还不错，轻薄舒适"
@@ -117,6 +133,10 @@
     "seed_203": {
       "rating": 3,
       "myNote": "用起来还可以"
+    },
+    "seed_317": {
+      "rating": 3,
+      "myNote": ""
     },
     "seed_205": {
       "rating": 3,
@@ -170,6 +190,22 @@
       "rating": 4,
       "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
     },
+    "seed_278": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_288": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_280": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_296": {
+      "rating": 2,
+      "myNote": "不是纯棉的"
+    },
     "seed_233": {
       "rating": 3,
       "myNote": ""
@@ -181,6 +217,26 @@
     "seed_270": {
       "rating": 3,
       "myNote": "好用，第二次买了"
+    },
+    "seed_290": {
+      "rating": 2,
+      "myNote": ""
+    },
+    "seed_306": {
+      "rating": 3,
+      "myNote": "臭中带香"
+    },
+    "seed_284": {
+      "rating": 3,
+      "myNote": "不知道为什么好像不太好买了"
+    },
+    "seed_304": {
+      "rating": 4,
+      "myNote": "很适合做明信片，我很喜欢。"
+    },
+    "seed_294": {
+      "rating": 3,
+      "myNote": "日历看起来不错"
     },
     "seed_235": {
       "rating": 3,
@@ -209,38 +265,6 @@
     "seed_274": {
       "rating": 2,
       "myNote": "外观设计比较粗糙，刷头也比较硬。"
-    },
-    "seed_278": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_280": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_288": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_290": {
-      "rating": 2,
-      "myNote": ""
-    },
-    "seed_306": {
-      "rating": 3,
-      "myNote": "臭中带香"
-    },
-    "seed_284": {
-      "rating": 3,
-      "myNote": "不知道为什么好像不太好买了"
-    },
-    "seed_294": {
-      "rating": 3,
-      "myNote": "日历看起来不错"
-    },
-    "seed_304": {
-      "rating": 4,
-      "myNote": "很适合做明信片，我很喜欢。"
     },
     "seed_308": {
       "rating": 2,
@@ -382,6 +406,38 @@
       "rating": 4,
       "myNote": "多次复购"
     },
+    "seed_new_403": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
+    "seed_new_339": {
+      "rating": 4,
+      "myNote": "经常复购"
+    },
+    "seed_new_525": {
+      "rating": 4,
+      "myNote": "出人意料的好口感"
+    },
+    "seed_new_349": {
+      "rating": 3,
+      "myNote": "比较少用"
+    },
+    "seed_new_406": {
+      "rating": 3,
+      "myNote": "文青品，没啥卵用"
+    },
+    "seed_new_392": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_423": {
+      "rating": 5,
+      "myNote": "好书"
+    },
+    "seed_new_417": {
+      "rating": 1,
+      "myNote": "完全没啥卵用的文青品"
+    },
     "seed_new_420": {
       "rating": 4,
       "myNote": "请客用的"
@@ -394,17 +450,9 @@
       "rating": 3,
       "myNote": "我觉得还行"
     },
-    "seed_new_423": {
-      "rating": 5,
-      "myNote": "好书"
-    },
     "seed_new_421": {
       "rating": 4,
       "myNote": ""
-    },
-    "seed_new_417": {
-      "rating": 1,
-      "myNote": "完全没啥卵用的文青品"
     },
     "seed_new_416": {
       "rating": 4,
@@ -426,17 +474,9 @@
       "rating": 2,
       "myNote": "不保暖也不实用"
     },
-    "seed_new_406": {
-      "rating": 3,
-      "myNote": "文青品，没啥卵用"
-    },
     "seed_new_404": {
       "rating": 3,
       "myNote": "用久了以后封面会掉渣"
-    },
-    "seed_new_403": {
-      "rating": 3,
-      "myNote": "应急物品"
     },
     "seed_new_402": {
       "rating": 4,
@@ -452,10 +492,6 @@
     },
     "seed_new_393": {
       "rating": 4,
-      "myNote": ""
-    },
-    "seed_new_392": {
-      "rating": 3,
       "myNote": ""
     },
     "seed_new_391": {
@@ -530,10 +566,6 @@
       "rating": 3,
       "myNote": "东西一般，重在性价比，二手买来的，能用就行"
     },
-    "seed_new_349": {
-      "rating": 3,
-      "myNote": "比较少用"
-    },
     "seed_new_347": {
       "rating": 3,
       "myNote": ""
@@ -541,10 +573,6 @@
     "seed_new_345": {
       "rating": 4,
       "myNote": "在不同平台多次复购了"
-    },
-    "seed_new_339": {
-      "rating": 4,
-      "myNote": "经常复购"
     },
     "seed_new_338": {
       "rating": 4,
@@ -569,6 +597,26 @@
     "seed_new_407": {
       "rating": 4,
       "myNote": ""
+    },
+    "seed_new_447": {
+      "rating": 4,
+      "myNote": "挺好使的"
+    },
+    "seed_new_474": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_479": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_443": {
+      "rating": 1,
+      "myNote": "正垃圾，非常不好用"
+    },
+    "seed_new_449": {
+      "rating": 3,
+      "myNote": "文青品"
     },
     "seed_new_491": {
       "rating": 3,
@@ -598,10 +646,6 @@
       "rating": 3,
       "myNote": "应急用品"
     },
-    "seed_new_479": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
     "seed_new_478": {
       "rating": 3,
       "myNote": "应急用品"
@@ -615,10 +659,6 @@
       "myNote": "应急用品"
     },
     "seed_new_475": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_474": {
       "rating": 3,
       "myNote": "应急用品"
     },
@@ -646,21 +686,9 @@
       "rating": 2,
       "myNote": "文青品"
     },
-    "seed_new_449": {
-      "rating": 3,
-      "myNote": "文青品"
-    },
-    "seed_new_447": {
-      "rating": 4,
-      "myNote": "挺好使的"
-    },
     "seed_new_446": {
       "rating": 3,
       "myNote": ""
-    },
-    "seed_new_443": {
-      "rating": 1,
-      "myNote": "正垃圾，非常不好用"
     },
     "seed_new_442": {
       "rating": 3,
@@ -668,6 +696,34 @@
     },
     "seed_new_440": {
       "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_519": {
+      "rating": 4,
+      "myNote": "好东西"
+    },
+    "seed_new_522": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_520": {
+      "rating": 4,
+      "myNote": ""
+    },
+    "seed_new_518": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_517": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_521": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_523": {
+      "rating": 5,
       "myNote": ""
     },
     "seed_new_495": {
@@ -686,14 +742,6 @@
       "rating": 4,
       "myNote": ""
     },
-    "seed_new_518": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_new_519": {
-      "rating": 4,
-      "myNote": "好东西"
-    },
     "seed_new_514": {
       "rating": 4,
       "myNote": ""
@@ -702,41 +750,17 @@
       "rating": 4,
       "myNote": "非常好骑"
     },
-    "seed_new_517": {
-      "rating": 3,
-      "myNote": ""
-    },
     "seed_new_516": {
       "rating": 4,
       "myNote": "高品质衬衣。"
-    },
-    "seed_new_521": {
-      "rating": 5,
-      "myNote": ""
     },
     "seed_new_490": {
       "rating": 4,
       "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
     },
-    "seed_new_520": {
-      "rating": 4,
-      "myNote": ""
-    },
-    "seed_new_522": {
-      "rating": 4,
-      "myNote": ""
-    },
-    "seed_new_523": {
-      "rating": 5,
-      "myNote": ""
-    },
     "seed_new_524": {
       "rating": 2,
       "myNote": ""
-    },
-    "seed_new_525": {
-      "rating": 4,
-      "myNote": "出人意料的好口感"
     },
     "seed_new_540": {
       "rating": 3,
@@ -750,6 +774,10 @@
       "rating": 4,
       "myNote": ""
     },
+    "seed_new_539": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
     "seed_new_537": {
       "rating": 3,
       "myNote": "质量不错"
@@ -761,6 +789,18 @@
     "seed_new_527": {
       "rating": 3,
       "myNote": "永久了还是会发硬"
+    },
+    "seed_new_533": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
+    "seed_new_541": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
+    "seed_new_542": {
+      "rating": 3,
+      "myNote": "应急物品"
     },
     "seed_new_564": {
       "rating": 4,
@@ -974,22 +1014,6 @@
       "rating": 3,
       "myNote": ""
     },
-    "seed_new_266": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_308": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_309": {
-      "rating": 2,
-      "myNote": "太薄"
-    },
-    "seed_new_312": {
-      "rating": 1,
-      "myNote": "没啥卵用"
-    },
     "seed_new_164": {
       "rating": 3,
       "myNote": "不记得了"
@@ -1017,10 +1041,6 @@
     "seed_new_130": {
       "rating": 4,
       "myNote": "很实用的本子，纸张舒适，设计实用。"
-    },
-    "seed_new_045": {
-      "rating": 1,
-      "myNote": "没什么卵用"
     },
     "seed_new_043": {
       "rating": 4,
@@ -1057,10 +1077,6 @@
     "seed_new_032": {
       "rating": 4,
       "myNote": "反复复购了，收纳明信片很好用。"
-    },
-    "seed_new_029": {
-      "rating": 2,
-      "myNote": "没啥用，塑料感太重，容积小，不好用。"
     },
     "seed_new_023": {
       "rating": 3,
