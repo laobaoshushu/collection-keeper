@@ -443,11 +443,11 @@
 <div class="mask" id="loginMask" hidden>
   <div class="modal">
     <div class="modal-head">
-      <h3>管理员登录</h3>
+      <h3 id="loginTitle">管理员登录</h3>
       <button class="modal-close" id="loginClose" aria-label="关闭">✕</button>
     </div>
     <div class="modal-body">
-      <p class="login-tip">粘贴具有本仓库读写权限的 GitHub 个人访问令牌（PAT）。令牌只保存在本机浏览器，不会写入页面或上传到仓库；未登录时为只读浏览。</p>
+      <p class="login-tip" id="loginTip">粘贴具有本仓库读写权限的 GitHub 个人访问令牌（PAT）。令牌只保存在本机浏览器，不会写入页面或上传到仓库；未登录时为只读浏览。</p>
       <input id="tokenInput" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false">
       <div class="ai-cfg">
         <div class="ai-cfg-title">AI 识别（可选，比内置识别准）</div>
@@ -456,6 +456,7 @@
         <input id="aiModel" class="ai-input" placeholder="模型名，如 doubao-seed-1-6-vision-250815" autocomplete="off" spellcheck="false">
         <input id="aiKey" class="ai-input" type="password" placeholder="API Key，如 ark-… 或 sk-…" autocomplete="off" spellcheck="false">
         <div class="ai-actions">
+          <button class="btn-ghost" id="aiTest">测试连接</button>
           <button class="btn-ghost" id="aiSave">保存识别配置</button>
           <button class="btn-ghost" id="aiClear">清除</button>
           <span id="aiHint" class="ai-hint"></span>
@@ -694,6 +695,48 @@ function fillAiConfig(){
   if($('aiKey')) $('aiKey').value = c.key;
 }
 // 走 OpenAI 兼容的 /chat/completions 接口，接方舟、通义、智谱、Moonshot 都行
+// 统一的一次请求：失败时带 HTTP 状态码，方便判断是 Key、模型名还是网络问题
+async function callAiChat(cfg, prompt, dataUrl, maxTokens){
+  const ctl = new AbortController();
+  const timer = setTimeout(()=> ctl.abort(), 30000);
+  const content = [{ type: 'text', text: prompt }];
+  if(dataUrl) content.push({ type: 'image_url', image_url: { url: dataUrl } });
+  const body = { model: cfg.model, temperature: 0, messages: [{ role: 'user', content }] };
+  if(maxTokens) body.max_tokens = maxTokens;
+  let resp;
+  try{
+    resp = await fetch(cfg.base.replace(/\/+$/,'') + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify(body),
+      signal: ctl.signal
+    });
+  }finally{ clearTimeout(timer); }
+  if(!resp.ok){
+    const detail = await resp.text().catch(()=> '');
+    const err = new Error('HTTP ' + resp.status + (detail ? ' ' + detail.replace(/\s+/g,' ').slice(0, 110) : ''));
+    err.status = resp.status;
+    throw err;
+  }
+  const j = await resp.json();
+  let txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+  if(Array.isArray(txt)) txt = txt.map(p=> typeof p === 'string' ? p : (p.text || '')).join(' ');
+  return String(txt);
+}
+
+// 把报错翻译成人话，省得对着 401 猜
+function aiErrHint(e){
+  const s = String((e && e.message) || e);
+  if(e && e.name === 'AbortError') return '超时（30 秒），网络太慢或接口地址写错';
+  if(/HTTP 401|HTTP 403/.test(s)) return 'Key 不被接受：可能是粘贴不完整，或拿的是编程套餐的 Key，要用「标准 API Key」新建一个（' + s + '）';
+  if(/HTTP 404/.test(s)) return '模型名不存在，回控制台核对模型代码（' + s + '）';
+  if(/HTTP 429/.test(s)) return '触发限流，等半分钟再试（' + s + '）';
+  if(/HTTP 400/.test(s)) return '请求被拒，多半是模型名拼错或不支持这种图片格式（' + s + '）';
+  if(/HTTP 402/.test(s)) return '账户余额不足，免费额度可能已用完（' + s + '）';
+  if(/Failed to fetch|NetworkError|Load failed/i.test(s)) return '连不上该地址：网络不通，或服务商不允许浏览器直连（CORS）';
+  return s;
+}
+
 async function aiOcr(dataUrl, kind){
   const cfg = getAiCfg();
   if(!cfg) return null;
@@ -702,30 +745,7 @@ async function aiOcr(dataUrl, kind){
     ? `这是一张淘宝或京东的订单详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、price（实付金额，数字；不要商品单价，不要带“起”的起价；没有就 null）、date（下单日期，YYYY-MM-DD；没有就空串）、orderNo（订单号）、shop（店铺名）、spec（规格/颜色/尺码/件数）、title（商品标题）、category（只能取：${cats}）。看不清的字段留空，不要猜。`
     : `这是一张淘宝或京东的商品详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、title（完整商品标题，去掉“已售”“优惠”“加入购物车”等界面文字）、spec（规格/件数）、shop（店铺名）、price（null）、date（空串）、orderNo（空串）、category（只能取：${cats}）。看不清的字段留空，不要猜。`;
 
-  const ctl = new AbortController();
-  const timer = setTimeout(()=> ctl.abort(), 30000);
-  let resp;
-  try{
-    resp = await fetch(cfg.base.replace(/\/+$/,'') + '/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0,
-        messages: [{ role: 'user', content: [
-          { type: 'text', text: prompt },
-          { type: 'image_url', image_url: { url: dataUrl } }
-        ]}]
-      }),
-      signal: ctl.signal
-    });
-  }finally{ clearTimeout(timer); }
-  if(!resp.ok) throw new Error('AI 接口返回 HTTP ' + resp.status);
-
-  const j = await resp.json();
-  let txt = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
-  if(Array.isArray(txt)) txt = txt.map(p=> typeof p === 'string' ? p : (p.text || '')).join(' ');
-  txt = String(txt);
+  const txt = await callAiChat(cfg, prompt, dataUrl);
   const m = txt.match(/\{[\s\S]*\}/);
   if(!m) throw new Error('AI 未返回 JSON');
   const o = JSON.parse(m[0]);
@@ -2167,7 +2187,9 @@ const isAdmin  = ()=> !!getToken();
 function applyAuthUI(){
   const admin = isAdmin();
   document.body.classList.toggle('is-admin', admin);
-  $('loginBtn').hidden = admin;
+  // 登录后按钮仍然保留，改名为「识别设置」，方便随时改 AI 配置
+  $('loginBtn').hidden = false;
+  $('loginBtn').textContent = admin ? '⚙️ 识别设置' : '🔑 管理员登录';
   $('adminBox').hidden = !admin;
   $('adminUser').textContent = admin ? `已登录：${esc(getUser())}` : '';
   $('addBtn').hidden = !admin;
@@ -2650,6 +2672,28 @@ $('exportBtn').addEventListener('click', ()=>{
 
 /* ---- AI 识别配置：只存本机浏览器 ---- */
 fillAiConfig();
+// 测试连接：现场画一张带文字的图发给模型，能读出来才算真的通了
+$('aiTest').addEventListener('click', async ()=>{
+  const base = $('aiBase').value.trim(), model = $('aiModel').value.trim(), key = $('aiKey').value.trim();
+  const h = $('aiHint');
+  if(!base || !model || !key){ h.textContent = '三项都要填：地址、模型名、Key'; return; }
+  if(!/^https:\/\//i.test(base)){ h.textContent = '接口地址要以 https:// 开头'; return; }
+  h.textContent = '测试中，最多等 30 秒…';
+  const cv = document.createElement('canvas');
+  cv.width = 640; cv.height = 200;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 640, 200);
+  g.fillStyle = '#111'; g.font = 'bold 40px sans-serif';
+  g.fillText('订单号', 28, 80);
+  g.fillText('2026-12-08', 28, 152);
+  const t0 = Date.now();
+  try{
+    const txt = await callAiChat({ base, model, key }, '只输出图片里看到的文字，原样输出，不要任何解释。', cv.toDataURL('image/png'), 64);
+    h.textContent = `连接正常（${Date.now() - t0} 毫秒），读到了「${String(txt).replace(/\s+/g, ' ').trim().slice(0, 30)}」`;
+  }catch(e){
+    h.textContent = '连接失败：' + aiErrHint(e);
+  }
+});
 $('aiSave').addEventListener('click', ()=>{
   const base = $('aiBase').value.trim(), model = $('aiModel').value.trim(), key = $('aiKey').value.trim();
   if(!base || !model || !key){ $('aiHint').textContent = '三项都要填：地址、模型名、Key'; return; }
@@ -2663,7 +2707,17 @@ $('aiClear').addEventListener('click', ()=>{
   $('aiHint').textContent = '已清除，回到内置离线识别';
 });
 
-$('loginBtn').addEventListener('click', ()=>{ $('tokenInput').value=''; fillAiConfig(); $('loginMask').hidden = false; });
+$('loginBtn').addEventListener('click', ()=>{
+  const admin = isAdmin();
+  $('tokenInput').value = '';
+  $('loginTitle').textContent = admin ? '识别设置' : '管理员登录';
+  $('loginTip').textContent = admin
+    ? '已登录管理员，这里可以随时修改 AI 识别配置；只有填入 AI 三项才需要保存，令牌不用动。'
+    : '粘贴具有本仓库读写权限的 GitHub 个人访问令牌（PAT）。令牌只保存在本机浏览器，不会写入页面或上传到仓库；未登录时为只读浏览。';
+  $('loginConfirm').textContent = admin ? '重新登录' : '校验并登录';
+  fillAiConfig();
+  $('loginMask').hidden = false;
+});
 $('loginClose').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
 $('loginCancel').addEventListener('click', ()=>{ $('loginMask').hidden = true; });
 $('loginMask').addEventListener('click', e=>{ if(e.target === $('loginMask')) $('loginMask').hidden = true; });
