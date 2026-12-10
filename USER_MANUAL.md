@@ -325,14 +325,16 @@ GitHub 官方说明可参阅：https://docs.github.com/en/authentication/keeping
    - **API Key**：只保存在本机浏览器（`localStorage` 的 `ck_ai_ocr`），不写进页面、不上传仓库。
 3. 点「保存识别配置」，提示「已保存，本机生效」就是成功了。要退回内置识别点「清除」。
 
-可以直接照抄的几种配置：
+可以直接照抄的几种配置（"网页直连"一列是实测结果，2026-12-10）：
 
-| 服务商 | 接口地址 | 模型名示例 |
-| --- | --- | --- |
-| 火山方舟（豆包） | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-seed-1-6-vision-250815`（以控制台实际模型名为准） |
-| 阿里云百炼（通义） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-vl-max` |
-| 智谱 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4v-plus` |
-| 月之暗面 | `https://api.moonshot.cn/v1` | `moonshot-v1-8k-vision-preview` |
+| 服务商 | 接口地址 | 模型名示例 | 网页直连 |
+| --- | --- | --- | --- |
+| 阿里云百炼（通义） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-vl-max` | 可以 |
+| 火山方舟（豆包） | `https://ark.cn-beijing.volces.com/api/v3` | `doubao-seed-1-6-vision-250815`（以控制台实际模型名为准） | 可以 |
+| 月之暗面 | `https://api.moonshot.cn/v1` | 以控制台视觉模型为准 | 可以 |
+| 智谱 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.6v-flash`（免费）/ `glm-4.6v` | **不可以**，浏览器会被跨域拦掉 |
+
+智谱那条要单独说明：它的 Key 和模型本身没问题（实测能准确读出"小鹿家生活馆"这种本机识别认不出的店铺名），但它的接口在浏览器跨域预检里不返回许可头，纯静态网页调不通，只会报"连不上该地址"。要用它必须自己搭一台转发服务器，不建议为此折腾。
 
 填好之后的行为：
 

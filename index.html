@@ -741,8 +741,10 @@ async function aiOcr(dataUrl, kind){
   const cfg = getAiCfg();
   if(!cfg) return null;
   const cats = AI_CATS.join('、');
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   const prompt = kind === 'order'
-    ? `这是一张淘宝或京东的订单详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、price（实付金额，数字；不要商品单价，不要带“起”的起价；没有就 null）、date（下单日期，YYYY-MM-DD；没有就空串）、orderNo（订单号）、shop（店铺名）、spec（规格/颜色/尺码/件数）、title（商品标题）、category（只能取：${cats}）。看不清的字段留空，不要猜。`
+    ? `这是一张淘宝或京东的订单详情页截图，今天是 ${todayStr}。只输出一个 JSON 对象，不要解释，不要加代码块。字段规则：source 取淘宝或京东；price 是这一单的真实支付金额（数字）：优先看“实付价”“实付款”“自动扣款”“合计”后面的金额，如果“实付款”显示 ¥0 而“实付价”有金额（先用后付/0 元下单），取那个非 0 的金额，不要取商品单价、不要取带“起”的起价，price 必须大于 0，实在取不到给 null；date 是下单日期 YYYY-MM-DD，截图里只有“12月8日”这类写法时按今年补全年份，若那样会晚于今天则用上一年；orderNo 是订单号；shop 是店铺名，原样照抄不要改写；spec 是规格/颜色/尺码/件数；title 是商品标题；category 只能取：${cats}。看不清的字段留空，不要猜。`
     : `这是一张淘宝或京东的商品详情页截图。只输出一个 JSON 对象，不要解释，不要加代码块。字段：source（淘宝或京东）、title（完整商品标题，去掉“已售”“优惠”“加入购物车”等界面文字）、spec（规格/件数）、shop（店铺名）、price（null）、date（空串）、orderNo（空串）、category（只能取：${cats}）。看不清的字段留空，不要猜。`;
 
   const txt = await callAiChat(cfg, prompt, dataUrl);
@@ -750,16 +752,30 @@ async function aiOcr(dataUrl, kind){
   if(!m) throw new Error('AI 未返回 JSON');
   const o = JSON.parse(m[0]);
   const num = v=> { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; };
+  const p = num(o.price);
   return {
     source: /淘宝|天猫/.test(String(o.source || '')) ? '淘宝' : (/京东/.test(String(o.source || '')) ? '京东' : ''),
-    price: num(o.price),
-    date: /^\d{4}-\d{2}-\d{2}$/.test(String(o.date || '')) ? String(o.date) : '',
+    price: (p != null && p > 0) ? p : null,
+    date: fixAiDate(String(o.date || '')),
     orderNo: String(o.orderNo || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 24),
     shop: String(o.shop || '').replace(/\s+/g, '').slice(0, 26),
     spec: String(o.spec || '').replace(/\s+/g, '').slice(0, 40),
     title: String(o.title || '').replace(/\s+/g, ' ').trim().slice(0, 90),
     category: AI_CATS.includes(o.category) ? o.category : ''
   };
+}
+
+// 模型对年份常凭感觉（把 12月8日 写成 2023），只信它给的月日，年份按今年/去年重算
+function fixAiDate(s){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s)) return '';
+  const now = new Date();
+  const y = now.getFullYear();
+  const [yy, mm, dd] = s.split('-').map(Number);
+  if(yy === y || yy === y - 1) return s;
+  const cand = new Date(y, mm - 1, dd);
+  const today = new Date(y, now.getMonth(), now.getDate());
+  const use = cand > today ? y - 1 : y;
+  return `${use}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
 }
 
 /* ---------- 订单页 / 商品页截图：预处理 + 字段解析 + 自动分类 ---------- */
@@ -1106,7 +1122,7 @@ async function runOcrOrder(dataUrl){
   $('ocrBannerText').textContent = '正在识别订单截图…';
   try{
     const ai = await aiOcr(dataUrl, 'order').catch(()=> null);
-    if(ai){
+    if(ai && ai.price != null && ai.date && ai.orderNo){
       infoOrder = ai;
       mergeInfo();
       const got = [];
@@ -1120,11 +1136,23 @@ async function runOcrOrder(dataUrl){
       toast(got.length ? '订单截图已识别（AI），请核对字段' : '没认出有效信息，可改用手工填写');
       return;
     }
+    // AI 缺金额或日期时，再用内置识别补一遍，两边取非空合并
+    if(ai) $('ocrBannerText').textContent = 'AI 已读出部分字段，正在补识别金额与日期…';
     const pre = await prepForOcr(dataUrl);
     const text = await recognizeImage(pre);
     form.textOrder = text;
     st.dataset.ocr = text;         // 识别原文留在 data 属性里，便于排查
-    infoOrder = parseOrderText(text);
+    const p = parseOrderText(text);
+    infoOrder = ai ? {
+      source: ai.source || p.source,
+      price: ai.price != null ? ai.price : p.price,
+      date: ai.date || p.date,
+      orderNo: ai.orderNo || p.orderNo,
+      shop: ai.shop || p.shop,
+      spec: ai.spec || p.spec,
+      title: ai.title || p.title,
+      category: ai.category || p.category
+    } : p;
     // 正文里的店铺名常被认错（“小鹿家生活馆”→“个展家生活从”），裁顶部再认一次
     if(!infoOrder.shop || !/(旗舰店|专卖店|专营店|官方店|工作室|生活馆|超市|商行|店|馆)/.test(infoOrder.shop)){
       $('ocrBannerText').textContent = '正在识别店铺名…';
