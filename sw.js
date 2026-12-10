@@ -1,7 +1,7 @@
 /* 已购收藏夹 · Service Worker
    作用：把页面外壳（HTML、图标、清单）缓存到本机，让 iPhone 上的独立窗口能秒开、断网也能查看；
    数据与图片按「网络优先 / 缓存兜底」处理，不做任何写入拦截，同步逻辑仍由页面自己走 GitHub API。 */
-const VER = 'v1';
+const VER = 'v1.1';
 const CACHE = 'ck-' + VER;
 const SHELL = [
   './index.html',
