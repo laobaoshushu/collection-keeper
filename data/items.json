@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T14:26:11.855Z",
+  "updatedAt": "2026-12-10T00:31:38.904Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -6535,19 +6535,21 @@
     },
     "seed_new_533": {
       "id": "seed_new_533",
-      "category": "个护健康",
       "name": "白云山 阿莫西林胶囊 0.25g（每板10粒 每小盒5板 共50片）",
       "brand": "白云山",
       "price": 49.85,
       "purchaseDate": "2023-09-19",
       "expiryDate": "2024-09-19",
       "status": "使用",
-      "rating": 0,
+      "category": "个护健康",
+      "source": "其他",
+      "rating": 3,
       "comment": "数量 5；房间：罗马家园储物室；容量 50片（¥0.20/片）；已拥有 1165 天（¥0.01/天）；原分类标注「应急物品/药品」。",
+      "myNote": "应急物品",
       "imgProduct": "index_img/seed_new_533_p.jpg",
       "imgCover": "index_img/seed_new_533_c.jpg",
       "createdAt": "2023-09-19",
-      "updatedAt": "2023-09-19"
+      "updatedAt": 1796862671131
     },
     "seed_new_534": {
       "id": "seed_new_534",
@@ -6634,19 +6636,21 @@
     },
     "seed_new_539": {
       "id": "seed_new_539",
-      "category": "个护健康",
       "name": "拜耳 进口阿司匹林肠溶片 ASPRIN 300片",
       "brand": "拜耳(BAYER)",
       "price": 139,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
       "status": "使用",
-      "rating": 0,
+      "category": "个护健康",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 数量 1；房间：罗马家园大房间；容量 300片（¥0.46/片）；来源：京东（mitem.jd.hk）；到货 2023-10-13；已拥有 1158 天（¥0.12/天）；已过期；原分类标注「应急物品/药品」。",
+      "myNote": "应急物品",
       "imgProduct": "index_img/seed_new_539_p.jpg",
       "imgCover": "index_img/seed_new_539_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": 1796810545637
+      "updatedAt": 1796862679263
     },
     "seed_new_540": {
       "id": "seed_new_540",
@@ -6668,35 +6672,39 @@
     },
     "seed_new_541": {
       "id": "seed_new_541",
-      "category": "个护健康",
       "name": "达力新 头孢呋辛酯片 0.125g×24片",
       "brand": "达力新",
       "price": 69,
       "purchaseDate": "2023-09-19",
       "expiryDate": "2024-09-19",
       "status": "使用",
-      "rating": 0,
+      "category": "个护健康",
+      "source": "其他",
+      "rating": 3,
       "comment": "数量 5；房间：罗马家园储物室；容量 24片（¥0.58/片）；已拥有 1165 天（¥0.01/天）；已过期；原分类标注「应急物品/药品」。",
+      "myNote": "应急物品",
       "imgProduct": "index_img/seed_new_541_p.jpg",
       "imgCover": "index_img/seed_new_541_c.jpg",
       "createdAt": "2023-09-19",
-      "updatedAt": "2023-09-19"
+      "updatedAt": 1796862689934
     },
     "seed_new_542": {
       "id": "seed_new_542",
-      "category": "数码电子",
       "name": "梓嘉福 太阳能折叠充电板 30W 4折 双USB+DC输出 户外便携",
       "brand": "梓嘉福",
       "price": 359.5,
       "purchaseDate": "2023-09-26",
       "expiryDate": "2024-09-26",
       "status": "使用",
-      "rating": 0,
+      "category": "数码电子",
+      "source": "京东",
+      "rating": 3,
       "comment": "[JD] 数量 1；房间：罗马家园储物室；来源：京东（item.m.jd.com）；到货 2023-09-27；已拥有 1158 天（¥0.31/天）；原分类标注「应急物品/电源」。",
+      "myNote": "应急物品",
       "imgProduct": "index_img/seed_new_542_p.jpg",
       "imgCover": "index_img/seed_new_542_c.jpg",
       "createdAt": "2023-09-26",
-      "updatedAt": "2023-09-26"
+      "updatedAt": 1796862657911
     },
     "seed_new_543": {
       "id": "seed_new_543",
