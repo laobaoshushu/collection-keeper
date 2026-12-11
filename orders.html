@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, viewport-fit=cover'>
+<title>网购订单跟踪</title>
+<meta name='theme-color' content='#f4f5f7'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-title' content='订单跟踪'>
+<link rel='icon' type='image/png' sizes='192x192' href='icons/icon-192.png'>
+<script src='https://fastly.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#1f2329; --ink-2:#646a73; --ink-3:#9aa0a6;
+    --line:#e7e9ec; --brand:#2f6bff; --brand-soft:#eaf1ff;
+    --ok:#17a34a; --ok-soft:#e9f8ee; --warn:#d97706; --warn-soft:#fef4e6;
+    --danger:#e5484d; --danger-soft:#fdecec;
+    --radius:14px; --shadow:0 1px 3px rgba(16,24,40,.08);
+    --shadow-hover:0 8px 24px rgba(16,24,40,.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+
+  .app{display:flex;min-height:100vh}
+  .sidebar{width:238px;background:var(--card);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+  .logo{font-size:19px;font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--brand)}
+  .sub{font-size:12px;color:var(--ink-3);margin:4px 0 20px}
+  .side-title{font-size:12px;color:var(--ink-3);margin:18px 8px 8px;display:flex;justify-content:space-between;align-items:center}
+  .side-item{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 12px;border-radius:10px;color:var(--ink-2);font-size:14px;cursor:pointer;margin-bottom:2px;transition:background .15s}
+  .side-item:hover{background:var(--bg)}
+  .side-item.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+  .side-item .count{font-size:12px;color:var(--ink-3)}
+  .side-item.active .count{color:var(--brand)}
+  .side-item .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .side-tools{margin-top:22px;display:flex;flex-direction:column;gap:6px}
+  .side-tools button,.side-tools a{text-align:left;font-size:13px;color:var(--ink-2);padding:9px 10px;border-radius:8px;text-decoration:none;display:block}
+  .side-tools button:hover,.side-tools a:hover{background:var(--bg);color:var(--brand)}
+  .app-ver{margin-top:16px;padding:0 10px;font-size:11px;color:var(--ink-3)}
+
+  .main{flex:1;padding:24px 28px 60px;min-width:0}
+  .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .page-title{font-size:20px;font-weight:700}
+  .grow{flex:1}
+  .search{position:relative;min-width:200px;flex:1;max-width:360px}
+  .search input{width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+  .search input:focus{border-color:var(--brand)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ink-3)}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;transition:filter .15s,transform .1s;white-space:nowrap}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+  .btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+  .btn.danger{background:var(--danger)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .stat .k{font-size:12px;color:var(--ink-3);margin-bottom:6px}
+  .stat .v{font-size:21px;font-weight:700;letter-spacing:.3px}
+  .stat .v small{font-size:12px;font-weight:500;color:var(--ink-3);margin-left:3px}
+
+  .list{display:flex;flex-direction:column;gap:10px}
+  .card{background:var(--card);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);transition:box-shadow .18s,transform .18s;position:relative}
+  .card:hover{box-shadow:var(--shadow-hover)}
+  .card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-weight:600;letter-spacing:.2px}
+  .badge.pdd{background:#fde8ec;color:#d6293e}
+  .badge.tb{background:#fff1e8;color:#e05b1b}
+  .badge.jd{background:#fdeaea;color:#c9161d}
+  .badge.other{background:#eef0f3;color:#646a73}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600}
+  .pill.wait{background:#eef0f3;color:#646a73}
+  .pill.ship{background:var(--brand-soft);color:var(--brand)}
+  .pill.deliver{background:var(--warn-soft);color:var(--warn)}
+  .pill.done{background:var(--ok-soft);color:var(--ok)}
+  .pill.bad{background:var(--danger-soft);color:var(--danger)}
+  .card-title{font-size:15px;font-weight:600;line-height:1.45;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card-spec{font-size:12px;color:var(--ink-3);margin-bottom:10px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;font-size:13px;color:var(--ink-2)}
+  .kv div{display:flex;gap:6px;min-width:0}
+  .kv b{font-weight:500;color:var(--ink-3);flex:0 0 auto}
+  .kv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kv .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .card-foot{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);flex-wrap:wrap}
+  .price{font-size:15px;font-weight:700;color:var(--ink)}
+  .price small{font-size:11px;font-weight:500;color:var(--ink-3)}
+  .tbtn{font-size:12px;color:var(--ink-2);padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:#fff}
+  .tbtn:hover{border-color:var(--brand);color:var(--brand)}
+  .tbtn.del:hover{border-color:var(--danger);color:var(--danger)}
+  .eta-tag{font-size:12px;color:var(--warn);background:var(--warn-soft);padding:3px 9px;border-radius:7px;font-weight:600}
+  .eta-tag.done{color:var(--ok);background:var(--ok-soft)}
+
+  .empty{text-align:center;padding:70px 20px;color:var(--ink-3)}
+  .empty h3{font-size:16px;color:var(--ink-2);margin-bottom:8px;font-weight:600}
+  .empty p{font-size:13px;line-height:1.7}
+
+  .mask{position:fixed;inset:0;background:rgba(16,24,40,.42);display:flex;align-items:center;justify-content:center;padding:18px;z-index:100;backdrop-filter:blur(2px)}
+  .modal{background:#fff;border-radius:18px;width:100%;max-width:760px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(16,24,40,.28)}
+  .modal.wide{max-width:920px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;border-radius:18px 18px 0 0}
+  .modal-head h2{font-size:16px;font-weight:700}
+  .x{width:30px;height:30px;border-radius:9px;color:var(--ink-3);font-size:18px;display:flex;align-items:center;justify-content:center}
+  .x:hover{background:var(--bg)}
+  .modal-body{padding:18px 20px}
+  .modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:#fff;border-radius:0 0 18px 18px}
+
+  .drop{border:2px dashed #d5d9df;border-radius:14px;padding:26px 18px;text-align:center;cursor:pointer;transition:.18s;background:#fbfcfd}
+  .drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+  .drop h3{font-size:14px;font-weight:600;margin-bottom:6px}
+  .drop p{font-size:12px;color:var(--ink-3);line-height:1.7}
+  .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .thumb{position:relative;width:88px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .thumb img{width:100%;height:96px;object-fit:cover;display:block}
+  .thumb .st{font-size:10px;text-align:center;padding:4px 2px;color:var(--ink-3);background:#fafbfc}
+  .thumb .st.ok{color:var(--ok)}
+  .thumb .st.run{color:var(--brand)}
+  .thumb .st.err{color:var(--danger)}
+  .thumb .rm{position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:11px;line-height:18px;text-align:center}
+
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;color:var(--ink-3);margin-bottom:5px}
+  .field input,.field textarea,.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;outline:none;background:#fff}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 12px}
+
+  .preview-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fcfcfd}
+  .preview-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:var(--ink-3)}
+  .preview-head b{color:var(--ink);font-size:13px}
+  .alert{font-size:12px;line-height:1.7;padding:10px 12px;border-radius:10px;background:#f7f8fa;color:var(--ink-2);margin-bottom:14px}
+  .alert.warn{background:var(--warn-soft);color:#8a5406}
+  .alert.ok{background:var(--ok-soft);color:#0f6b34}
+  .progress{height:5px;border-radius:99px;background:#eceef1;overflow:hidden;margin-top:12px}
+  .progress i{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+  .logline{font-size:12px;color:var(--ink-3);margin-top:8px;min-height:18px}
+
+  .toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(12px);background:rgba(31,35,41,.94);color:#fff;font-size:13px;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.24s;z-index:300;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  @media(max-width:880px){
+    .app{display:block}
+    .sidebar{width:auto;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line);padding:16px 14px 10px}
+    .sub{margin-bottom:12px}
+    .side-plats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .side-plats .side-item{white-space:nowrap;margin:0;border:1px solid var(--line);padding:7px 12px}
+    .side-item .count{display:none}
+    .side-tools{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+    .side-tools button,.side-tools a{padding:7px 10px;background:var(--bg)}
+    .app-ver{display:none}
+    .main{padding:16px 14px 80px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .modal{max-height:94vh}
+    .modal-body{padding:14px}
+  }
+</style>
+</head>
+<body>
+<div class='app'>
+  <aside class='sidebar'>
+    <div class='logo'>网购<span>订单</span></div>
+    <div class='sub'>截图识别 · 多平台跟踪</div>
+
+    <div class='side-title'>平台</div>
+    <div class='side-plats' id='platNav'></div>
+
+    <div class='side-title'>状态</div>
+    <div id='statusNav'></div>
+
+    <div class='side-tools'>
+      <button id='ocrBtn'>📷 识别订单截图</button>
+      <button id='addBtn'>＋ 手动新增订单</button>
+      <button id='syncBtn'>⇅ 同步到 GitHub</button>
+      <button id='refreshBtn'>↻ 从云端刷新</button>
+      <button id='exportBtn'>⬇ 导出 JSON</button>
+      <a href='index.html'>← 返回收藏夹</a>
+    </div>
+    <div class='app-ver' id='verLine'>v1.0 · 数据 data/orders.json</div>
+  </aside>
+
+  <main class='main'>
+    <div class='topbar'>
+      <div class='page-title'>订单跟踪</div>
+      <div class='grow'></div>
+      <div class='search'>
+        <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>
+        <input id='q' placeholder='搜商品 / 单号 / 地址'>
+      </div>
+    </div>
+
+    <div class='stats'>
+      <div class='stat'><div class='k'>全部订单</div><div class='v' id='sAll'>0</div></div>
+      <div class='stat'><div class='k'>在途</div><div class='v' id='sTransit'>0</div></div>
+      <div class='stat'><div class='k'>已签收</div><div class='v' id='sDone'>0</div></div>
+      <div class='stat'><div class='k'>合计金额</div><div class='v' id='sMoney'>¥0</div></div>
+    </div>
+
+    <div class='list' id='list'></div>
+  </main>
+</div>
+
+<div class='mask' id='ocrMask' hidden>
+  <div class='modal wide'>
+    <div class='modal-head'>
+      <h2>识别订单截图（支持商品页 + 订单详情配对）</h2>
+      <button class='x' data-close='ocrMask'>✕</button>
+    </div>
+    <div class='modal-body'>
+      <div class='drop' id='drop'>
+        <h3>点击选择 或 拖拽截图到这里</h3>
+        <p>可一次选多张。同一订单的「商品详情页 + 订单详情页」一起上传，会自动配对合并<br>图片仅在本机浏览器识别，不上传服务器</p>
+        <input type='file' id='fileInput' accept='image/*' multiple hidden>
+      </div>
+      <div class='thumbs' id='thumbs'></div>
+      <div class='progress' id='progWrap' hidden><i id='progBar'></i></div>
+      <div class='logline' id='logLine'></div>
+      <div id='previewWrap' style='margin-top:16px'></div>
+    </div>
+    <div class='modal-foot'>
+      <button class='btn ghost' data-close='ocrMask'>取消</button>
+      <button class='btn ghost' id='runOcr' disabled>开始识别</button>
+      <button class='btn' id='saveParsed' disabled>确认入库</button>
+    </div>
+  </div>
+</div>
+
+<div class='mask' id='editMask' hidden>
+  <div class='modal'>
+    <div class='modal-head'>
+      <h2 id='editTitle'>新增订单</h2>
+      <button class='x' data-close='editMask'>✕</button>
+    </div>
+    <div class='modal-body'>
+      <div class='grid2'>
+        <div class='field'><label>平台</label>
+          <select id='f_platform'>
+            <option>抖音</option><option>拼多多</option><option>淘宝</option><option>京东</option><option>其他</option>
+          </select>
+        </div>
+        <div class='field'><label>订单编号</label><input id='f_orderNo' placeholder='平台订单号'></div>
+      </div>
+      <div class='field'><label>物品名称</label><input id='f_itemName' placeholder='商品标题'></div>
+      <div class='field'><label>规格 / 颜色 / 尺码</label><input id='f_spec' placeholder='如：深灰色+卡其色+藏青色 / XL'></div>
+      <div class='grid2'>
+        <div class='field'><label>快递公司</label><input id='f_expressCompany' placeholder='顺丰 / 中通 / 京东物流…'></div>
+        <div class='field'><label>快递单号</label><input id='f_expressNo' placeholder='运单号'></div>
+      </div>
+      <div class='field'><label>送达地址</label><textarea id='f_address' rows='2' placeholder='收货地址'></textarea></div>
+      <div class='grid3'>
+        <div class='field'><label>收货人</label><input id='f_contact'></div>
+        <div class='field'><label>状态</label>
+          <select id='f_status'>
+            <option value='待发货'>待发货</option>
+            <option value='运输中'>运输中</option>
+            <option value='派送中'>派送中</option>
+            <option value='已签收'>已签收</option>
+            <option value='异常'>异常/退款</option>
+          </select>
+        </div>
+        <div class='field'><label>实付金额</label><input id='f_price' inputmode='decimal'></div>
+      </div>
+      <div class='grid2'>
+        <div class='field'><label>预计送达</label><input id='f_eta' placeholder='如：12月14日 / 今天 18:00 前'></div>
+        <div class='field'><label>取件码</label><input id='f_pickup' placeholder='如：96368449'></div>
+      </div>
+      <div class='field'><label>备注</label><textarea id='f_note' rows='2'></textarea></div>
+    </div>
+    <div class='modal-foot'>
+      <button class='btn ghost' data-close='editMask'>取消</button>
+      <button class='btn' id='editSave'>保存</button>
+    </div>
+  </div>
+</div>
+
+<div class='mask' id='loginMask' hidden>
+  <div class='modal' style='max-width:460px'>
+    <div class='modal-head'>
+      <h2>管理员登录</h2>
+      <button class='x' data-close='loginMask'>✕</button>
+    </div>
+    <div class='modal-body'>
+      <div class='alert'>用与收藏夹相同的 GitHub 令牌（PAT，需 repo 权限），只存在本机浏览器。不登录也可只读浏览。</div>
+      <div class='field'><label>GitHub Token</label><input id='tokenInput' type='password' placeholder='ghp_…'></div>
+    </div>
+    <div class='modal-foot'>
+      <button class='btn ghost' data-close='loginMask'>取消</button>
+      <button class='btn' id='loginDo'>登录</button>
+    </div>
+  </div>
+</div>
+
+<div class='toast' id='toast'></div>
+
+<script src='orders-parse.js'></script>
+<script src='orders-app.js'></script>
+
+</body>
+</html>
