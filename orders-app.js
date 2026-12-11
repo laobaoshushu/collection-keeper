@@ -38,10 +38,21 @@ function toast(msg){
  * 云端读写
  * ============================================================ */
 async function loadRemote(){
-  const r = await fetch(RAW_URL + '?t=' + Date.now(), {cache:'no-store'});
-  if(!r.ok) throw new Error('HTTP ' + r.status);
-  const j = await r.json();
-  return Array.isArray(j) ? j : (j.orders || []);
+  // 优先走 GitHub API：无 CDN 缓存，改完立刻能读到（未登录 60 次/小时，登录后 5000 次）
+  try{
+    const h = {Accept:'application/vnd.github.raw'};
+    if(getToken()) h.Authorization = 'Bearer ' + getToken();
+    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${ORDERS_PATH}`, {headers:h, cache:'no-store'});
+    if(r.ok){
+      const j = JSON.parse(await r.text());
+      return Array.isArray(j) ? j : (j.orders || []);
+    }
+  }catch(e){}
+  // 兜底：raw CDN（可能有 1–5 分钟缓存）
+  const r2 = await fetch(RAW_URL + '?t=' + Date.now(), {cache:'no-store'});
+  if(!r2.ok) throw new Error('HTTP ' + r2.status);
+  const j2 = await r2.json();
+  return Array.isArray(j2) ? j2 : (j2.orders || []);
 }
 
 function loadCache(){
@@ -93,7 +104,7 @@ async function pushCloud(){
     deletedIds.clear();
     localStorage.setItem(LS_DEL, '[]');
     saveCache();
-    toast('已同步到 GitHub，约 1 分钟后刷新生效');
+    toast('已同步到 GitHub，其他设备刷新即见');
   }catch(e){
     toast('同步失败：' + e.message);
   }finally{
@@ -549,7 +560,6 @@ $('q').oninput = e => { keyword = e.target.value; renderList(); };
     if(!cache){ renderNav(); renderList(); }
   }
   if(!isAdmin()){
-    // 只读模式：隐藏写按钮提示
     $('verLine').textContent = 'v1.0 · 只读 · 登录后可编辑';
   }else{
     $('verLine').textContent = 'v1.0 · 已登录';
