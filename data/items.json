@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": 1797216430850,
+ "updatedAt": 1797218869707,
  "cats": [
   "数码电子",
   "服饰鞋包",
@@ -8627,6 +8627,23 @@
    "imgCover": "index_img/seed_new_650.jpg",
    "createdAt": "2026-12-11",
    "updatedAt": 1797216430850
+  },
+  "seed_new_651": {
+   "id": "seed_new_651",
+   "name": "芬诗绮舒适针织肌理感男士内裤透气男生中腰四角平角短裤头青少年",
+   "brand": "芬诗绮",
+   "price": 29.4,
+   "purchaseDate": "2026-11-05",
+   "category": "服饰鞋包",
+   "source": "其他",
+   "rating": 0,
+   "comment": "[PDD] 拼多多·芬诗绮男士内裤旗舰店；规格：婴儿棉4条装（燕麦格+麦穗格+华夫格+人字格），4XL（建议180-200斤）；80s新疆棉+7A级抑菌；标价 ¥29.9，补贴优惠 ¥0.5，实付 ¥29.4（免运费）；2026-11-05 下单；订单号 261105-474312885881236。",
+   "myNote": "",
+   "imgProduct": "index_img/seed_new_651.jpg",
+   "imgOrder": "",
+   "imgCover": "index_img/seed_new_651.jpg",
+   "createdAt": "2026-11-05",
+   "updatedAt": 1797218869707
   }
  }
 }
