@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T09:31:33.000Z",
+  "updatedAt": "2026-12-15T10:05:43.000Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -8816,6 +8816,25 @@
       "imgCover": "index_img/seed_new_660.jpg",
       "createdAt": "2026-12-15",
       "updatedAt": 1797327574233
+    },
+    "seed_new_661": {
+      "id": "seed_new_661",
+      "name": "钱皇步步生莲双宫茧桑蚕长丝被子母被 冬被 被重约4+6斤 220*240cm",
+      "brand": "钱皇",
+      "price": 761.09,
+      "purchaseDate": "2020-06-01",
+      "expiryDate": "",
+      "status": "使用",
+      "category": "家居生活",
+      "source": "京东",
+      "rating": 0,
+      "comment": "[JD] 京东自营·钱皇家纺京东自营旗舰店；规格：步步生莲子母被，双宫茧桑蚕长丝，蚕丝净填充1.8+3.6斤，被重约4+6斤，220*240cm，冬被；订单标价¥1366，共减¥604.91，实付¥761.09（银行卡支付）；2020-06-01 下单；订单号 117237133243。",
+      "myNote": "",
+      "imgProduct": "index_img/seed_new_661.jpg",
+      "imgOrder": "",
+      "imgCover": "index_img/seed_new_661.jpg",
+      "createdAt": "2020-06-01",
+      "updatedAt": 1797329143384
     }
   }
 }
