@@ -1,4 +1,4 @@
-# 已购收藏夹 · Collection Keeper
+# 好物 · Collection Keeper
 
 一款用于记录、浏览和管理个人已购物品的轻量级网页软件。项目采用原生 HTML、CSS 和 JavaScript，物品数据默认保存在浏览器本地；管理员点击同步后，完整物品增删改、分类、评级、评语和图片都会写入 GitHub，并可在本地数据丢失后直接恢复。
 
