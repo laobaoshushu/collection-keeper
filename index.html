@@ -169,6 +169,8 @@
   .bp-apply:hover{filter:brightness(1.06)}
   .bp-clear{background:var(--card);color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;cursor:pointer}
   .bp-clear:hover{background:var(--bg)}
+  .bp-merge{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);border-radius:10px;padding:9px;font-size:13px;font-weight:600;cursor:pointer}
+  .bp-merge:hover{filter:brightness(1.03)}
   .batch-exit{background:none;border:none;color:var(--brand);font-size:12px;cursor:pointer;padding:0}
 
   /* ===== 卡片网格 ===== */
@@ -369,6 +371,7 @@
         </div>
         <div class="bp-actions">
           <button class="bp-apply" id="bpApply" type="button">应用到所选</button>
+          <button class="bp-merge" id="bpMerge" type="button">🔗 合并所选为同款</button>
           <button class="bp-clear" id="bpClear" type="button">清空选择</button>
         </div>
       </div>
@@ -1318,6 +1321,7 @@ const MANUAL_MERGE = {
   'seed_jd_026':'得力QH53-230张',
 };
 function groupKey(it){
+  if(it.mergeKey) return 'man|' + it.mergeKey;
   if(MANUAL_MERGE[it.id]) return 'man|' + MANUAL_MERGE[it.id];
   const norm = s=> (s || '').trim().toLowerCase().replace(/[\s\-—–_·（）()【】\[\]，,。.、/\\:：'"’‘]+/g, '');
   const b = norm(it.brand);
@@ -1782,10 +1786,31 @@ async function applyBatch(){
   persist(); render();
   toast(`已更新 ${targets.length} 件；点同步可上传到 GitHub`);
 }
+async function mergeSelected(){
+  if(!isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
+  const visibleIds = new Set(filteredItems().map(i=> i.id));
+  const targets = items.filter(i=> selectedIds.has(i.id) && visibleIds.has(i.id));
+  if(targets.length < 2){ toast('请至少勾选 2 件物品再合并'); return; }
+  const mergedKeys = targets.map(t=> t.mergeKey || '').filter(Boolean);
+  if(mergedKeys.length === targets.length && new Set(mergedKeys).size === 1){ toast('所选物品已经是同款，无需合并'); return; }
+  const main = [...targets].sort((a, b)=> byDateDesc(b, a))[0];
+  const mergeKey = 'm_' + main.id;
+  if(!confirm(`将把 ${targets.length} 件物品合并为一张卡片：\n主条目「${main.name || main.id}」，其余折叠为同款记录。\n（不删除任何物品）`)) return;
+  const now = Date.now();
+  for(const it of targets){
+    it.mergeKey = mergeKey;
+    it.updatedAt = now;
+    markItemDirty(it.id);
+  }
+  await dbPutMany(targets);
+  persist(); render();
+  toast(`已合并 ${targets.length} 件为同款；点同步可上传到 GitHub`);
+}
 $('batchBtn').addEventListener('click', ()=> setBatchMode(!batchMode));
 $('batchExit').addEventListener('click', ()=> setBatchMode(false));
 $('bpClear').addEventListener('click', ()=>{ selectedIds.clear(); render(); });
 $('bpApply').addEventListener('click', applyBatch);
+$('bpMerge').addEventListener('click', mergeSelected);
 $('bpStars').addEventListener('click', e=>{
   const b = e.target.closest('[data-v]'); if(!b) return;
   const v = Number(b.dataset.v);
@@ -2359,6 +2384,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     imgProduct: form.imgProduct,
     imgCover: imageChanged ? form.imgProduct : (old ? (old.imgCover || null) : null),
     createdAt: old ? (old.createdAt || new Date().toISOString().slice(0,10)) : new Date().toISOString().slice(0,10),
+    ...(old && old.mergeKey ? { mergeKey: old.mergeKey } : {}),
     updatedAt: Date.now()
   };
   await dbPut(record);
