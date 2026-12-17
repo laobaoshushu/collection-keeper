@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>已购物品收藏夹</title>
+<title>好物</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f4f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="收藏夹">
+<meta name="apple-mobile-web-app-title" content="好物">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -33,7 +33,8 @@
   .sidebar{width:232px;background:var(--card);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
   .main{flex:1;padding:26px 30px;min-width:0}
 
-  .logo{font-size:19px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+  .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+  .logo-icon{width:27px;height:27px;border-radius:8px;flex-shrink:0}
   .logo span{color:var(--brand)}
   .sub{font-size:12px;color:var(--ink-3);margin-bottom:22px}
 
@@ -292,7 +293,7 @@
   <!-- ===== 侧栏：分类 ===== -->
   <aside class="sidebar">
     <button class="side-close" id="sideClose" aria-label="关闭菜单">✕</button>
-    <div class="logo">已购<span>收藏夹</span></div>
+    <div class="logo"><img class="logo-icon" src="icons/icon-192.png" alt="">好<span>物</span></div>
     <div class="sub">记录每一件入手之物</div>
     <div class="rating-cloud">
       <div class="cloud-title"><span>星级评级</span></div>
@@ -2704,7 +2705,7 @@ $('exportBtn').addEventListener('click', ()=>{
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `收藏夹备份_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `好物备份_${new Date().toISOString().slice(0,10)}.json`;
   a.click(); URL.revokeObjectURL(a.href);
 });
 
