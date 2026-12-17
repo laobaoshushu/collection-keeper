@@ -1705,7 +1705,7 @@ document.addEventListener('mousedown', e=>{
   if(!batchMode || e.button !== 0) return;
   const el = document.elementFromPoint(e.clientX, e.clientY);
   if(el && el.closest(BOX_IGNORE)) return;
-  const gr = $('grid').getBoundingClientRect();
+  const gr = document.querySelector('.main').getBoundingClientRect();
   if(e.clientX < gr.left - 3 || e.clientX > gr.right + 3 || e.clientY < gr.top - 3 || e.clientY > gr.bottom + 3) return;
   dragging = true;
   dragMoved = false;
@@ -1743,6 +1743,7 @@ function setBatchMode(on){
   batchMode = on;
   if(!on) selectedIds.clear();
   document.body.classList.toggle('batch', on);
+  $('batchBtn').textContent = on ? '✓ 完成' : '☑ 批量管理';
   if(on) fillBatchPanel();
   render();
 }
@@ -1781,7 +1782,7 @@ async function applyBatch(){
   persist(); render();
   toast(`已更新 ${targets.length} 件；点同步可上传到 GitHub`);
 }
-$('batchBtn').addEventListener('click', ()=> setBatchMode(true));
+$('batchBtn').addEventListener('click', ()=> setBatchMode(!batchMode));
 $('batchExit').addEventListener('click', ()=> setBatchMode(false));
 $('bpClear').addEventListener('click', ()=>{ selectedIds.clear(); render(); });
 $('bpApply').addEventListener('click', applyBatch);
