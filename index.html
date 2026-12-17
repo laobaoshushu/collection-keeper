@@ -46,6 +46,7 @@
   .cat-item:hover .cat-del{opacity:1}
   .cat-del:hover{background:#fdecec;color:var(--danger)}
 
+  #catList{margin-top:22px}
   .cat-add{display:flex;gap:6px;margin-top:10px;padding:0 4px}
   .cat-add input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:none;min-width:0}
   .cat-add input:focus{border-color:var(--brand)}
@@ -293,14 +294,14 @@
     <button class="side-close" id="sideClose" aria-label="关闭菜单">✕</button>
     <div class="logo">已购<span>收藏夹</span></div>
     <div class="sub">记录每一件入手之物</div>
+    <div class="rating-cloud">
+      <div class="cloud-title"><span>星级评级</span></div>
+      <div id="ratingList"></div>
+    </div>
     <div id="catList"></div>
     <div class="cat-add">
       <input id="newCat" placeholder="新分类名称" maxlength="12">
       <button id="addCatBtn" title="添加分类">+</button>
-    </div>
-    <div class="rating-cloud">
-      <div class="cloud-title"><span>星级评级</span></div>
-      <div id="ratingList"></div>
     </div>
     <div class="brand-cloud">
       <div class="cloud-title"><span>品牌标签</span><span class="cloud-actions"><button id="resetBrand" hidden>清除筛选</button><button id="brandToggle" aria-label="展开品牌标签" aria-expanded="false" title="展开品牌标签">⌄</button></span></div>
