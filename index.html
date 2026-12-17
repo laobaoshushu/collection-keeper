@@ -172,8 +172,9 @@
   .batch-exit{background:none;border:none;color:var(--brand);font-size:12px;cursor:pointer;padding:0}
 
   /* ===== 卡片网格 ===== */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
-  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;user-select:none;-webkit-user-select:none}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;user-select:none;-webkit-user-select:none}
+  .card img{-webkit-user-drag:none;user-drag:none}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
   .card-cover{height:168px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .card-cover img{width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -1538,7 +1539,7 @@ function cardHtml(g, stMap, today, coverHtml){
         <div class="history-list" id="hist-${it.id}" hidden>
           ${hist.map(h=>`
             <div class="history-item" data-hid="${h.id}">
-              <div class="history-thumb">${h.imgCover || h.imgProduct ? `<img src="${h.imgCover || h.imgProduct}" alt="" loading="lazy" decoding="async">` : '<span class="ph">无图</span>'}</div>
+              <div class="history-thumb">${h.imgCover || h.imgProduct ? `<img src="${h.imgCover || h.imgProduct}" alt="" draggable="false" loading="lazy" decoding="async">` : '<span class="ph">无图</span>'}</div>
               <div class="history-info">
                 <div class="history-date">${esc(h.purchaseDate || '未填日期')}</div>
                 <div class="history-price">${h.price != null && h.price !== '' ? `¥${esc(h.price)}` : '<small>未填价格</small>'}${h.comment ? `<span class="history-comment">${esc(h.comment)}</span>` : ''}</div>
@@ -1611,7 +1612,7 @@ function renderGrid(){
       <p>${items.length ? '没有匹配的物品' : '还没有收藏，点击右上角「添加收藏」开始记录'}</p></div>`;
     return;
   }
-  const coverHtml = it=> it.imgCover ? `<img src="${it.imgCover}" alt="" loading="lazy" decoding="async">` : it.imgProduct ? `<img src="${it.imgProduct}" alt="" loading="lazy" decoding="async">` : '<span class="ph">暂无图片</span>';
+  const coverHtml = it=> it.imgCover ? `<img src="${it.imgCover}" alt="" draggable="false" loading="lazy" decoding="async">` : it.imgProduct ? `<img src="${it.imgProduct}" alt="" draggable="false" loading="lazy" decoding="async">` : '<span class="ph">暂无图片</span>';
   /* 先出首屏一小批，剩下的分块补上，避免一次性生成几百张卡片把页面卡死 */
   const cards = groups.map(g=> cardHtml(g, stMap, today, coverHtml));
   /* 编辑保存后重建时一次性铺满，避免分批插入导致页面高度骤降、滚动位置跳走 */
