@@ -274,6 +274,26 @@
 
 | 19:23:00 | 功能 | 品牌录入防重复。新增/修改物品时，品牌框下方浮出已有品牌建议：新建默认显示 8 个最常用品牌（带件数），随输入实时匹配（支持忽略空格、括号、大小写的包含匹配，也支持中文段或英文段命中），点一下即填入规范写法；保存时再归一一次——与已有品牌只差空格/括号/大小写（`优衣库 UNIQLO` → `优衣库(UNIQLO)`），或只写中文段且库里该中文段唯一（`亚瑟士` → `亚瑟士(ASICS)`、`零食大户` → `零食大户(Sweetener)`），自动替换并提示「品牌已统一为…」；同中文段存在多个品牌（`苹果(Apple)` 与 `苹果(Apple iCloud)`）时不擅自改写。访客只读模式不显示建议。 | [`index.html`](https://github.com/laobaoshushu/collection-keeper/commits/main/index.html) |
 
+| 20:32:12 | 功能 | 项目定名「好物」（普通话 hǎo wù，潮汕话 ho2 muêh8），仓库英文名 `collection-keeper` 保留不改；接入抽象标识：蓝色渐变底 + 白色圆角徽章 + 橙色五角星 + 两圈同心环，纯图形不含文字；据此重出全套 PWA 图标（192 / 512 / maskable / 180 / 1024），`manifest.json`、侧栏与文档名称同步更新。 | [`794a3a1812`](https://github.com/laobaoshushu/collection-keeper/commit/794a3a1812) |
+
+| 20:53:10 | 功能 | 批量多选与批量修改：批量模式下点卡片或勾选框选中整组（主条目 + 同款复购历史），顶部全选并实时显示「已选 X 件」；左侧面板可批量改品牌 / 分类 / 评级 / 状态，未勾选属性保持不变，单事务批量写入并标记待同步；多选在主页与各筛选结果下生效，仅管理员可用。 | [`2e5aa05f9a`](https://github.com/laobaoshushu/collection-keeper/commit/2e5aa05f9a) |
+
+| 20:53:41 | 文档 | 使用说明补充批量多选与批量修改操作章节（8.3 节）。 | [`1a3639267e`](https://github.com/laobaoshushu/collection-keeper/commit/1a3639267e) |
+
+| 21:34:20 | 功能 | 卡片区域禁用文本选择与图片拖拽：拖曳不再选中图片和文字，只作用于物品卡片（`user-select:none`、图片 `-webkit-user-drag:none`、`draggable=false`）。 | [`fd117cfa92`](https://github.com/laobaoshushu/collection-keeper/commit/fd117cfa92) |
+
+| 21:38:21 | 功能 | 修复搜索框被浏览器自动回填历史值（如莫名出现 `main`）：页面初始化与加载完成后各清一次残留值，正常手动输入不受影响。 | [`bd4d7640ff`](https://github.com/laobaoshushu/collection-keeper/commit/bd4d7640ff) |
+
+| 21:46:56 | 功能 | 左键拖曳拉框多选：批量模式下按住左键拖出蓝色半透明矩形，框到的卡片实时高亮并归入选中集，可多次叠加；点选与框选混用，单击（位移≈0）仍走点选切换；矩形与卡片按 `getBoundingClientRect` 相交判定。 | [`22a1239900`](https://github.com/laobaoshushu/collection-keeper/commit/22a1239900) |
+
+| 21:49:30 | 文档 | 使用说明补充拖拽拉框多选操作说明。 | [`b1679782f2`](https://github.com/laobaoshushu/collection-keeper/commit/b1679782f2) |
+
+| 22:00:11 | 功能 | 拉框起点放宽到整个主区（侧边栏右边缘起即可，不必先落到卡片上）；顶部「批量管理」按钮改为开关——再点一次即退出，与侧栏「退出」同效，进入后按钮文案变为「✓ 完成」。 | [`6df7e54b5d`](https://github.com/laobaoshushu/collection-keeper/commit/6df7e54b5d) |
+
+| 22:00:14 | 文档 | 使用说明补充批量按钮开关与边缘起框选说明。 | [`5c77e21e30`](https://github.com/laobaoshushu/collection-keeper/commit/5c77e21e30) |
+
+| 22:50:28 | 文档 | README 更新：补充批量多选 / 框选 / 批量修改功能、好物标识与 PWA 图标、架构目录。 | [`97e68335db`](https://github.com/laobaoshushu/collection-keeper/commit/97e68335db) |
+
 ## 后续维护约定
 
 后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
