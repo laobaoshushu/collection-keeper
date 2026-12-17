@@ -175,6 +175,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;user-select:none;-webkit-user-select:none}
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;user-select:none;-webkit-user-select:none}
   .card img{-webkit-user-drag:none;user-drag:none}
+  .sel-box{position:fixed;border:1.5px solid var(--brand);background:rgba(47,107,255,.12);border-radius:6px;z-index:40;pointer-events:none}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
   .card-cover{height:168px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .card-cover img{width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -609,6 +610,10 @@ let keyword = '';
 let batchMode = false;
 const selectedIds = new Set();
 let bpRating = 0;
+let dragging = false;
+let dragMoved = false;
+let dragStartX = 0, dragStartY = 0;
+let boxEl = null;
 let editingId = null;
 let productImportToken = 0;
 
@@ -1661,19 +1666,67 @@ $('grid').addEventListener('click', e=>{
     return;
   }
   const card = e.target.closest('.card');
-  if(card && batchMode){ toggleGroup(card); return; }
+  if(card && batchMode){ if(!dragMoved) toggleGroup(card); dragMoved = false; return; }
   if(card) openModal(card.dataset.mainid);
 });
 
 /* 勾选一整组（主条目 + 同款历史记录） */
-function toggleGroup(card){
+function groupIds(card){
   const mainId = card.dataset.mainid;
   const hids = (card.dataset.hids || '').split(' ').filter(Boolean);
-  const ids = [mainId, ...hids];
-  const on = selectedIds.has(mainId);
+  return [mainId, ...hids];
+}
+function toggleGroup(card){
+  const ids = groupIds(card);
+  const on = selectedIds.has(card.dataset.mainid);
   ids.forEach(id=> on ? selectedIds.delete(id) : selectedIds.add(id));
   render();
 }
+
+/* ===== 鼠标左键拖曳拉框多选 ===== */
+const BOX_IGNORE = 'button,a,input,select,textarea,.card-actions,.history-item,[data-toggle],.filter-chip';
+function placeBox(x, y){
+  const x1 = Math.min(dragStartX, x), y1 = Math.min(dragStartY, y);
+  const x2 = Math.max(dragStartX, x), y2 = Math.max(dragStartY, y);
+  if(x2 - x1 > 4 || y2 - y1 > 4) dragMoved = true;
+  boxEl.style.left = x1 + 'px'; boxEl.style.top = y1 + 'px';
+  boxEl.style.width = (x2 - x1) + 'px'; boxEl.style.height = (y2 - y1) + 'px';
+}
+function selectInBox(){
+  const bx1 = parseFloat(boxEl.style.left), by1 = parseFloat(boxEl.style.top);
+  const bx2 = bx1 + parseFloat(boxEl.style.width), by2 = by1 + parseFloat(boxEl.style.height);
+  document.querySelectorAll('.card').forEach(card=>{
+    const r = card.getBoundingClientRect();
+    const hit = r.left < bx2 && r.right > bx1 && r.top < by2 && r.bottom > by1;
+    if(hit){ groupIds(card).forEach(id=> selectedIds.add(id)); card.classList.add('selected'); }
+  });
+}
+document.addEventListener('mousedown', e=>{
+  if(!batchMode || e.button !== 0) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  if(el && el.closest(BOX_IGNORE)) return;
+  const gr = $('grid').getBoundingClientRect();
+  if(e.clientX < gr.left - 3 || e.clientX > gr.right + 3 || e.clientY < gr.top - 3 || e.clientY > gr.bottom + 3) return;
+  dragging = true;
+  dragMoved = false;
+  dragStartX = e.clientX; dragStartY = e.clientY;
+  boxEl = document.createElement('div');
+  boxEl.className = 'sel-box';
+  document.body.appendChild(boxEl);
+  placeBox(e.clientX, e.clientY);
+});
+document.addEventListener('mousemove', e=>{
+  if(!dragging || !boxEl) return;
+  placeBox(e.clientX, e.clientY);
+  selectInBox();
+});
+document.addEventListener('mouseup', ()=>{
+  if(!dragging) return;
+  dragging = false;
+  dragMoved = false;
+  if(boxEl){ boxEl.remove(); boxEl = null; }
+  render();
+});
 
 /* ===== 批量管理：面板填充 / 进入退出 / 应用 ===== */
 function fillBatchPanel(){
