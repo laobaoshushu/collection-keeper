@@ -1,6 +1,6 @@
 {
-  "name": "已购物品收藏夹",
-  "short_name": "收藏夹",
+  "name": "好物",
+  "short_name": "好物",
   "description": "记录已购物品的名称、图片、价格、评级与保质期，可按分类与品牌筛选，并同步到 GitHub 长期保存。",
   "id": "./index.html",
   "start_url": "./index.html",
