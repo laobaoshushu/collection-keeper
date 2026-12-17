@@ -3035,6 +3035,8 @@ window.addEventListener('pageshow', ()=>{
 /* 离开前把表单值清空，避免刷新、后退/前进时浏览器恢复旧搜索词。 */
 window.addEventListener('pagehide', ()=>{ searchHasRealInput = false; searchEl.value = ''; keyword = ''; syncClearBtn(); });
 window.addEventListener('beforeunload', ()=>{ searchEl.value = ''; keyword = ''; });
+/* 首次加载完成后，再清一次延迟出现的自动回填 */
+window.addEventListener('load', ()=>{ setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 500); });
 clearSearch(false);
 setTimeout(killGhostSearch, 0);
 setTimeout(killGhostSearch, 400);
@@ -3088,6 +3090,8 @@ window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar
   fillCategorySelect();
   applyAuthUI();
   render();
+  /* 首次加载时清掉浏览器自动恢复/回填的表单值，避免残留搜索词 */
+  searchEl.value=''; keyword=''; searchHasRealInput=false; syncClearBtn();
   // 完整物品优先；旧图片和评级清单仅用于兼容没有完整记录的历史数据。
   setTimeout(async()=>{ await pullItems(); await pullImages(); await pullRatings(); }, 1200);
 })();
