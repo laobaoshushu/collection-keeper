@@ -294,6 +294,9 @@
 
 | 22:50:28 | 文档 | README 更新：补充批量多选 / 框选 / 批量修改功能、好物标识与 PWA 图标、架构目录。 | [`97e68335db`](https://github.com/laobaoshushu/collection-keeper/commit/97e68335db) |
 
+| 00:14:35 | 功能 | 批量管理新增「合并所选为同款」：勾选 ≥2 件物品后合并成一张卡片，购买日期最新者为主条目，其余折叠进该卡「同款记录」；仅建立手动同款分组（条目新增可选 `mergeKey` 标识），不删除任何物品数据，单条编辑保存后分组关系保留。主页及分类 / 品牌 / 星级 / 状态 / 搜索筛选结果下均可用。 | [`c8376df39f`](https://github.com/laobaoshushu/collection-keeper/commit/c8376df39f) |
+| 00:14:35 | 文档 | README 批量小节与使用说明 8.3 补充合并为同款步骤、主条目取最新日期与分组保留说明。 | [`745efa3720`](https://github.com/laobaoshushu/collection-keeper/commit/745efa3720) · [`eb30e8662e`](https://github.com/laobaoshushu/collection-keeper/commit/eb30e8662e) |
+
 ## 后续维护约定
 
 后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
