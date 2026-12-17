@@ -132,6 +132,8 @@
   .topbar .spacer{flex:1}
   .btn-primary{background:var(--brand);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
   .btn-primary:hover{filter:brightness(1.06)}
+  .btn-secondary{background:var(--card);color:var(--brand);border:1px solid var(--brand-soft);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:600}
+  .btn-secondary:hover{background:var(--brand-soft)}
   .btn-ghost{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 15px;font-size:13px;color:var(--ink-2)}
   .btn-ghost:hover{background:var(--bg)}
 
@@ -141,6 +143,33 @@
   .tag-click{cursor:pointer}
   .tag-click:hover{filter:brightness(.96);box-shadow:0 0 0 1px currentColor inset}
   .tag-on{box-shadow:0 0 0 2px var(--brand);font-weight:600}
+
+  /* ===== 批量多选 / 批量修改 ===== */
+  body.batch .card{outline:1.5px solid var(--line)}
+  body.batch .card.selected{outline:2px solid var(--brand);box-shadow:var(--shadow-hover)}
+  .card-check{position:absolute;top:10px;left:10px;width:23px;height:23px;border-radius:8px;border:2px solid #cfd3d8;background:rgba(255,255,255,.95);display:none;align-items:center;justify-content:center;z-index:3;color:#fff;font-size:14px;line-height:1;cursor:pointer}
+  body.batch .card-check{display:flex}
+  .card-check.on{background:var(--brand);border-color:var(--brand)}
+  .batch-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .batch-bar .check{width:18px;height:18px;accent-color:var(--brand);cursor:pointer}
+  .batch-count{font-size:13px;color:var(--brand);font-weight:600}
+  #batchPanel{display:none}
+  body.batch #batchPanel{display:block}
+  .batch-panel{margin-top:22px;padding:12px 12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+  .batch-panel .bp-title{font-size:12px;color:var(--ink-3);margin:0 2px 10px;display:flex;justify-content:space-between;align-items:center}
+  .bp-row{display:flex;align-items:center;gap:8px;margin:10px 0}
+  .bp-row>label.bp-lab{font-size:13px;color:var(--ink-2);width:44px;flex-shrink:0}
+  .bp-row input[type=text],.bp-row select{flex:1;min-width:0;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+  .bp-row .bp-toggle{width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;cursor:pointer}
+  .bp-stars{display:flex;gap:3px;flex:1}
+  .bp-stars button{background:none;border:none;font-size:18px;color:#dde0e4;cursor:pointer;padding:0 2px}
+  .bp-stars button.on{color:var(--star)}
+  .bp-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .bp-apply{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px;font-size:14px;font-weight:600;cursor:pointer}
+  .bp-apply:hover{filter:brightness(1.06)}
+  .bp-clear{background:var(--card);color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;cursor:pointer}
+  .bp-clear:hover{background:var(--bg)}
+  .batch-exit{background:none;border:none;color:var(--brand);font-size:12px;cursor:pointer;padding:0}
 
   /* ===== 卡片网格 ===== */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px}
@@ -308,6 +337,40 @@
       <div class="cloud-title"><span>品牌标签</span><span class="cloud-actions"><button id="resetBrand" hidden>清除筛选</button><button id="brandToggle" aria-label="展开品牌标签" aria-expanded="false" title="展开品牌标签">⌄</button></span></div>
       <div id="brandCloud" class="brand-tags" hidden></div>
     </div>
+    <div id="batchPanel">
+      <div class="batch-panel">
+        <div class="bp-title"><span>批量修改</span><button class="batch-exit" id="batchExit" type="button">退出</button></div>
+        <div class="bp-row">
+          <input type="checkbox" class="bp-toggle" id="bpBrandOn">
+          <label class="bp-lab" for="bpBrandOn">品牌</label>
+          <input type="text" id="bpBrand" list="bpBrandList" placeholder="统一为该品牌" autocomplete="off">
+          <datalist id="bpBrandList"></datalist>
+        </div>
+        <div class="bp-row">
+          <input type="checkbox" class="bp-toggle" id="bpCatOn">
+          <label class="bp-lab" for="bpCatOn">分类</label>
+          <select id="bpCat"></select>
+        </div>
+        <div class="bp-row">
+          <input type="checkbox" class="bp-toggle" id="bpRateOn">
+          <label class="bp-lab" for="bpRateOn">评级</label>
+          <div class="bp-stars" id="bpStars"></div>
+        </div>
+        <div class="bp-row">
+          <input type="checkbox" class="bp-toggle" id="bpStatusOn">
+          <label class="bp-lab" for="bpStatusOn">状态</label>
+          <select id="bpStatus">
+            <option value="全新">全新</option>
+            <option value="使用">使用</option>
+            <option value="已用">已用</option>
+          </select>
+        </div>
+        <div class="bp-actions">
+          <button class="bp-apply" id="bpApply" type="button">应用到所选</button>
+          <button class="bp-clear" id="bpClear" type="button">清空选择</button>
+        </div>
+      </div>
+    </div>
     <div class="side-tools">
       <button id="exportBtn">⬇ 导出备份（JSON）</button>
       <button id="importBtn" class="admin-only">⬆ 导入备份</button>
@@ -338,6 +401,7 @@
         <button class="search-clear" id="searchClear" aria-label="清空搜索" title="清空搜索" hidden>✕</button>
       </div>
       <div class="spacer"></div>
+      <button class="btn-secondary" id="batchBtn" hidden>☑ 批量管理</button>
       <button class="btn-primary" id="addBtn" hidden>＋ 添加收藏</button>
     </div>
     <div class="stat-line" id="statLine"></div>
@@ -541,6 +605,9 @@ let activeRating = 0;
 let activeSource = '';   // 卡片来源标签：淘宝 / 京东 / 其他
 let activeStatus = '';   // 卡片状态标签：全新 / 使用 / 已用
 let keyword = '';
+let batchMode = false;
+const selectedIds = new Set();
+let bpRating = 0;
 let editingId = null;
 let productImportToken = 0;
 
@@ -1461,6 +1528,8 @@ function srcHtml(it){
 function cardHtml(g, stMap, today, coverHtml){
   const it = g.main;
   const hist = g.history;
+  const hids = hist.map(h=> h.id).join(' ');
+  const checked = selectedIds.has(it.id);
   const historyHtml = hist.length ? `
       <div class="repurchase">
         <button type="button" class="history-toggle" data-toggle="${it.id}">
@@ -1480,7 +1549,8 @@ function cardHtml(g, stMap, today, coverHtml){
         </div>
       </div>` : '';
   return `
-    <div class="card" data-mainid="${it.id}">
+    <div class="card ${checked?'selected':''}" data-mainid="${it.id}" data-hids="${hids}">
+      <div class="card-check ${checked?'on':''}" data-check="${it.id}" role="checkbox" aria-checked="${checked}">✓</div>
       <div class="card-actions">
         <button data-act="edit" data-id="${it.id}" title="编辑">✏️</button>
         <button class="del" data-act="del" data-id="${it.id}" title="删除">🗑</button>
@@ -1520,7 +1590,16 @@ function filterChips(){
 function renderGrid(){
   const list = filteredItems();
   const groups = buildGroups();
-  $('statLine').innerHTML = `共 ${list.length} 件收藏 · ${groups.length} 个商品` + filterChips();
+  const resultIds = list.map(i=> i.id);
+  const selIn = resultIds.filter(id=> selectedIds.has(id));
+  if(batchMode){
+    const all = resultIds.length>0 && selIn.length===resultIds.length;
+    const half = selIn.length>0 && !all;
+    $('statLine').innerHTML = `<label class="batch-bar"><input type="checkbox" class="check" id="selectAll" ${all?'checked':''}> <span class="batch-count">已选 ${selIn.length} 件</span><span>共 ${list.length} 件 · ${groups.length} 个商品</span></label>` + filterChips();
+    const sa = $('selectAll'); if(sa) sa.indeterminate = half;
+  }else{
+    $('statLine').innerHTML = `共 ${list.length} 件收藏 · ${groups.length} 个商品` + filterChips();
+  }
 
   const grid = $('grid');
   const stMap = {'全新':'st-new','使用':'st-use','已用':'st-done'};
@@ -1581,13 +1660,90 @@ $('grid').addEventListener('click', e=>{
     return;
   }
   const card = e.target.closest('.card');
+  if(card && batchMode){ toggleGroup(card); return; }
   if(card) openModal(card.dataset.mainid);
+});
+
+/* 勾选一整组（主条目 + 同款历史记录） */
+function toggleGroup(card){
+  const mainId = card.dataset.mainid;
+  const hids = (card.dataset.hids || '').split(' ').filter(Boolean);
+  const ids = [mainId, ...hids];
+  const on = selectedIds.has(mainId);
+  ids.forEach(id=> on ? selectedIds.delete(id) : selectedIds.add(id));
+  render();
+}
+
+/* ===== 批量管理：面板填充 / 进入退出 / 应用 ===== */
+function fillBatchPanel(){
+  $('bpCat').innerHTML = cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const brands = [...new Set(items.map(i=> (i.brand||'').trim()).filter(Boolean))].sort((a,b)=> a.localeCompare(b,'zh'));
+  $('bpBrandList').innerHTML = brands.map(b=>`<option value="${esc(b)}">`).join('');
+  renderBpStars();
+}
+function renderBpStars(){
+  $('bpStars').innerHTML = [1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" class="${v<=bpRating?'on':''}" title="${v} 星">★</button>`).join('');
+}
+function setBatchMode(on){
+  if(on && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
+  batchMode = on;
+  if(!on) selectedIds.clear();
+  document.body.classList.toggle('batch', on);
+  if(on) fillBatchPanel();
+  render();
+}
+function toggleSelectAll(){
+  const ids = filteredItems().map(i=> i.id);
+  const all = ids.length>0 && ids.every(id=> selectedIds.has(id));
+  ids.forEach(id=> all ? selectedIds.delete(id) : selectedIds.add(id));
+  render();
+}
+async function applyBatch(){
+  if(!isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
+  if(!selectedIds.size){ toast('请先勾选要修改的物品'); return; }
+  const useBrand = $('bpBrandOn').checked;
+  const useCat = $('bpCatOn').checked;
+  const useRate = $('bpRateOn').checked;
+  const useStatus = $('bpStatusOn').checked;
+  if(!useBrand && !useCat && !useRate && !useStatus){ toast('请至少勾选一项要修改的属性'); return; }
+  const brandVal = useBrand ? canonicalBrand($('bpBrand').value.trim()) : '';
+  const catVal = useCat ? $('bpCat').value : '';
+  const statusVal = useStatus ? $('bpStatus').value : '';
+  if(useBrand && !brandVal){ toast('品牌内容不能为空；如需清空品牌请单条编辑'); return; }
+  const visibleIds = new Set(filteredItems().map(i=> i.id));
+  const targets = items.filter(i=> selectedIds.has(i.id) && visibleIds.has(i.id));
+  if(!targets.length){ toast('所选物品已不在当前列表'); return; }
+  if(!confirm(`将对 ${targets.length} 件物品应用修改？`)) return;
+  const now = Date.now();
+  for(const it of targets){
+    if(useBrand) it.brand = brandVal;
+    if(useCat) it.category = catVal;
+    if(useRate) it.rating = bpRating;
+    if(useStatus) it.status = statusVal;
+    it.updatedAt = now;
+    markItemDirty(it.id);
+  }
+  await dbPutMany(targets);
+  persist(); render();
+  toast(`已更新 ${targets.length} 件；点同步可上传到 GitHub`);
+}
+$('batchBtn').addEventListener('click', ()=> setBatchMode(true));
+$('batchExit').addEventListener('click', ()=> setBatchMode(false));
+$('bpClear').addEventListener('click', ()=>{ selectedIds.clear(); render(); });
+$('bpApply').addEventListener('click', applyBatch);
+$('bpStars').addEventListener('click', e=>{
+  const b = e.target.closest('[data-v]'); if(!b) return;
+  const v = Number(b.dataset.v);
+  bpRating = (bpRating === v) ? 0 : v;
+  $('bpRateOn').checked = true;
+  renderBpStars();
 });
 
 function render(){ renderCats(); renderBrands(); renderRatings(); renderGrid(); }
 
 /* 统计行里的筛选标签：点击清除对应条件 */
 $('statLine').addEventListener('click', e=>{
+  if(e.target.closest('#selectAll')){ toggleSelectAll(); return; }
   const b = e.target.closest('[data-clear]');
   if(!b) return;
   const k = b.dataset.clear;
@@ -2232,6 +2388,7 @@ function applyAuthUI(){
   $('adminBox').hidden = !admin;
   $('adminUser').textContent = admin ? `已登录：${esc(getUser())}` : '';
   $('addBtn').hidden = !admin;
+  $('batchBtn').hidden = !admin;
   $('importBtn').style.display = admin ? '' : 'none';
   $('addCatBtn').style.display = admin ? '' : 'none';
   $('newCat').style.display = admin ? '' : 'none';
@@ -2250,6 +2407,7 @@ async function loginWithToken(token){
 function logout(){
   localStorage.removeItem('ck_token');
   localStorage.removeItem('ck_user');
+  batchMode = false; selectedIds.clear(); document.body.classList.remove('batch');
   applyAuthUI(); render(); toast('已退出登录，当前为只读浏览');
 }
 
