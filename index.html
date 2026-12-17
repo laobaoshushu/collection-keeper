@@ -2568,6 +2568,26 @@ function decodeBase64Utf8(content){
 function encodeBase64Utf8(text){
   return btoa(unescape(encodeURIComponent(text)));
 }
+/* 拉取远端清单：contents API 对超过 1MB 的文件不返回 content（encoding 为 none、content 为空），
+   此时回退 raw 站点读取；同时取回 sha 供后续 PUT 使用。 */
+async function fetchRemoteManifest(apiBase, rawPath){
+  let manifestSha = null;
+  let remote = { version:1, entries:{}, cats:[], catsUpdatedAt:0 };
+  const g = await fetch(apiBase, {headers:githubHeaders(false)});
+  if(g.ok){
+    const gj = await g.json();
+    manifestSha = gj.sha;
+    if(gj.content && gj.content.length){
+      remote = JSON.parse(decodeBase64Utf8(gj.content));
+    }else{
+      const r = await fetch(`${RAW_BASE}/${rawPath}?t=${Date.now()}`);
+      if(r.ok) remote = await r.json();
+    }
+  }else if(g.status !== 404){
+    throw new Error(`读取清单失败 HTTP ${g.status}`);
+  }
+  return { remote, manifestSha };
+}
 async function imageDataHash(base64){
   if(!window.crypto?.subtle) return Date.now().toString(36);
   const bytes = Uint8Array.from(atob(base64), c=> c.charCodeAt(0));
@@ -2595,16 +2615,7 @@ async function uploadImageToGitHub(id, dataUrl){
 async function syncImages(){
   const dirty = [...getImageDirtySet()];
   if(!dirty.length) return 0;
-  let remote = {version:1, entries:{}};
-  let manifestSha;
-  const g = await fetch(IMAGES_API_BASE, {headers:githubHeaders(false)});
-  if(g.ok){
-    const gj = await g.json();
-    manifestSha = gj.sha;
-    remote = JSON.parse(decodeBase64Utf8(gj.content));
-  }else if(g.status !== 404){
-    throw new Error(`读取图片清单失败 HTTP ${g.status}`);
-  }
+  const { remote, manifestSha } = await fetchRemoteManifest(IMAGES_API_BASE, IMAGES_PATH);
   const entries = remote.entries && typeof remote.entries === 'object' ? remote.entries : {};
   const finished = [];
   let manifestChanged = false;
@@ -2741,16 +2752,7 @@ async function pullItems(){
 }
 
 async function syncItems(){
-  let remote = {version:1, entries:{}, cats:[], catsUpdatedAt:0};
-  let manifestSha;
-  const g = await fetch(ITEMS_API_BASE, {headers:githubHeaders(false)});
-  if(g.ok){
-    const gj = await g.json();
-    manifestSha = gj.sha;
-    remote = JSON.parse(decodeBase64Utf8(gj.content));
-  }else if(g.status !== 404){
-    throw new Error(`读取完整物品清单失败 HTTP ${g.status}`);
-  }
+  const { remote, manifestSha } = await fetchRemoteManifest(ITEMS_API_BASE, ITEMS_PATH);
   const entries = remote.entries && typeof remote.entries === 'object' ? remote.entries : {};
   const dirty = getItemDirtySet();
   const delSet = getDelSet();
