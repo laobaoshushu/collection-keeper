@@ -1,7 +1,27 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T00:59:17.859Z",
+  "updatedAt": "2026-12-18T02:23:54.246Z",
   "entries": {
+    "seed_411": {
+      "rating": 5,
+      "myNote": "改变生活的好东西，从此出门不再用带钥匙。实际上现在家里已经没什么值得偷的东西，大件的不值钱且不好搬，现金基本上没有，门锁就是一个象征性的防君子不防小人的物件，越简单越好。"
+    },
+    "seed_new_605": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_new_662": {
+      "rating": 5,
+      "myNote": "改变生活的好东西，震动解决了横刷竖刷的纠结，定时终结了草草了事的习惯。"
+    },
+    "seed_new_331": {
+      "rating": 3,
+      "myNote": "还不错，平替原厂刷头"
+    },
+    "seed_new_416": {
+      "rating": 4,
+      "myNote": ""
+    },
     "seed_new_407": {
       "rating": 4,
       "myNote": ""
@@ -74,6 +94,10 @@
       "rating": 3,
       "myNote": "应急物品"
     },
+    "seed_new_539": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
     "seed_new_542": {
       "rating": 3,
       "myNote": "应急物品"
@@ -122,10 +146,6 @@
       "rating": 1,
       "myNote": "正垃圾"
     },
-    "seed_new_462": {
-      "rating": 2,
-      "myNote": "文青品"
-    },
     "seed_new_461": {
       "rating": 2,
       "myNote": "文青品"
@@ -157,10 +177,6 @@
     "seed_new_424": {
       "rating": 3,
       "myNote": "我觉得还行"
-    },
-    "seed_new_416": {
-      "rating": 4,
-      "myNote": ""
     },
     "seed_new_415": {
       "rating": 2,
@@ -262,6 +278,10 @@
       "rating": 3,
       "myNote": ""
     },
+    "seed_new_345": {
+      "rating": 4,
+      "myNote": "在不同平台多次复购了"
+    },
     "seed_new_359": {
       "rating": 3,
       "myNote": ""
@@ -273,6 +293,10 @@
     "seed_new_373": {
       "rating": 5,
       "myNote": ""
+    },
+    "seed_new_462": {
+      "rating": 2,
+      "myNote": "文青品"
     },
     "seed_new_490": {
       "rating": 4,
@@ -337,10 +361,6 @@
     "seed_new_134": {
       "rating": 3,
       "myNote": ""
-    },
-    "seed_411": {
-      "rating": 4,
-      "myNote": "多次复购"
     },
     "seed_409": {
       "rating": 3,
@@ -445,10 +465,6 @@
     "seed_new_226": {
       "rating": 1,
       "myNote": "太薄，勒裆，稍微潮湿一点就粘在身上，不舒服。"
-    },
-    "seed_new_539": {
-      "rating": 3,
-      "myNote": "应急物品"
     },
     "seed_new_533": {
       "rating": 3,
@@ -562,17 +578,9 @@
       "rating": 3,
       "myNote": "用来盖戳还行"
     },
-    "seed_new_345": {
-      "rating": 4,
-      "myNote": "在不同平台多次复购了"
-    },
     "seed_new_338": {
       "rating": 4,
       "myNote": "果香浓郁，口感丰富"
-    },
-    "seed_new_331": {
-      "rating": 3,
-      "myNote": "还不错，平替原厂刷头"
     },
     "seed_new_299": {
       "rating": 3,
@@ -1171,9 +1179,6 @@
     "seed_419": {
       "deleted": true
     },
-    "seed_jd_008": {
-      "deleted": true
-    },
     "seed_jd_014": {
       "deleted": true
     },
@@ -1487,6 +1492,9 @@
       "deleted": true
     },
     "seed_292": {
+      "deleted": true
+    },
+    "seed_jd_008": {
       "deleted": true
     }
   }
