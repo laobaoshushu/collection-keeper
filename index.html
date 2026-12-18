@@ -3265,6 +3265,20 @@ $('sideClose').addEventListener('click', closeSidebar);
 $('sideBackdrop').addEventListener('click', closeSidebar);
 window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) closeSidebar(); });
 
+/* 图片加载失败自动重试一次：缓解 GitHub Pages 新图发布延迟、边缘节点 503 与瞬时网络抖动。
+   error 不冒泡，故在捕获阶段监听；data: 内联图不重试，同一张图只重试一次。 */
+const imgRetried = new WeakSet();
+document.addEventListener('error', (e)=>{
+  const t = e.target;
+  if(!(t instanceof HTMLImageElement)) return;
+  const src = t.getAttribute('src') || '';
+  if(!src || src.startsWith('data:') || imgRetried.has(t)) return;
+  imgRetried.add(t);
+  setTimeout(()=>{
+    if(t.isConnected) t.src = src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now();
+  }, 1200);
+}, true);
+
 (async function init(){
   await openDB();
   let existing = await dbAll();
