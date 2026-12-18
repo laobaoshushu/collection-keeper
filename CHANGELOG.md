@@ -305,6 +305,7 @@
 | 09:02:46 | 界面 | 左上角「好物」logo 与副标题整体可点击：点击返回首页，一键清除分类、品牌、星级、来源、状态与搜索词等全部筛选条件并回到页面顶部；移动端同时收起侧栏抽屉。 | [`eae18e3215`](https://github.com/laobaoshushu/collection-keeper/commit/eae18e3215) |
 | 10:02:01 | 界面 | 调整 logo 入口悬停效果：移除灰底背景与变色反馈，鼠标移过仅显示可点击手型指针，配色保持不变。 | [`2400fc6d31`](https://github.com/laobaoshushu/collection-keeper/commit/2400fc6d31) |
 | 10:04:56 | 维护 | 页面头加入禁止缓存标记（no-cache / no-store），避免浏览器加载旧版 HTML，导致样式改动不生效。 | [`578d51f72f`](https://github.com/laobaoshushu/collection-keeper/commit/578d51f72f) |
+| 10:17:41 | 功能 | 品牌标签升级为通用标签体系：① 详情弹窗新增「标签」编辑区，回车或中英文逗号 / 分号 / 顿号即可添加，已有标签以可删除小标签（✕）移除；② 批量管理新增「追加标签」，勾选后可给所选物品批量追加标签，保留原有标签、不覆盖；③ 侧边栏「品牌标签」改为「标签」，标签云聚合品牌与自定义标签，点击按标签筛选，卡片标签也可点击筛选；④ 标签纳入搜索范围。旧数据无标签时自动兼容为空。 | [`aea25761f2`](https://github.com/laobaoshushu/collection-keeper/commit/aea25761f2) |
 
 ## 后续维护约定
 
