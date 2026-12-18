@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T02:54:05.112Z",
+  "updatedAt": "2026-12-18T03:17:32.284Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -4030,18 +4030,22 @@
     },
     "seed_new_318": {
       "id": "seed_new_318",
-      "category": "家居生活",
       "name": "防口水防螨乳胶枕套30x40x50x55x60防头油泰国橡胶记忆枕芯枕头套",
       "brand": "",
+      "tags": [],
       "price": 15.01,
       "purchaseDate": "2026-01-19",
-      "rating": 0,
+      "expiryDate": "2027-01-19",
+      "status": "使用",
+      "category": "家居生活",
+      "source": "淘宝",
+      "rating": 3,
       "comment": "[T] 店铺：筱筱爱の家居生活馆；规格：35cmx60cm;浅灰【防水乳胶枕套】单只；订单号 5020475149854835906。",
+      "myNote": "还不错，简洁舒适好打理。",
       "imgProduct": "index_img/seed_new_318_b79ee13010a3.jpg",
-      "imgOrder": "",
       "imgCover": "index_img/seed_new_318_b79ee13010a3.jpg",
       "createdAt": "2026-01-19",
-      "updatedAt": 1796802876884
+      "updatedAt": 1797563688152
     },
     "seed_new_319": {
       "id": "seed_new_319",
@@ -8956,7 +8960,7 @@
       "name": "目超六类网线 ” 单屏项圆形 RJ45 、",
       "brand": "",
       "tags": [],
-      "price": 136.6,
+      "price": 19.9,
       "purchaseDate": "2026-12-16",
       "expiryDate": "2027-12-16",
       "status": "全新",
@@ -8968,14 +8972,14 @@
       "imgProduct": "index_img/it_mxse7fejyoxva_c782e8c13a01.jpg",
       "imgCover": "index_img/it_mxse7fejyoxva_c782e8c13a01.jpg",
       "createdAt": "2026-12-18",
-      "updatedAt": 1797562408901
+      "updatedAt": 1797563295874
     },
     "it_mxse6pzx73527": {
       "id": "it_mxse6pzx73527",
       "name": "加 “已选 : 热销爆款 ，5 层 1 刀架 +4 个刀头送收纳盒 , 1 件 》团回明日达 ”预计今天发货 ， 明天送达 ，",
       "brand": "",
       "tags": [],
-      "price": 62.86,
+      "price": 34.44,
       "purchaseDate": "2026-12-11",
       "expiryDate": "2027-12-11",
       "status": "全新",
@@ -8987,14 +8991,14 @@
       "imgProduct": "index_img/it_mxse6pzx73527_96acf9d83168.jpg",
       "imgCover": "index_img/it_mxse6pzx73527_96acf9d83168.jpg",
       "createdAt": "2026-12-18",
-      "updatedAt": 1797562406658
+      "updatedAt": 1797563375478
     },
     "it_mxse5x74t9xz9": {
       "id": "it_mxse5x74t9xz9",
       "name": "A4 皮革办公四和孔活页夹外壳活页本外壳可定制漏孔收纳资料夹批发首",
       "brand": "",
       "tags": [],
-      "price": 9,
+      "price": 14.8,
       "purchaseDate": "2026-12-04",
       "expiryDate": "2027-12-04",
       "status": "使用",
@@ -9006,7 +9010,7 @@
       "imgProduct": "index_img/it_mxse5x74t9xz9_07e1562d34d2.jpg",
       "imgCover": "index_img/it_mxse5x74t9xz9_07e1562d34d2.jpg",
       "createdAt": "2026-12-18",
-      "updatedAt": 1797562404177
+      "updatedAt": 1797563444715
     }
   }
 }
