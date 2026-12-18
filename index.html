@@ -2999,6 +2999,25 @@ async function pullRatings(){
   }catch(err){ /* 离线或拉取失败不影响本地浏览 */ }
 }
 
+// 评级增量合并：以远端为底，只覆盖本机有值且有差异的条目；本机未评的条目不覆盖、不删除远端评级；墓碑置 deleted。
+function mergeRatingsEntries(remoteEntries, items, delSet){
+  const entries = JSON.parse(JSON.stringify(remoteEntries || {}));
+  let changed = false;
+  for(const it of items){
+    const id = String(it.id);
+    const rating = Number(it.rating) || 0;
+    const myNote = (it.myNote || '').trim();
+    if(!(rating > 0 || myNote)) continue;
+    const next = { rating, myNote };
+    if(JSON.stringify(entries[id] || {}) !== JSON.stringify(next)){ entries[id] = next; changed = true; }
+  }
+  for(const id of delSet){
+    const next = { deleted: true };
+    if(JSON.stringify(entries[id] || {}) !== JSON.stringify(next)){ entries[id] = next; changed = true; }
+  }
+  return { entries, changed };
+}
+
 // 完整同步：图片文件 → 全部物品与分类 → 旧版评级兼容数据。
 let syncDoneTimer = null;
 async function pushRatings(){
@@ -3024,31 +3043,29 @@ async function pushRatings(){
   }catch(err){
     return fail('完整同步失败：' + (err.message || '网络异常'));
   }
-  const entries = {};
-  for(const it of items){
-    const rating = Number(it.rating) || 0;
-    const myNote = (it.myNote || '').trim();
-    if(rating > 0 || myNote) entries[it.id] = { rating, myNote };
-  }
-  // 被删除的条目以墓碑形式上传，其他设备拉到后可同步移除
-  for(const id of getDelSet()){ entries[id] = { deleted: true }; }
-  const body = { version:1, updatedAt:new Date().toISOString(), entries };
-  const content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2))));
-  let sha;
+  // 评级增量：以远端 ratings 为底，只合并本机有值且与远端不同的条目；本机未评的条目不覆盖、也不删除其他设备已存的评级。
+  let remoteEntries = {};
+  let ratingsSha = null;
   try{
-    const g = await fetch(API_BASE, { headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json' }});
-    if(g.ok){ const gj = await g.json(); sha = gj.sha; }
+    const rm = await fetchRemoteManifest(API_BASE, RATINGS_PATH);
+    ratingsSha = rm.manifestSha;
+    remoteEntries = (rm.remote.entries && typeof rm.remote.entries === 'object') ? rm.remote.entries : {};
   }catch(e){}
-  const payload = { message:'sync: 评级与评语更新', content, ...(sha ? { sha } : {}) };
-  let r;
-  try{
-    r = await fetch(API_BASE, {
-      method:'PUT',
-      headers:{ Authorization:`Bearer ${getToken()}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' },
-      body: JSON.stringify(payload)
-    });
-  }catch(e){ return fail('同步失败：网络异常'); }
-  if(!r.ok){ return fail(authErr(r.status) || ('同步失败 HTTP '+r.status)); }
+  const { entries, changed: ratingChanged } = mergeRatingsEntries(remoteEntries, items, getDelSet());
+  if(ratingChanged){
+    const body = { version:1, updatedAt:new Date().toISOString(), entries };
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2))));
+    const payload = { message:'sync: 评级与评语增量更新', content, ...(ratingsSha ? { sha: ratingsSha } : {}) };
+    let r;
+    try{
+      r = await fetch(API_BASE, {
+        method:'PUT',
+        headers: githubHeaders(true),
+        body: JSON.stringify(payload)
+      });
+    }catch(e){ return fail('同步失败：网络异常'); }
+    if(!r.ok){ return fail(authErr(r.status) || ('同步失败 HTTP '+r.status)); }
+  }
   btn.classList.remove('syncing');
   btn.classList.add('done');
   btn.title = '已同步';
