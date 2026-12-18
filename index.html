@@ -51,7 +51,8 @@
   .cat-item:hover .cat-del{opacity:1}
   .cat-del:hover{background:#fdecec;color:var(--danger)}
 
-  #catList{margin-top:22px}
+  #catList{margin-top:10px}
+  .cat-title{margin-top:22px}
   .cat-add{display:flex;gap:6px;margin-top:10px;padding:0 4px}
   .cat-add input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 9px;outline:none;min-width:0}
   .cat-add input:focus{border-color:var(--brand)}
@@ -71,6 +72,11 @@
   .brand-tag .bc{font-size:11px;color:var(--ink-3);margin-left:4px}
   .brand-tag.active .bc{color:var(--brand)}
   .brand-tag .bl{display:inline-block;max-width:128px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+  /* 自定义（非品牌）标签：蓝框置顶，与品牌灰标签区分 */
+  .brand-tag.custom-tag{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+  .brand-tag.custom-tag:hover{border-color:var(--brand);color:var(--brand)}
+  .brand-tag.custom-tag.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .brand-tag.custom-tag.active .bc{color:rgba(255,255,255,.85)}
 
   .side-tools{margin-top:24px;padding:0 4px;display:flex;flex-direction:column;gap:8px}
   .side-tools button{text-align:left;font-size:13px;color:var(--ink-2);padding:8px 10px;border-radius:8px}
@@ -357,10 +363,13 @@
       <div class="cloud-title"><span>星级评级</span></div>
       <div id="ratingList"></div>
     </div>
-    <div id="catList"></div>
-    <div class="cat-add">
-      <input id="newCat" placeholder="新分类名称" maxlength="12">
-      <button id="addCatBtn" title="添加分类">+</button>
+    <div class="cloud-title cat-title"><span>分类</span><span class="cloud-actions"><button id="catToggle" aria-label="折叠分类" aria-expanded="true" title="折叠分类">⌄</button></span></div>
+    <div id="catWrap">
+      <div id="catList"></div>
+      <div class="cat-add">
+        <input id="newCat" placeholder="新分类名称" maxlength="12">
+        <button id="addCatBtn" title="添加分类">+</button>
+      </div>
     </div>
     <div class="brand-cloud">
       <div class="cloud-title"><span>标签</span><span class="cloud-actions"><button id="resetBrand" hidden>清除筛选</button><button id="brandToggle" aria-label="展开标签" aria-expanded="false" title="展开标签">⌄</button></span></div>
@@ -1611,12 +1620,16 @@ function renderTags(){
   const base = items.filter(i=> activeCat === '全部' || i.category === activeCat);
   const counts = {};
   base.forEach(i=>{ itemAllTags(i).forEach(k=>{ counts[k] = (counts[k] || 0) + 1; }); });
+  const brandSet = new Set(base.map(i=> normTag(i.brand).toLowerCase()).filter(Boolean));
   const entries = Object.entries(counts).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0], 'zh'));
-  wrap.innerHTML = entries.map(([k,n])=>{
+  const custom = [], brands = [];
+  entries.forEach(([k,n])=>{ (brandSet.has(k.toLowerCase()) ? brands : custom).push([k,n]); });
+  const btn = ([k,n], extra)=>{
     const size = n >= 10 ? 14 : n >= 5 ? 13 : 12;
-    return `<button class="brand-tag ${k===activeTag?'active':''}" data-tag="${esc(k)}" style="font-size:${size}px">
+    return `<button class="brand-tag ${extra} ${k===activeTag?'active':''}" data-tag="${esc(k)}" style="font-size:${size}px">
       <span class="bl">${esc(k)}</span><span class="bc">${n}</span></button>`;
-  }).join('');
+  };
+  wrap.innerHTML = custom.map(e=> btn(e, 'custom-tag')).join('') + brands.map(e=> btn(e, '')).join('');
   wrap.querySelectorAll('.brand-tag').forEach(el=>{
     el.addEventListener('click', ()=>{
       activeTag = el.dataset.tag === activeTag ? '' : el.dataset.tag;
@@ -3340,6 +3353,14 @@ $('brandToggle').addEventListener('click', ()=>{
   $('brandToggle').setAttribute('aria-expanded', String(collapsed));
   $('brandToggle').setAttribute('aria-label', collapsed ? '折叠标签' : '展开标签');
   $('brandToggle').title = collapsed ? '折叠标签' : '展开标签';
+});
+$('catToggle').addEventListener('click', ()=>{
+  const collapsed = $('catWrap').hidden;
+  $('catWrap').hidden = !collapsed;
+  $('catToggle').textContent = collapsed ? '⌄' : '⌃';
+  $('catToggle').setAttribute('aria-expanded', String(collapsed));
+  $('catToggle').setAttribute('aria-label', collapsed ? '折叠分类' : '展开分类');
+  $('catToggle').title = collapsed ? '折叠分类' : '展开分类';
 });
 
 /* 回到顶端浮动按钮 */
