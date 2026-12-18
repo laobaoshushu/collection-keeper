@@ -314,6 +314,7 @@
 | 11:40:00 | 优化 | 同步由全量覆盖改为轻量增量：① 评级（`ratings.json`）先拉远端为底深拷贝，只把本机有评分 / 评语且与远端不同的条目合并覆盖；本机未评的条目不覆盖、也不删除其他设备已存评级；墓碑置 `deleted`；无差异则跳过整文件写入（抽出纯函数 `mergeRatingsEntries` 便于单测）。② 物品清单保持「远端为底 + 时间戳 / 墓碑合并 + JSON 比对，无变化不 PUT」；图片文件维持逐条脏集合增量上传。受 GitHub Contents API 单文件限制，读取仍需全量拉取，增量体现在写入侧。 | [`6fd1d822ed`](https://github.com/laobaoshushu/collection-keeper/commit/6fd1d822ed) |
 | 11:48:00 | 文档 | README 同步说明改为增量语义并补 2026-12-18 迭代记录；DESIGN §10.3 推送步骤、§10.1 ratings 数据契约与「读取全量、写入增量」约束同步对齐。 | [`315753bada`](https://github.com/laobaoshushu/collection-keeper/commit/315753bada) · [`6c5f8b7c49`](https://github.com/laobaoshushu/collection-keeper/commit/6c5f8b7c49) |
 | 12:05:00 | 修复 | 手机端批量管理选择框点选无效：探针发现真实触摸只触发 `mousedown/mouseup`、合成 `click` 丢失——根因是拉框 `mouseup` 末尾无条件 `render()` 重建卡片 DOM，销毁了即将接收 click 的元素。改为：① 拉框元素延迟到第一次 `mousemove` 再创建，单击时 `mousedown` 不改动 DOM；② `mouseup` 仅在发生拖拽位移（拉框）时才框选并重渲染，单纯单击不重渲染。点选 / 再点取消、桌面拉框多选回归验证通过。 | [`a55eae82f8`](https://github.com/laobaoshushu/collection-keeper/commit/a55eae82f8) |
+| 12:12:00 | 样式 | 减弱批量管理点选抖动：批量模式下禁用卡片 hover 的 `translateY(-3px)` 上浮位移，避免选中 / 取消时上浮回弹造成抖动，仅保留描边与阴影反馈；普通浏览的 hover 上浮保持不变。 | [`67ac83c5d9`](https://github.com/laobaoshushu/collection-keeper/commit/67ac83c5d9) |
 
 ## 后续维护约定
 
