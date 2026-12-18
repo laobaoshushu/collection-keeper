@@ -274,12 +274,15 @@
   #mask.readonly input,#mask.readonly textarea{color:var(--ink);background:#fafbfc;cursor:default}
   #mask.readonly select{color:var(--ink);background:#fafbfc;opacity:1;cursor:default}
   #fRate.readonly{cursor:default}
-  .img-slot{border:1.5px dashed var(--line);border-radius:14px;padding:12px;text-align:center;transition:border-color .15s}
+  .img-slot{border:1.5px dashed var(--line);border-radius:14px;padding:12px;text-align:center;transition:border-color .15s;-webkit-user-select:none;user-select:none;touch-action:manipulation}
   .img-slot.has{border-style:solid;border-color:var(--line)}
   .img-slot label{font-size:13px;color:var(--ink-2);font-weight:500;display:block;margin-bottom:8px}
   .img-slot .preview{height:150px;border-radius:10px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
   .img-slot .preview img{width:100%;height:100%;object-fit:contain}
   .img-slot .preview .ph{font-size:12px;color:var(--ink-3)}
+  .order-thumbs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:8px}
+  .order-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .order-thumbs .ot-label{width:100%;font-size:11px;color:var(--ink-3)}
   .img-slot input[type=file]{display:none}
   .img-slot .pick{display:inline-block;font-size:12px;font-family:inherit;color:var(--brand);background:var(--brand-soft);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
   .paste-hint{font-size:11px;color:var(--ink-3);margin-top:6px}
@@ -514,20 +517,13 @@
 
       <div class="img-row" id="uploadRow" hidden style="margin-top:16px">
         <div class="img-slot" id="slotProduct">
-          <label>更换商品图</label>
-          <div class="preview" id="previewProduct"><span class="ph">上传商品页图片</span></div>
-          <button type="button" class="pick" id="pickProduct" title="优先读取剪贴板图片；也可在修改页直接粘贴图片">选择图片</button>
-          <input type="file" id="fileProduct" accept="image/*">
-          <div class="paste-hint">支持截图后直接粘贴图片</div>
+          <label>商品图 / 订单截图（可多选）</label>
+          <div class="preview" id="previewProduct"><span class="ph">上传商品主图；订单截图用于识别信息</span></div>
+          <div class="order-thumbs" id="orderThumbs" hidden></div>
+          <button type="button" class="pick" id="pickImages">选择图片 / 截图（可多选）</button>
+          <input type="file" id="fileImages" multiple accept="image/*">
+          <div class="paste-hint">一次可选多张：主图作封面，订单截图自动识别金额、日期等；也可直接粘贴截图。</div>
           <div class="img-status" id="statusProduct"></div>
-        </div>
-        <div class="img-slot" id="slotOrder">
-          <label>订单截图（只用来识别，不当封面）</label>
-          <div class="preview" id="previewOrder"><span class="ph">粘贴淘宝 / 京东订单页截图</span></div>
-          <button type="button" class="pick" id="pickOrder" title="识别下单信息：标题、价格、日期、店铺、订单号">选择订单截图</button>
-          <input type="file" id="fileOrder" accept="image/*">
-          <div class="paste-hint">点这块区域后 Ctrl+V 粘贴；识别完请核对字段</div>
-          <div class="img-status" id="statusOrder"></div>
         </div>
       </div>
     </div>
@@ -987,7 +983,6 @@ function dateFromText(text){
 }
 
 /* ---------- 订单截图识别：预处理 + 字段解析 ---------- */
-let orderPasteMode = false;
 
 // 订单截图多为长截图 + 小字，先放大并提对比度，再交给 OCR
 async function prepForOcr(dataUrl){
@@ -1258,7 +1253,7 @@ async function runOcrProductShot(dataUrl){
 }
 
 async function runOcrOrder(dataUrl){
-  const st = $('statusOrder');
+  const st = $('statusProduct');
   st.className = 'img-status doing';
   st.textContent = '识别中…';
   ocrRunning++;
@@ -1322,29 +1317,75 @@ async function runOcrOrder(dataUrl){
   }
 }
 
-async function handleOrderFile(file){
-  if(!file) return;
-  // 订单截图保留原始分辨率，避免压缩把字压糊；只用于识别，不写入数据
-  const dataUrl = await new Promise((res,rej)=>{
-    const r = new FileReader();
-    r.onload = ()=> res(r.result);
-    r.onerror = rej;
-    r.readAsDataURL(file);
-  }).catch(()=> null);
-  if(!dataUrl){ toast('图片读取失败'); return; }
-  $('previewOrder').innerHTML = `<img src="${dataUrl}" alt="订单截图">`;
-  await runOcrOrder(dataUrl);
+function readFileDataUrl(file){
+  return new Promise(res=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>res(null); r.readAsDataURL(file); });
 }
 
-$('slotOrder').addEventListener('pointerdown', ()=>{ orderPasteMode = true; });
-$('slotOrder').addEventListener('click', ()=>{ orderPasteMode = true; });
-$('slotProduct').addEventListener('pointerdown', ()=>{ orderPasteMode = false; });
-$('pickOrder').addEventListener('click', ()=>{
-  orderPasteMode = true;
-  $('fileOrder').value = '';
-  $('fileOrder').click();
+function addOrderThumb(dataUrl){
+  const box = $('orderThumbs');
+  if(!box) return;
+  box.hidden = false;
+  if(!box.querySelector('.ot-label')) box.insertAdjacentHTML('beforeend', '<div class="ot-label">订单截图（仅用于识别）</div>');
+  const img = document.createElement('img');
+  img.src = dataUrl; img.alt = '订单截图';
+  box.appendChild(img);
+}
+
+async function handleOrderFile(file, dataUrl){
+  if(!file) return;
+  // 订单截图保留原始分辨率，避免压缩把字压糊；只用于识别，不写入数据
+  const url = dataUrl || await readFileDataUrl(file);
+  if(!url){ toast('图片读取失败'); return; }
+  addOrderThumb(url);
+  await runOcrOrder(url);
+}
+
+/* 按 OCR 文本判断是订单页还是商品页 */
+function classifyShot(text){
+  const t = String(text || '');
+  if(!t) return '';
+  const orderNo = /订单(?:号|编号)\s*[：:]?\s*[A-Za-z0-9]{12,24}/.test(t) || /\b[0-9]{18,20}\b/.test(t);
+  const orderWords = (t.match(/订单号|订单编号|实付|合计|总计|运费|优惠|红包|待收货|待发货|已收货|交易成功|确认收货|退款|售后|查看物流|收货地址|单价|数量|已签收/g) || []).length;
+  if(orderNo || orderWords >= 2) return 'order';
+  return 'product';
+}
+
+/* 单张图片：先离线 OCR 判类，再分流到商品图 / 订单截图识别 */
+async function routeImage(file){
+  if(!file) return;
+  const dataUrl = await readFileDataUrl(file);
+  if(!dataUrl){ toast('图片读取失败'); return; }
+  let text = '';
+  try{
+    if(typeof Tesseract !== 'undefined'){
+      const pre = await prepForOcr(dataUrl);
+      const ocrP = recognizeImage(pre);
+      const timeout = new Promise((_,rej)=> setTimeout(()=> rej(new Error('ocr timeout')), 5000));
+      text = await Promise.race([ocrP, timeout]);
+    }
+  }catch(e){ text = ''; }
+  let kind = classifyShot(text);
+  if(!kind) kind = form.imgProduct ? 'order' : 'product';
+  if(kind === 'order'){
+    await handleOrderFile(file, dataUrl);
+  }else{
+    // 已有封面时，多余的商品图不再覆盖封面
+    if(!form.imgProduct) await handleFile(file);
+  }
+}
+
+async function handleFiles(files){
+  const arr = [...(files || [])].filter(f=> f && f.type && f.type.startsWith('image/'));
+  if(!arr.length) return;
+  for(const f of arr){ await routeImage(f); }
+}
+
+$('pickImages').addEventListener('click', ()=>{
+  $('fileImages').value = '';
+  $('fileImages').click();
 });
-$('fileOrder').addEventListener('change', e=> handleOrderFile(e.target.files[0]));
+$('fileImages').addEventListener('change', e=> handleFiles(e.target.files));
+$('slotProduct').addEventListener('contextmenu', e=> e.preventDefault());
 
 /* ============================================================
  * 渲染
@@ -1981,13 +2022,11 @@ function resetForm(){
   $('fDate').value = ''; $('fExpiry').value = ''; $('fStatus').value = '全新';
   $('fSource').value = '其他';
   $('fComment').value = '';
-  $('previewProduct').innerHTML = '<span class="ph">上传商品页图片</span>';
+  $('previewProduct').innerHTML = '<span class="ph">上传商品主图；订单截图用于识别信息</span>';
   $('statusProduct').textContent = '';
   $('statusProduct').className = 'img-status';
-  $('previewOrder').innerHTML = '<span class="ph">粘贴淘宝 / 京东订单页截图</span>';
-  $('statusOrder').textContent = '';
-  $('statusOrder').className = 'img-status';
-  orderPasteMode = false;
+  $('orderThumbs').hidden = true;
+  $('orderThumbs').innerHTML = '';
   $('ocrBanner').hidden = true;
   setHero('');
   renderRate(); fillCategorySelect();
@@ -2173,41 +2212,8 @@ async function handleFile(file){
   await runOcr(dataUrl);
 }
 
-async function readClipboardImage(){
-  if(!window.isSecureContext || !navigator.clipboard || !navigator.clipboard.read) return null;
-  const entries = await navigator.clipboard.read();
-  for(const entry of entries){
-    const type = (entry.types || []).find(t=> t.startsWith('image/'));
-    if(!type) continue;
-    const blob = await entry.getType(type);
-    const ext = (type.split('/')[1] || 'png').replace(/[^a-z0-9]/gi, '') || 'png';
-    return new File([blob], `clipboard-${Date.now()}.${ext}`, {type});
-  }
-  return null;
-}
 
-async function chooseProductImage(){
-  const statusEl = $('statusProduct');
-  statusEl.className = 'img-status doing';
-  statusEl.textContent = '正在读取剪贴板…';
-  try{
-    const file = await readClipboardImage();
-    if(file){
-      toast('已读取剪贴板图片');
-      await handleFile(file);
-      return;
-    }
-  }catch(err){
-    // 浏览器未授权或不支持读取剪贴板时，回退到本地文件选择。
-  }
-  statusEl.className = 'img-status';
-  statusEl.textContent = '剪贴板暂无图片，请直接粘贴或选择本地文件';
-  $('fileProduct').value = '';
-  $('fileProduct').click();
-}
 
-$('pickProduct').addEventListener('click', chooseProductImage);
-$('fileProduct').addEventListener('change', e=> handleFile(e.target.files[0]));
 $('fComment').addEventListener('input', ()=>{ $('fComment').dataset.auto = ''; });
 $('fCategory').addEventListener('change', ()=>{ $('fCategory').dataset.touched = '1'; });
 
@@ -2219,14 +2225,8 @@ document.addEventListener('paste', e=>{
   const file = item ? item.getAsFile() : [...(clipboard.files || [])].find(f=> f.type.startsWith('image/'));
   if(!file) return;
   e.preventDefault();
-  if(orderPasteMode){
-    orderPasteMode = false;
-    toast('已粘贴订单截图，正在识别');
-    handleOrderFile(file);
-  }else{
-    toast('已粘贴剪贴板图片');
-    handleFile(file);
-  }
+  toast('已粘贴图片，正在识别');
+  routeImage(file);
 });
 
 /* ===== 添加收藏：识别剪贴板中的淘宝 / 天猫 / 京东商品链接 ===== */
