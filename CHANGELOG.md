@@ -299,6 +299,8 @@
 
 | 00:31:52 | 修复 | 物品清单超过 1MB 后，GitHub Contents API 不再内联返回 content（encoding 为 none、content 为空），页面直接解析空内容报「Unexpected end of JSON input」导致同步失败。新增统一读取：contents API 取不到 content 时回退 raw 站点拉取物品 / 图片清单，同时保留 sha 供后续写入。 | [`41275e39c3`](https://github.com/laobaoshushu/collection-keeper/commit/41275e39c3) |
 
+| 08:46:32 | 界面 | 物品编辑弹窗调整排版：商品图与订单截图上传区从大图预览下方移到表单字段（名称、品牌、价格、日期、状态、分类、来源、评级、评语）之后，置于弹窗最下端；各上传控件与事件绑定不变。 | [`dab9e6a2d9`](https://github.com/laobaoshushu/collection-keeper/commit/dab9e6a2d9) |
+
 ## 后续维护约定
 
 后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
