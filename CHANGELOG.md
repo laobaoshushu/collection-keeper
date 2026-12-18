@@ -320,7 +320,7 @@
 | 12:52:00 | 性能 | 彻底取消批量模式动画：① 进入 / 退出批量不再全量 `render()` 重建网格，抽出 `renderStatLine()` 只刷新顶部统计行，配合 `refreshSelectionUI()` 局部同步卡片勾选样式，网格卡片 DOM 保持不变；② 批量模式下卡片及其操作按钮 `transition` 全部禁用，`transform` 置 none，不做位移 / 阴影闪动；拉框、点选、全选、清空回归通过。 | [`0336b2075d`](https://github.com/laobaoshushu/collection-keeper/commit/0336b2075d) |
 
 | 13:10:00 | 功能 | 搜索框优化：① 标签作为独立匹配维度，名称 / 品牌 / 标签 / 评论 / 备注任一命中即出结果；② 输入英文字母时，按名称、品牌的全拼子串与首字母缩写匹配中文物品（内联 1534 个当前用字的精简拼音字典，`WeakMap` 缓存拆分结果，未覆盖汉字回退原文包含匹配，不影响中文检索）。桌面回归：中文原名、品牌英文型号、全拼、首字母缩写、标签词命中正确，噪声词 0 结果，610 条中文名首两字 0 漏搜。 | [`e6c710b8a1`](https://github.com/laobaoshushu/collection-keeper/commit/e6c710b8a1) |
-| 13:12:00 | 文档 | README 与使用手册搜索小节补充拼音全拼 / 首字母缩写匹配说明。 | [`8d3a50354c`](https://github.com/laobaoshushu/collection-keeper/commit/8d3a50354c) · [`a551efcae2`](https://github.com/laobaoshushu/collection-keeper/commit/a551efcae2) |
+| 13:12:00 | 文档 | README、使用手册搜索小节与设计文档补充标签维度、拼音全拼 / 首字母缩写匹配说明。 | [`8d3a50354c`](https://github.com/laobaoshushu/collection-keeper/commit/8d3a50354c) · [`a551efcae2`](https://github.com/laobaoshushu/collection-keeper/commit/a551efcae2) · [`cd5bfaf71a`](https://github.com/laobaoshushu/collection-keeper/commit/cd5bfaf71a) |
 
 ## 后续维护约定
 
