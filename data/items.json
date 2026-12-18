@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T03:17:32.284Z",
+  "updatedAt": "2026-12-18T03:30:16.010Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -1870,7 +1870,10 @@
       "imgProduct": "index_img/jd_100068660927_bd749de6c618.jpg",
       "imgCover": "index_img/jd_100068660927_bd749de6c618.jpg",
       "createdAt": "2026-04-10",
-      "updatedAt": 1796810018425
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_jd_012": {
       "id": "seed_jd_012",
@@ -2603,7 +2606,10 @@
       "imgOrder": null,
       "imgCover": "index_img/jd_100090918509_1cff952e1214.jpg",
       "createdAt": "2026-01-26",
-      "updatedAt": 1796804824545
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_jd_056": {
       "id": "seed_jd_056",
@@ -2780,7 +2786,10 @@
       "imgProduct": "index_img/seed_new_022_8484d6bc8c25.jpg",
       "imgCover": "index_img/seed_new_022_8484d6bc8c25.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": 1796800500746
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_023": {
       "id": "seed_new_023",
@@ -2848,7 +2857,10 @@
       "imgProduct": "index_img/seed_new_021_8484d6bc8c25.jpg",
       "imgCover": "index_img/seed_new_021_8484d6bc8c25.jpg",
       "createdAt": "2026-10-20",
-      "updatedAt": 1796800151289
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_029": {
       "id": "seed_new_029",
@@ -3321,7 +3333,10 @@
       "imgProduct": "index_img/seed_new_164_729a05552505.jpg",
       "imgCover": "index_img/seed_new_164_729a05552505.jpg",
       "createdAt": "2026-05-27",
-      "updatedAt": 1796801760302
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_192": {
       "id": "seed_new_192",
@@ -3864,7 +3879,10 @@
       "imgOrder": "",
       "imgCover": "index_img/seed_new_307_1d49eb824097.jpg",
       "createdAt": "2026-03-03",
-      "updatedAt": 1796802876884
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_308": {
       "id": "seed_new_308",
@@ -4212,7 +4230,10 @@
       "imgProduct": "index_img/seed_new_338_0c8200e25d15.jpg",
       "imgCover": "index_img/seed_new_338_0c8200e25d15.jpg",
       "createdAt": "2025-11-07",
-      "updatedAt": 1796825076556
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_339": {
       "id": "seed_new_339",
@@ -6496,7 +6517,10 @@
       "imgProduct": "index_img/seed_new_526_dab605676ba2.jpg",
       "imgCover": "index_img/seed_new_526_cover_8d7d6acd9061.jpg",
       "createdAt": "2025-07-16",
-      "updatedAt": 1797341180077
+      "updatedAt": 1797564596120,
+      "tags": [
+        "咖啡豆"
+      ]
     },
     "seed_new_602": {
       "id": "seed_new_602",
