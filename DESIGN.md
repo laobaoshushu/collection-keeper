@@ -146,7 +146,7 @@ collection-keeper/
 
 **`data/images.json`**：物品图片路径关联，`entries[id] = { imgProduct, imgCover, updatedAt(ISO) }`。
 
-**`data/ratings.json`**：旧版兼容层，`entries[id] = { rating, myNote }`。已有完整物品记录的 ID 以 `items.json` 为准；`pullRatings` 只补齐不在完整清单里的历史条目。
+**`data/ratings.json`**：评级兼容层，`entries[id] = { rating, myNote }`。已有完整物品记录的 ID 以 `items.json` 为准；`pullRatings` 只补齐不在完整清单里的历史条目；推送时以云端为底增量合并，本机未评的条目不覆盖、不删除云端其他设备数据。
 
 **`data/orders.json`**：订单跟踪页数据，`{ version, updatedAt, orders: [...] }`。订单条目字段：`id`、`platform`（淘宝/京东/拼多多/抖音/其他）、`status`（待发货/运输中/派送中/已签收/异常）、`itemName`、`spec`、`orderNo`、`expressCompany`、`expressNo`、`address`、`contact`、`phone`、`eta`、`pickup`、`updatedAt`。
 
@@ -298,11 +298,13 @@ collection-keeper/
 `pushCloud` 固定顺序：
 
 1. `queueDataImagesForSync()`：把仍为 `data:image/` 内联图的条目排入图片待同步集合。
-2. `syncImages()`：先传图片文件到 `index_img/`，把条目内联图换成仓库路径，再整体写回 `images.json` 清单。
-3. `syncItems()`：合并本机与云端完整物品清单、分类、墓碑，写回 `items.json`。
-4. `pushRatings()`：把当前评级 / 评语与墓碑写到旧版兼容 `ratings.json`。
+2. `syncImages()`：只传本次改动（dirty 集合）的图片文件到 `index_img/`，把条目内联图换成仓库路径，再整体写回 `images.json` 清单。
+3. `syncItems()`：以云端清单为底合并本机条目、分类、墓碑，按时间戳 / 墓碑判冲突；JSON 比对无差异则跳过 `items.json` 写入，不做整文件覆盖。
+4. `pushRatings()`：以云端 `ratings.json` 为底深拷贝，只把本机有评分 / 评语且与云端不同的条目合并覆盖；本机未评的条目不覆盖、不删除其他设备数据；墓碑置 `deleted`；无差异跳过 `ratings.json` 写入（合并规则见纯函数 `mergeRatingsEntries`）。
 
 ### 10.4 冲突合并规则
+
+- **增量写入约束**：GitHub Contents API 单文件只支持整文件读取 / 覆盖，无法片段更新；读取仍需全量拉取，增量体现在写入侧——无改动 / 无差异不发起整文件 PUT。
 
 - **时间戳优先**：比较双方 `updatedAt`（毫秒），新的覆盖旧的；`itemTime` 兼容数字、数字字符串、ISO 日期。
 - **本机未推送修改保护**：`ck_items_dirty` / `ck_image_dirty` 内的条目，云端旧清单不得覆盖。
