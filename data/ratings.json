@@ -1,7 +1,23 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T02:48:46.634Z",
+  "updatedAt": "2026-12-18T02:53:37.606Z",
   "entries": {
+    "it_mxse7xj1qp662": {
+      "rating": 0,
+      "myNote": "[JD] 店铺：四国八千行京东自营旗舰店；订单号 3714433001675270。"
+    },
+    "it_mxse7fejyoxva": {
+      "rating": 0,
+      "myNote": "[JD] 店铺：进店；订单号 3714433019562198。"
+    },
+    "it_mxse6pzx73527": {
+      "rating": 0,
+      "myNote": "[JD] 订单号 3709433009829517。"
+    },
+    "it_mxse5x74t9xz9": {
+      "rating": 3,
+      "myNote": "[T] 订单号 5127906672241015914。"
+    },
     "seed_411": {
       "rating": 5,
       "myNote": "改变生活的好东西，从此出门不再用带钥匙。实际上现在家里已经没什么值得偷的东西，大件的不值钱且不好搬，现金基本上没有，门锁就是一个象征性的防君子不防小人的物件，越简单越好。"
@@ -26,6 +42,22 @@
       "rating": 4,
       "myNote": ""
     },
+    "seed_new_490": {
+      "rating": 4,
+      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
+    },
+    "seed_new_130": {
+      "rating": 4,
+      "myNote": "很实用的本子，纸张舒适，设计实用。"
+    },
+    "seed_362": {
+      "rating": 2,
+      "myNote": "太大了，不实用"
+    },
+    "seed_new_043": {
+      "rating": 4,
+      "myNote": "真心好穿，就是小贵"
+    },
     "seed_new_357": {
       "rating": 4,
       "myNote": "除了贵，没啥不好"
@@ -42,9 +74,129 @@
       "rating": 4,
       "myNote": ""
     },
+    "seed_jd_062": {
+      "rating": 5,
+      "myNote": ""
+    },
+    "seed_jd_064": {
+      "rating": 5,
+      "myNote": ""
+    },
     "seed_new_638": {
       "rating": 5,
       "myNote": "反复复购，经济实惠"
+    },
+    "seed_jd_034": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_jd_035": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_393": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_395": {
+      "rating": 4,
+      "myNote": "品质不错"
+    },
+    "seed_227": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_243": {
+      "rating": 3,
+      "myNote": "很实用的小夜灯。"
+    },
+    "seed_new_225": {
+      "rating": 2,
+      "myNote": "平替"
+    },
+    "seed_304": {
+      "rating": 4,
+      "myNote": "很适合做明信片，我很喜欢。"
+    },
+    "seed_new_016": {
+      "rating": 4,
+      "myNote": "很适合做明信片的纸。"
+    },
+    "seed_new_134": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_409": {
+      "rating": 3,
+      "myNote": "高颜值，实用"
+    },
+    "seed_383": {
+      "rating": 4,
+      "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
+    },
+    "seed_375": {
+      "rating": 3,
+      "myNote": "好东西，皮实耐用充电快。"
+    },
+    "seed_364": {
+      "rating": 2,
+      "myNote": "太大了，不实用。"
+    },
+    "seed_347": {
+      "rating": 3,
+      "myNote": "物美价廉，平时换洗的衣服收回来挂上就行了，省心省事。"
+    },
+    "seed_341": {
+      "rating": 4,
+      "myNote": "小巧，承托感强，办公室午休很好用。"
+    },
+    "seed_339": {
+      "rating": 4,
+      "myNote": "颜值和实力并存"
+    },
+    "seed_323": {
+      "rating": 3,
+      "myNote": "不错，物有所值。"
+    },
+    "seed_315": {
+      "rating": 3,
+      "myNote": "保湿能力还不错，就是塑料感太强"
+    },
+    "seed_312": {
+      "rating": 1,
+      "myNote": "折痕没办法压平，纸张铺上去不平，没啥用"
+    },
+    "seed_308": {
+      "rating": 2,
+      "myNote": "太大了，不太实用"
+    },
+    "seed_274": {
+      "rating": 2,
+      "myNote": "外观设计比较粗糙，刷头也比较硬。"
+    },
+    "seed_258": {
+      "rating": 1,
+      "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
+    },
+    "seed_250": {
+      "rating": 3,
+      "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
+    },
+    "seed_223": {
+      "rating": 4,
+      "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
+    },
+    "seed_215": {
+      "rating": 2,
+      "myNote": "看起来很专业，容量太小。"
+    },
+    "seed_213": {
+      "rating": 2,
+      "myNote": "没啥用，也太粗糙了"
+    },
+    "seed_203": {
+      "rating": 3,
+      "myNote": "用起来还可以"
     },
     "seed_new_660": {
       "rating": 5,
@@ -70,6 +222,14 @@
       "rating": 4,
       "myNote": "便宜买的，缓解了我google账户存储差不多满了的焦虑。"
     },
+    "seed_new_522": {
+      "rating": 5,
+      "myNote": "原来是四星的，最近终于终于开通了网页版本，可以给到五星。\n用来管理自己的物品非常实用。"
+    },
+    "seed_new_520": {
+      "rating": 4,
+      "myNote": "音乐库全还是QQ，这个真没办法，就是变着法子想收更多的钱，吃相很难看。"
+    },
     "seed_new_654": {
       "rating": 5,
       "myNote": "非常惊艳，对PDF的浏览、编辑能力超强，不知道为什么搜狗一直把他捆绑在输入法下面。"
@@ -81,6 +241,30 @@
     "seed_new_653": {
       "rating": 4,
       "myNote": "相当好的修图软件"
+    },
+    "seed_new_517": {
+      "rating": 3,
+      "myNote": "鸡肋这个词特别适合百度网盘，你说的他没用嘛，时不时又有点用，说他有空嘛也就时不时有用一下，打算弃用了。\n最让人恶心的是百度会扫描并删除你的数据，关键是你不知道他删除了你什么数据，等你用的时候才发现。"
+    },
+    "seed_new_524": {
+      "rating": 2,
+      "myNote": "适合知乎的重度用户，我用不上。"
+    },
+    "seed_new_521": {
+      "rating": 5,
+      "myNote": "Office就不用介绍了，坚定不移的让我使用订阅服务在两个方面，强大和稳定的Excel，我不用担心数据表会突然崩溃，现在又增加了一条，onedrive的存储和同步功能也非常强大。跟朋友一起买个家庭版，分摊下费用，一年几十块钱，还是很良心的。"
+    },
+    "seed_new_518": {
+      "rating": 5,
+      "myNote": "价格的确是小贵，数据量不大的话不需要这么大容量，但我的照片越积越多，iOS的相册又太好用，备份出来找不到替换的软件就买了这个2T的服务。\n我对比了一下友商的存储，这个价格还是可以接受的。\n苹果生态优点在封闭和安全，也是缺点，就是这个2T的空间只能在苹果的服务范围内使用，没办法共享给其他应用。"
+    },
+    "seed_new_523": {
+      "rating": 5,
+      "myNote": "绝对的好东西，不太在意隐私的话可以一直开着，记录自己的轨迹，不耗电，功能也很纯粹。\n作者是个人开发者，我是在app store推进上看到这个宝贝的，免费也可以用，年费也就12，物超所值。"
+    },
+    "seed_new_226": {
+      "rating": 1,
+      "myNote": "太薄，勒裆，稍微潮湿一点就粘在身上，不舒服。"
     },
     "seed_new_661": {
       "rating": 5,
@@ -98,6 +282,10 @@
       "rating": 3,
       "myNote": "应急物品"
     },
+    "seed_new_533": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
     "seed_new_542": {
       "rating": 3,
       "myNote": "应急物品"
@@ -110,15 +298,63 @@
       "rating": 3,
       "myNote": "应急物品"
     },
+    "seed_new_339": {
+      "rating": 4,
+      "myNote": "经常复购"
+    },
+    "seed_new_525": {
+      "rating": 4,
+      "myNote": "出人意料的好口感"
+    },
+    "seed_new_308": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_029": {
+      "rating": 2,
+      "myNote": "没啥用，塑料感太重，容积小，不好用。"
+    },
     "seed_new_349": {
       "rating": 3,
       "myNote": "比较少用"
+    },
+    "seed_new_045": {
+      "rating": 1,
+      "myNote": "没什么卵用"
+    },
+    "seed_new_474": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_479": {
+      "rating": 3,
+      "myNote": "应急用品"
     },
     "seed_new_406": {
       "rating": 3,
       "myNote": "文青品，没啥卵用"
     },
     "seed_new_392": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_266": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_312": {
+      "rating": 1,
+      "myNote": "没啥卵用"
+    },
+    "seed_new_309": {
+      "rating": 2,
+      "myNote": "太薄"
+    },
+    "seed_278": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_288": {
       "rating": 3,
       "myNote": ""
     },
@@ -138,13 +374,77 @@
       "rating": 3,
       "myNote": "文青品"
     },
+    "seed_new_519": {
+      "rating": 4,
+      "myNote": "好东西"
+    },
+    "seed_197": {
+      "rating": 4,
+      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
+    },
     "seed_new_420": {
       "rating": 4,
       "myNote": "请客用的"
     },
+    "seed_new_491": {
+      "rating": 3,
+      "myNote": "小朋友玩的"
+    },
     "seed_new_611": {
       "rating": 1,
       "myNote": "正垃圾"
+    },
+    "seed_new_488": {
+      "rating": 4,
+      "myNote": "很好用"
+    },
+    "seed_new_487": {
+      "rating": 4,
+      "myNote": "送人结婚用的"
+    },
+    "seed_new_483": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_482": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_481": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_480": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_478": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_477": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_476": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_475": {
+      "rating": 3,
+      "myNote": "应急用品"
+    },
+    "seed_new_473": {
+      "rating": 3,
+      "myNote": "还行，便宜实惠"
+    },
+    "seed_new_467": {
+      "rating": 3,
+      "myNote": "用来盖戳还行"
+    },
+    "seed_new_462": {
+      "rating": 2,
+      "myNote": "文青品"
     },
     "seed_new_461": {
       "rating": 2,
@@ -282,302 +582,6 @@
       "rating": 4,
       "myNote": "在不同平台多次复购了"
     },
-    "seed_new_359": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_372": {
-      "rating": 4,
-      "myNote": "一直用这款手机壳"
-    },
-    "seed_new_373": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_new_462": {
-      "rating": 2,
-      "myNote": "文青品"
-    },
-    "seed_new_490": {
-      "rating": 4,
-      "myNote": "这玩意不错，解决了garmin那个不通用接口的充电问题。"
-    },
-    "seed_new_130": {
-      "rating": 4,
-      "myNote": "很实用的本子，纸张舒适，设计实用。"
-    },
-    "seed_362": {
-      "rating": 2,
-      "myNote": "太大了，不实用"
-    },
-    "seed_new_043": {
-      "rating": 4,
-      "myNote": "真心好穿，就是小贵"
-    },
-    "seed_jd_062": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_jd_064": {
-      "rating": 5,
-      "myNote": ""
-    },
-    "seed_jd_034": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_jd_035": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_393": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_395": {
-      "rating": 4,
-      "myNote": "品质不错"
-    },
-    "seed_227": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
-    "seed_243": {
-      "rating": 3,
-      "myNote": "很实用的小夜灯。"
-    },
-    "seed_new_225": {
-      "rating": 2,
-      "myNote": "平替"
-    },
-    "seed_304": {
-      "rating": 4,
-      "myNote": "很适合做明信片，我很喜欢。"
-    },
-    "seed_new_016": {
-      "rating": 4,
-      "myNote": "很适合做明信片的纸。"
-    },
-    "seed_new_134": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_409": {
-      "rating": 3,
-      "myNote": "高颜值，实用"
-    },
-    "seed_383": {
-      "rating": 4,
-      "myNote": "反复复购，纸轴很实用，京造的品牌值得信任。"
-    },
-    "seed_375": {
-      "rating": 3,
-      "myNote": "好东西，皮实耐用充电快。"
-    },
-    "seed_364": {
-      "rating": 2,
-      "myNote": "太大了，不实用。"
-    },
-    "seed_347": {
-      "rating": 3,
-      "myNote": "物美价廉，平时换洗的衣服收回来挂上就行了，省心省事。"
-    },
-    "seed_341": {
-      "rating": 4,
-      "myNote": "小巧，承托感强，办公室午休很好用。"
-    },
-    "seed_339": {
-      "rating": 4,
-      "myNote": "颜值和实力并存"
-    },
-    "seed_323": {
-      "rating": 3,
-      "myNote": "不错，物有所值。"
-    },
-    "seed_315": {
-      "rating": 3,
-      "myNote": "保湿能力还不错，就是塑料感太强"
-    },
-    "seed_312": {
-      "rating": 1,
-      "myNote": "折痕没办法压平，纸张铺上去不平，没啥用"
-    },
-    "seed_308": {
-      "rating": 2,
-      "myNote": "太大了，不太实用"
-    },
-    "seed_274": {
-      "rating": 2,
-      "myNote": "外观设计比较粗糙，刷头也比较硬。"
-    },
-    "seed_258": {
-      "rating": 1,
-      "myNote": "南方不实用，很快就坏掉了，味道也太甜了。"
-    },
-    "seed_250": {
-      "rating": 3,
-      "myNote": "实用，分层方便办公室的收纳，适度抬高显示器对颈椎友好。"
-    },
-    "seed_223": {
-      "rating": 4,
-      "myNote": "非常好的纸，纸张硬挺，书写流畅，很适合做活页笔记。"
-    },
-    "seed_215": {
-      "rating": 2,
-      "myNote": "看起来很专业，容量太小。"
-    },
-    "seed_213": {
-      "rating": 2,
-      "myNote": "没啥用，也太粗糙了"
-    },
-    "seed_203": {
-      "rating": 3,
-      "myNote": "用起来还可以"
-    },
-    "seed_new_522": {
-      "rating": 5,
-      "myNote": "原来是四星的，最近终于终于开通了网页版本，可以给到五星。\n用来管理自己的物品非常实用。"
-    },
-    "seed_new_520": {
-      "rating": 4,
-      "myNote": "音乐库全还是QQ，这个真没办法，就是变着法子想收更多的钱，吃相很难看。"
-    },
-    "seed_new_517": {
-      "rating": 3,
-      "myNote": "鸡肋这个词特别适合百度网盘，你说的他没用嘛，时不时又有点用，说他有空嘛也就时不时有用一下，打算弃用了。\n最让人恶心的是百度会扫描并删除你的数据，关键是你不知道他删除了你什么数据，等你用的时候才发现。"
-    },
-    "seed_new_524": {
-      "rating": 2,
-      "myNote": "适合知乎的重度用户，我用不上。"
-    },
-    "seed_new_521": {
-      "rating": 5,
-      "myNote": "Office就不用介绍了，坚定不移的让我使用订阅服务在两个方面，强大和稳定的Excel，我不用担心数据表会突然崩溃，现在又增加了一条，onedrive的存储和同步功能也非常强大。跟朋友一起买个家庭版，分摊下费用，一年几十块钱，还是很良心的。"
-    },
-    "seed_new_518": {
-      "rating": 5,
-      "myNote": "价格的确是小贵，数据量不大的话不需要这么大容量，但我的照片越积越多，iOS的相册又太好用，备份出来找不到替换的软件就买了这个2T的服务。\n我对比了一下友商的存储，这个价格还是可以接受的。\n苹果生态优点在封闭和安全，也是缺点，就是这个2T的空间只能在苹果的服务范围内使用，没办法共享给其他应用。"
-    },
-    "seed_new_523": {
-      "rating": 5,
-      "myNote": "绝对的好东西，不太在意隐私的话可以一直开着，记录自己的轨迹，不耗电，功能也很纯粹。\n作者是个人开发者，我是在app store推进上看到这个宝贝的，免费也可以用，年费也就12，物超所值。"
-    },
-    "seed_new_226": {
-      "rating": 1,
-      "myNote": "太薄，勒裆，稍微潮湿一点就粘在身上，不舒服。"
-    },
-    "seed_new_533": {
-      "rating": 3,
-      "myNote": "应急物品"
-    },
-    "seed_new_339": {
-      "rating": 4,
-      "myNote": "经常复购"
-    },
-    "seed_new_525": {
-      "rating": 4,
-      "myNote": "出人意料的好口感"
-    },
-    "seed_new_308": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_029": {
-      "rating": 2,
-      "myNote": "没啥用，塑料感太重，容积小，不好用。"
-    },
-    "seed_new_045": {
-      "rating": 1,
-      "myNote": "没什么卵用"
-    },
-    "seed_new_474": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_479": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_266": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_312": {
-      "rating": 1,
-      "myNote": "没啥卵用"
-    },
-    "seed_new_309": {
-      "rating": 2,
-      "myNote": "太薄"
-    },
-    "seed_278": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_288": {
-      "rating": 3,
-      "myNote": ""
-    },
-    "seed_new_519": {
-      "rating": 4,
-      "myNote": "好东西"
-    },
-    "seed_197": {
-      "rating": 4,
-      "myNote": "出人意料的使用，我终于可以舒适的给鼻子消消毒，缓解鼻炎的压力了。"
-    },
-    "seed_new_491": {
-      "rating": 3,
-      "myNote": "小朋友玩的"
-    },
-    "seed_new_488": {
-      "rating": 4,
-      "myNote": "很好用"
-    },
-    "seed_new_487": {
-      "rating": 4,
-      "myNote": "送人结婚用的"
-    },
-    "seed_new_483": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_482": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_481": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_480": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_478": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_477": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_476": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_475": {
-      "rating": 3,
-      "myNote": "应急用品"
-    },
-    "seed_new_473": {
-      "rating": 3,
-      "myNote": "还行，便宜实惠"
-    },
-    "seed_new_467": {
-      "rating": 3,
-      "myNote": "用来盖戳还行"
-    },
     "seed_new_338": {
       "rating": 4,
       "myNote": "果香浓郁，口感丰富"
@@ -587,6 +591,10 @@
       "myNote": "挺有惠州特色"
     },
     "seed_new_162": {
+      "rating": 3,
+      "myNote": ""
+    },
+    "seed_new_359": {
       "rating": 3,
       "myNote": ""
     },
@@ -929,6 +937,14 @@
     "seed_405": {
       "rating": 2,
       "myNote": "干的太慢，不太实用"
+    },
+    "seed_new_372": {
+      "rating": 4,
+      "myNote": "一直用这款手机壳"
+    },
+    "seed_new_373": {
+      "rating": 5,
+      "myNote": ""
     },
     "seed_new_516": {
       "rating": 4,
