@@ -132,9 +132,12 @@
 
   /* ===== 顶栏 ===== */
   .topbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;position:sticky;top:0;z-index:30;background:var(--card);padding:12px 14px;border-radius:14px;box-shadow:var(--shadow)}
-  .search{flex:1;max-width:420px;position:relative}
-  .search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 40px 11px 38px;outline:none;box-shadow:var(--shadow)}
-  .search input:focus{border-color:var(--brand)}
+  .search{flex:1;max-width:420px;position:relative;border:1px solid var(--line);background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+  .search:focus-within{border-color:var(--brand)}
+  .search input{position:relative;z-index:1;width:100%;border:none;background:transparent;color:transparent;padding:11px 40px 11px 38px;outline:none}
+  .search-highlight{position:absolute;left:0;top:0;bottom:0;width:100%;padding:11px 40px 11px 38px;font:inherit;white-space:pre;overflow:hidden;color:var(--ink);pointer-events:none;z-index:0}
+  .ph-brand{color:var(--brand);font-weight:600}
+  .ph-tag{color:var(--danger);font-weight:600}
   .search .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
   .search-clear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#eef1f5;color:var(--ink-3);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .search-clear:hover{background:#e2e7ee;color:var(--ink)}
@@ -441,6 +444,7 @@
       <button class="menu-toggle" id="menuBtn" aria-label="打开筛选菜单">☰</button>
       <div class="search">
         <span class="icon">🔍</span>
+        <div class="search-highlight" id="searchHighlight" aria-hidden="true"></div>
         <input id="searchInput" placeholder="搜索名称、品牌、标签，或输拼音 / 首字母…" value="" autocomplete="new-password" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button class="search-clear" id="searchClear" aria-label="清空搜索" title="清空搜索" hidden>✕</button>
       </div>
@@ -644,11 +648,12 @@ const DEFAULT_CATS = [
 let items = [];
 let cats = [...DEFAULT_CATS];
 let activeCat = '全部';
-let activeTag = '';     // 标签筛选：命中品牌或自定义标签
+let activeTags = [];   // 标签筛选（多选，OR 命中）：品牌或自定义标签
 let activeRating = 0;
 let activeSource = '';   // 卡片来源标签：淘宝 / 京东 / 其他
 let activeStatus = '';   // 卡片状态标签：全新 / 使用 / 已用
 let keyword = '';
+let searchMode = '';    // 搜索前缀限定：'' 全部 / 'brand' 仅品牌 / 'tag' 仅标签
 const PINYIN_DICT = {"精":"jing","选":"xuan","桂":"gui","花":"hua","无":"wu","硫":"liu","熏":"xun","金":"jin","可":"ke","泡":"pao","茶":"cha","酒":"jiu","熬":"ao","酱":"jiang","艺":"yi","福":"fu","堂":"tang","手":"shou","动":"dong","洗":"xi","鼻":"bi","器":"qi","含":"han","包":"bao","盐":"yan","温":"wen","度":"du","贴":"tie","成":"cheng","人":"ren","儿":"er","童":"tong","适":"shi","用":"yong","维":"wei","德":"de","冰":"bing","丝":"si","速":"su","干":"gan","半":"ban","拉":"la","链":"lian","长":"chang","袖":"xiu","牛":"niu","仔":"zi","蓝":"lan","名":"ming","创":"chuang","优":"you","品":"pin","有":"you","芯":"xin","大":"da","卷":"juan","纸":"zhi","层":"ceng","米":"mi","达":"da","多":"duo","功":"gong","能":"neng","切":"qie","菜":"cai","擦":"ca","不":"bu","锈":"xiu","钢":"gang","免":"mian","换":"huan","刀":"dao","带":"dai","沥":"li","水":"shui","盘":"pan","赊":"she","汽":"qi","车":"che","轮":"lun","胎":"tai","条":"tiao","平":"ping","衡":"heng","安":"an","装":"zhuang","普":"pu","利":"li","司":"si","通":"tong","衣":"yi","架":"jia","个":"ge","实":"shi","心":"xin","加":"jia","粗":"cu","痕":"hen","防":"fang","滑":"hua","四":"si","万":"wan","公":"gong","里":"li","机":"ji","玉":"yu","糁":"san","斤":"jin","低":"di","脂":"zhi","粮":"liang","粥":"zhou","悦":"yue","谷":"gu","百":"bai","味":"wei","彩":"cai","色":"se","塑":"su","料":"liao","订":"ding","夹":"jia","孔":"kong","套":"tao","盒":"he","天":"tian","顺":"shun","折":"zhe","叠":"die","板":"ban","文":"wen","件":"jian","复":"fu","古":"gu","绿":"lv","黑":"hei","同":"tong","飞":"fei","火":"huo","证":"zheng","收":"shou","纳":"na","银":"yin","灰":"hui","锁":"suo","容":"rong","量":"liang","隆":"long","兴":"xing","打":"da","卡":"ka","白":"bai","得":"de","软":"ruan","皮":"pi","活":"huo","页":"ye","本":"ben","薄":"bao","荷":"he","空":"kong","款":"kuan","拆":"chai","卸":"xie","扣":"kou","环":"huan","法":"fa","蒙":"meng","自":"zi","研":"yan","象":"xiang","牙":"ya","砖":"zhuan","酸":"suan","护":"hu","眼":"yan","张":"zhang","经":"jing","典":"dian","洱":"er","生":"sheng","小":"xiao","饼":"bing","年":"nian","益":"yi","形":"xing","夜":"ye","灯":"deng","感":"gan","应":"ying","暖":"nuan","光":"guang","供":"gong","电":"dian","毛":"mao","修":"xiu","剪":"jian","基":"ji","础":"chu","充":"chong","次":"ci","头":"tou","京":"jing","东":"dong","造":"zao","线":"xian","轻":"qing","音":"yin","鼠":"shu","标":"biao","微":"wei","型":"xing","接":"jie","罗":"luo","技":"ji","双":"shuang","口":"kou","快":"kuai","陶":"tao","瓷":"ci","英":"ying","寸":"cun","只":"zhi","雅":"ya","釉":"you","下":"xia","贺":"he","川":"chuan","屋":"wu","脸":"lian","盆":"pen","挂":"gua","钩":"gou","浴":"yu","室":"shi","厚":"hou","字":"zi","晾":"liang","晒":"shai","共":"gong","康":"kang","宝":"bao","恩":"en","施":"shi","露":"lou","新":"xin","蒸":"zheng","青":"qing","高":"gao","香":"xiang","富":"fu","硒":"xi","陈":"chen","一":"yi","凡":"fan","体":"ti","黄":"huang","磁":"ci","吸":"xi","便":"bian","携":"xie","雷":"lei","士":"shi","原":"yuan","瓜":"gua","子":"zi","袋":"dai","贩":"fan","八":"ba","分":"fen","熟":"shu","葵":"kui","籽":"zi","硅":"gui","胶":"jiao","烫":"tang","隔":"ge","热":"re","简":"jian","显":"xian","示":"shi","增":"zeng","桌":"zhuo","面":"mian","置":"zhi","物":"wu","属":"shu","冲":"chong","压":"ya","卓":"zhuo","博":"bo","铸":"zhu","铁":"tie","锅":"guo","迷":"mi","你":"ni","煎":"jian","蛋":"dan","油":"you","嘴":"zui","木":"mu","柄":"bing","仕":"shi","载":"zai","中":"zhong","控":"kong","屏":"ping","导":"dao","航":"hang","畅":"chang","行":"hang","版":"ban","倒":"dao","影":"ying","像":"xiang","纽":"niu","曼":"man","女":"nv","回":"hui","弹":"dan","透":"tou","气":"qi","缓":"huan","震":"zhen","跑":"pao","鞋":"xie","粉":"fen","亚":"ya","瑟":"se","佛":"fo","柑":"gan","鲜":"xian","果":"guo","植":"zhi","闻":"wen","观":"guan","赏":"shang","栽":"zai","盟":"meng","雪":"xue","克":"ke","杯":"bei","耐":"nai","升":"sheng","级":"ji","盖":"gai","摇":"yao","明":"ming","特":"te","野":"ye","藤":"teng","芽":"ya","尖":"jian","来":"lai","凤":"feng","栀":"zhi","药":"yao","饮":"yin","片":"pian","老":"lao","号":"hao","厂":"chang","直":"zhi","发":"fa","冯":"feng","了":"le","性":"xing","前":"qian","信":"xin","阳":"yang","产":"chan","鉴":"jian","罐":"guan","珍":"zhen","步":"bu","袜":"wa","男":"nan","短":"duan","综":"zong","训":"xun","臭":"chou","巾":"jin","底":"di","五":"wu","合":"he","削":"xiao","刨":"pao","开":"kai","悬":"xuan","挖":"wa","锌":"xin","筷":"kuai","鸡":"ji","翅":"chi","漆":"qi","蜡":"la","食":"shi","刷":"shua","数":"shu","漏":"lou","提":"ti","醒":"xing","续":"xu","健":"jian","身":"shen","瑜":"yu","伽":"qie","垫":"dian","乒":"ping","乓":"pang","球":"qiu","拍":"pai","入":"ru","门":"men","横":"heng","对":"dui","七":"qi","杨":"yang","送":"song","三":"san","丽":"li","鸥":"ou","石":"shi","腕":"wan","表":"biao","奢":"she","风":"feng","礼":"li","乳":"ru","坐":"zuo","吐":"tu","久":"jiu","累":"lei","屁":"pi","范":"fan","爷":"ye","家":"jia","思":"si","洁":"jie","布":"bu","刚":"gang","砂":"sha","强":"qiang","力":"li","清":"qing","碗":"wan","抹":"mo","单":"dan","支":"zhi","麒":"qi","麟":"lin","反":"fan","鱼":"yu","故":"gu","宫":"gong","日":"ri","历":"li","吉":"ji","祥":"xiang","如":"ru","意":"yi","蚂":"ma","蚁":"yi","森":"sen","林":"lin","种":"zhong","树":"shu","限":"xian","喷":"pen","绘":"hui","边":"bian","院":"yuan","书":"shu","签":"qian","材":"cai","重":"zhong","集":"ji","山":"shan","系":"xi","列":"lie","称":"cheng","筒":"tong","各":"ge","均":"jun","码":"ma","疆":"jiang","鲁":"lu","番":"fan","颗":"ke","粒":"li","妃":"fei","葡":"pu","萄":"tao","买":"mai","潮":"chao","汕":"shan","咸":"xian","话":"hua","梅":"mei","美":"mei","式":"shi","柠":"ning","檬":"meng","商":"shang","零":"ling","户":"hu","目":"mu","立":"li","理":"li","液":"ye","瓶":"ping","尼":"ni","镜":"jing","硬":"ying","定":"ding","制":"zhi","图":"tu","印":"yin","拾":"shi","好":"hao","云":"yun","兰":"lan","希":"xi","奶":"nai","酪":"lao","国":"guo","进":"jin","杜":"du","奥":"ao","塞":"sai","挡":"dang","橡":"xiang","撞":"zhuang","地":"di","湖":"hu","专":"zhuan","墨":"mo","汁":"zhi","练":"lian","毡":"zhan","初":"chu","学":"xue","画":"hua","仿":"fang","砚":"yan","池":"chi","摔":"shuai","易":"yi","碎":"sui","约":"yue","漢":"han","致":"zhi","者":"zhe","习":"xi","樟":"zhang","脑":"nao","丸":"wan","海":"hai","柜":"gui","薰":"xun","除":"chu","湿":"shi","燥":"zao","剂":"ji","爱":"ai","纯":"chun","钛":"tai","氟":"fu","涂":"tu","磨":"mo","炒":"chao","智":"zhi","计":"ji","秒":"miao","联":"lian","角":"jiao","螺":"luo","起":"qi","肆":"si","月":"yue","纹":"wen","深":"shen","波":"bo","炉":"lu","鹏":"peng","时":"shi","钟":"zhong","质":"zhi","灵":"ling","调":"tiao","节":"jie","稳":"wen","固":"gu","晃":"huang","喜":"xi","营":"ying","凳":"deng","宽":"kuan","榫":"sun","卯":"mao","西":"xi","柚":"you","验":"yan","苏":"su","冷":"leng","去":"qu","蔬":"shu","卫":"wei","驰":"chi","志":"zhi","箱":"xiang","店":"dian","推":"tui","荐":"jian","藏":"cang","冻":"dong","两":"liang","省":"sheng","巴":"ba","聪":"cong","咖":"ka","啡":"fei","过":"guo","滤":"lv","滴":"di","萃":"cui","取":"qu","玻":"bo","璃":"li","享":"xiang","壶":"hu","然":"ran","午":"wu","睡":"shui","枕":"zhen","旅":"lv","配":"pei","浅":"qian","棉":"mian","六":"liu","碳":"tan","尘":"chen","储":"chu","撑":"cheng","杆":"gan","伸":"shen","缩":"suo","叉":"cha","丫":"ya","台":"tai","落":"luo","移":"yi","尔":"er","瞬":"shun","粘":"nian","北":"bei","极":"ji","熊":"xiong","术":"shu","工":"gong","遮":"zhe","蔽":"bi","撕":"si","荣":"rong","事":"shi","准":"zhun","吹":"chui","凝":"ning","星":"xing","际":"ji","笔":"bi","纤":"xian","齐":"qi","靠":"kao","蓬":"peng","茗":"ming","网":"wang","办":"ban","懒":"lan","繁":"fan","季":"ji","保":"bao","离":"li","流":"liu","抑":"yi","菌":"jun","圆":"yuan","把":"ba","刻":"ke","豆":"dou","超":"chao","细":"xi","全":"quan","教":"jiao","阅":"yue","读":"du","九":"jiu","上":"shang","册":"ce","唐":"tang","诗":"shi","首":"shou","详":"xiang","析":"xi","完":"wan","整":"zheng","附":"fu","考":"kao","点":"dian","捷":"jie","语":"yu","期":"qi","解":"jie","迪":"di","侬":"nong","运":"yun","裤":"ku","烟":"yan","凉":"liang","爽":"shuang","篮":"lan","背":"bei","恤":"xu","膜":"mo","二":"er","递":"di","缠":"chan","绕":"rao","净":"jing","编":"bian","织":"zhi","持":"chi","协":"xie","议":"yi","兼":"jian","苹":"ping","华":"hua","为":"wei","游":"you","戏":"xi","澜":"lan","之":"zhi","类":"lei","亲":"qin","肤":"fu","床":"chuang","笠":"li","裸":"luo","罩":"zhao","友":"you","辑":"ji","忘":"wang","记":"ji","我":"wo","做":"zuo","到":"dao","常":"chang","规":"gui","枚":"mei","掏":"tao","耳":"er","化":"hua","妆":"zhuang","科":"ke","放":"fang","紫":"zi","珠":"zhu","玩":"wan","胜":"sheng","碱":"jian","算":"suan","库":"ku","皱":"zhou","衬":"chen","衫":"shan","屈":"qu","臣":"chen","氏":"shi","松":"song","值":"zhi","怡":"yi","麦":"mai","烧":"shao","播":"bo","声":"sheng","甲":"jia","醛":"quan","棒":"bang","敏":"min","姓":"xing","锤":"chui","硼":"peng","指":"zhi","密":"mi","识":"shi","别":"bie","费":"fei","展":"zhan","澄":"cheng","淀":"dian","媚":"mei","娘":"niang","勾":"gou","芡":"qian","饺":"jiao","烘":"hong","焙":"bei","狮":"shi","洛":"luo","封":"feng","邀":"yao","请":"qing","函":"han","尺":"chi","红":"hong","测":"ce","嘉":"jia","票":"piao","据":"ju","资":"zi","斋":"zhai","宣":"xuan","写":"xie","格":"ge","作":"zuo","竹":"zhu","浆":"jiang","凌":"ling","毫":"hao","狼":"lang","羊":"yang","豪":"hao","楷":"kai","档":"dang","峰":"feng","篆":"zhuan","出":"chu","锋":"feng","颜":"yan","业":"ye","房":"fang","御":"yu","洇":"yin","元":"yuan","峄":"yi","碑":"bei","临":"lin","摹":"mo","帖":"tie","近":"jin","距":"ju","真":"zhen","卿":"qing","塔":"ta","隶":"li","曹":"cao","鹿":"lu","南":"nan","蝇":"ying","抄":"chao","晨":"chen","务":"wu","邮":"you","局":"ju","随":"sui","汇":"hui","毕":"bi","帐":"zhang","素":"su","梦":"meng","赤":"chi","敖":"ao","汉":"han","苗":"miao","杂":"za","垆":"lu","土":"tu","棍":"gun","怀":"huai","河":"he","正":"zheng","宗":"zong","神":"shen","汤":"tang","州":"zhou","茯":"fu","苓":"ling","官":"guan","方":"fang","块":"kuai","煲":"bao","养":"yang","核":"he","枣":"zao","若":"ruo","羌":"qiang","煮":"zhu","饭":"fan","触":"chu","内":"nei","胆":"dan","的":"de","誉":"yu","已":"yi","在":"zai","埃":"ai","课":"ke","与":"yu","部":"bu","曲":"qu","秤":"cheng","减":"jian","交":"jiao","江":"jiang","莲":"lian","搭":"da","君":"jun","脾":"pi","胃":"wei","冬":"dong","关":"guan","账":"zhang","间":"jian","隙":"xi","领":"ling","问":"wen","帮":"bang","助":"zhu","和":"he","团":"tuan","队":"dui","社":"she","泰":"tai","汗":"han","舒":"shu","踩":"cai","屎":"shi","宿":"su","舍":"she","婴":"ying","服":"fu","遥":"yao","丨":"gun","杀":"sha","祛":"qu","抽":"chou","餐":"can","惠":"hui","爆":"bao","炸":"zha","污":"wu","渍":"zi","漂":"piao","针":"zhen","腰":"yao","春":"chun","夏":"xia","穗":"sui","即":"ji","澳":"ao","洲":"zhou","燕":"yan","糖":"tang","钠":"na","早":"zao","代":"dai","蔚":"wei","肉":"rou","添":"tian","烹":"peng","饪":"ren","烤":"kao","居":"ju","莴":"wo","笋":"sun","丁":"ding","脆":"cui","佐":"zuo","淡":"dan","骨":"gu","传":"chuan","概":"gai","念":"nian","戴":"dai","榄":"lan","菊":"ju","蚊":"wen","韵":"yun","补":"bu","驱":"qu","替":"ti","匀":"yun","操":"cao","旋":"xuan","钮":"niu","寻":"xun","凹":"ao","槽":"cao","端":"duan","货":"huo","杉":"shan","缝":"feng","处":"chu","坚":"jian","笑":"xiao","壁":"bi","王":"wang","酮":"tong","唑":"zuo","膏":"gao","慢":"man","病":"bing","设":"she","帽":"mao","鸭":"ya","舌":"she","外":"wai","太":"tai","钓":"diao","徒":"tu","奴":"nu","休":"xiu","闲":"xian","答":"da","腊":"la","宁":"ning","搅":"jiao","拌":"ban","史":"shi","丹":"dan","粹":"cui","厕":"ce","尚":"shang","轩":"xuan","湾":"wan","顶":"ding","乌":"wu","龙":"long","醇":"chun","企":"qi","照":"zhao","厌":"yan","氧":"yang","预":"yu","售":"shou","众":"zhong","客":"ke","题":"ti","柏":"bai","浪":"lang","涛":"tao","刑":"xing","讲":"jiang","刺":"ci","诵":"song","程":"cheng","钉":"ding","笼":"long","屉":"ti","篦":"bi","瑰":"gui","俄":"e","比":"bi","肥":"fei","沙":"sha","斜":"xie","当":"dang","班":"ban","党":"dang","相":"xiang","晶":"jing","楼":"lou","婚":"hun","纱":"sha","纪":"ji","演":"yan","根":"gen","剧":"ju","被":"bei","搬":"ban","李":"li","蛇":"she","战":"zhan","几":"ji","榆":"yu","民":"min","吧":"ba","瑕":"xia","疵":"ci","具":"ju","存":"cun","雾":"wu","阵":"zhen","辉":"hui","框":"kuang","摆":"bai","瑞":"rui","幸":"xing","饰":"shi","裱":"biao","欧":"ou","谦":"qian","境":"jing","茉":"mo","莉":"li","耶":"ye","菲":"fei","阿":"a","壳":"ke","斗":"dou","位":"wei","宠":"chong","狗":"gou","猫":"mao","咪":"mi","项":"xiang","圈":"quan","走":"zou","丢":"diu","盗":"dao","钥":"yue","匙":"chi","跟":"gen","踪":"zong","按":"an","伤":"shang","割":"ge","价":"jia","裁":"cai","戒":"jie","桑":"sang","蚕":"can","广":"guang","告":"gao","卖":"mai","章":"zhang","凸":"tu","鲨":"sha","肠":"chang","转":"zhuan","留":"liu","隐":"yin","沉":"chen","满":"man","镭":"lei","射":"she","后":"hou","飘":"piao","馆":"guan","洒":"sa","秋":"qiu","息":"xi","景":"jing","区":"qu","朝":"zhao","鹅":"e","城":"cheng","桥":"qiao","巽":"xun","寮":"liao","等":"deng","碟":"die","歙":"xi","十":"shi","肖":"xiao","徐":"xu","悲":"bei","鸿":"hong","乔":"qiao","治":"zhi","扇":"shan","批":"pi","眠":"mian","率":"shuai","腔":"qiang","沫":"mo","幕":"mu","墙":"qiang","填":"tian","庆":"qing","插":"cha","窗":"chuang","绵":"mian","佳":"jia","乐":"le","绑":"bang","描":"miao","螨":"man","忆":"yi","帝":"di","壹":"yi","态":"tai","雀":"que","羚":"ling","蜜":"mi","他":"ta","芦":"lu","荟":"hui","滋":"zi","润":"run","霜":"shuang","想":"xiang","源":"yuan","厨":"chu","荔":"li","桃":"tao","莓":"mei","竞":"jing","摩":"mo","莎":"suo","则":"ze","檐":"yan","丰":"feng","田":"tian","牌":"pai","皇":"huang","冠":"guan","锐":"rui","凯":"kai","霸":"ba","道":"dao","禁":"jin","孕":"yun","妇":"fu","灭":"mie","抗":"kang","结":"jie","梯":"ti","市":"shi","浮":"fu","雕":"diao","究":"jiu","所":"suo","勐":"meng","亿":"yi","洞":"dong","衩":"cha","排":"pai","仪":"yi","追":"zhui","马":"ma","奖":"jiang","徽":"hui","于":"yu","录":"lu","钱":"qian","钞":"chao","币":"bi","财":"cai","现":"xian","是":"shi","诺":"nuo","狂":"kuang","欢":"huan","垃":"la","圾":"ji","承":"cheng","虫":"chong","啤":"pi","参":"can","样":"yang","绸":"chou","驾":"jia","路":"lu","抓":"zhua","登":"deng","径":"jing","试":"shi","幼":"you","园":"yuan","奏":"zou","份":"fen","奔":"ben","霞":"xia","向":"xiang","役":"yi","港":"gang","政":"zheng","哲":"zhe","吃":"chi","岛":"dao","叶":"ye","圳":"zhen","杭":"hang","哈":"ha","滨":"bin","赐":"ci","周":"zhou","伞":"san","谢":"xie","怜":"lian","漫":"man","晴":"qing","雨":"yu","威":"wei","旗":"qi","舰":"jian","络":"luo","远":"yuan","域":"yu","桶":"tong","鹤":"he","侧":"ce","孟":"meng","千":"qian","轴":"zhou","染":"ran","泥":"ni","朱":"zhu","磦":"biao","蓖":"bi","麻":"ma","膘":"biao","铜":"tong","私":"si","案":"an","积":"ji","师":"shi","组":"zu","急":"ji","救":"jiu","毯":"tan","命":"ming","寒":"han","求":"qiu","备":"bei","乙":"yi","酰":"xian","氨":"an","酚":"fen","退":"tui","扑":"pu","痛":"tong","止":"zhi","偏":"pian","紧":"jin","医":"yi","援":"yuan","突":"tu","培":"pei","赛":"sai","浩":"hao","氯":"lv","腾":"teng","消":"xiao","毒":"du","镁":"mei","荒":"huang","引":"yin","燃":"ran","族":"zu","钙":"gai","齿":"chi","烛":"zhu","停":"ting","灾":"zai","焟":"xi","遇":"yu","锦":"jin","贝":"bei","说":"shuo","钿":"dian","主":"zhu","剃":"ti","须":"xu","胺":"an","母":"mu","魔":"mo","杖":"zhang","互":"hu","赫":"he","咒":"zhou","第":"di","浓":"nong","爹":"die","洋":"yang","税":"shui","仓":"cang","贵":"gui","茅":"mao","晟":"sheng","忌":"ji","崎":"qi","芝":"zhi","龄":"ling","坛":"tan","昆":"kun","奇":"qi","艾":"ai","酿":"niang","杰":"jie","汀":"ting","始":"shi","斯":"si","顿":"dun","响":"xiang","伯":"bo","佩":"pei","鳄":"e","戈":"ge","会":"hui","员":"yuan","钻":"zuan","讯":"xun","足":"zu","迹":"ji","知":"zhi","乎":"hu","喵":"miao","村":"cun","绳":"sheng","瓦":"wa","绒":"rong","掉":"diao","洽":"qia","嗑":"ke","栈":"zhan","炖":"dun","莫":"mo","囊":"nang","每":"mei","枪":"qiang","血":"xie","拜":"bai","匹":"pi","溶":"rong","孢":"bao","呋":"fu","辛":"xin","酯":"zhi","梓":"zi","输":"shu","建":"jian","筑":"zhu","疫":"yi","情":"qing","构":"gou","殿":"dian","窟":"ku","械":"xie","遗":"yi","何":"he","看":"kan","幅":"fu","占":"zhan","庭":"ting","效":"xiao","使":"shi","述":"shu","略":"lve","浙":"zhe","委":"wei","陵":"ling","阙":"que","圣":"sheng","世":"shi","巡":"xun","禅":"chan","坦":"tan","济":"ji","场":"chang","邦":"bang","赵":"zhao","佶":"ji","瘦":"shou","欣":"xin","论":"lun","绝":"jue","句":"ju","谈":"tan","秦":"qin","默":"mo","津":"jin","镇":"zhen","并":"bing","蒂":"di","终":"zhong","要":"yao","词":"ci","稿":"gao","投":"tou","懂":"dong","必":"bi","凰":"huang","殇":"shang","死":"si","乱":"luan","靡":"mi","农":"nong","寺":"si","秀":"xiu","变":"bian","频":"pin","榨":"zha","扫":"sao","拖":"tuo","视":"shi","采":"cai","宜":"yi","矿":"kuang","舟":"zhou","瓢":"piao","蔡":"cai","浦":"pu","座":"zuo","激":"ji","降":"jiang","噪":"zao","曜":"yao","待":"dai","倍":"bei","键":"jian","氮":"dan","镓":"jia","扩":"kuo","坞":"wu","盾":"dun","侣":"lv","峨":"e","眉":"mei","购":"gou","椅":"yi","骑":"qi","芬":"fen","绮":"qi","肌":"ji","少":"shao","夸":"kua","搜":"sou","付":"fu","茧":"jian","严":"yan","淘":"tao","报":"bao"};
 
 let batchMode = false;
@@ -1430,7 +1435,21 @@ function pySegments(text){
   return { full: full.join(''), abbr: abbr.join('') };
 }
 /* 搜索匹配：名称 / 品牌 / 评论 / 备注 / 标签原文子串；纯字母数字关键词再按名称、品牌的全拼与首字母匹配 */
-function matchKeyword(it, kw){
+/* 解析搜索前缀：开头「品牌 / brand 」仅搜品牌，「标签 / tag 」仅搜标签；其余为全部字段 */
+function parseSearch(raw){
+  const t = String(raw || '');
+  const m = t.match(/^\s*(品牌|brand|标签|tag)\s+(.*)$/i);
+  if(!m) return { mode: '', q: t.trim() };
+  const head = m[1].toLowerCase();
+  const mode = (head === '品牌' || head === 'brand') ? 'brand' : 'tag';
+  return { mode, q: m[2].trim() };
+}
+function brandPy(it){
+  let py = pyCache.get(it);
+  if(!py){ py = { name: pySegments(it.name), brand: pySegments(it.brand) }; pyCache.set(it, py); }
+  return py.brand;
+}
+function matchKeyword(it, kw, mode){
   kw = String(kw || '').trim().toLowerCase();
   if(!kw) return true;
   const name = String(it.name || '').toLowerCase();
@@ -1438,6 +1457,14 @@ function matchKeyword(it, kw){
   const comment = String(it.comment || '').toLowerCase();
   const note = String(it.myNote || '').toLowerCase();
   const tags = (it.tags || []).map(t=>String(t).toLowerCase()).join(' ');
+  if(mode === 'brand'){
+    if(brand.includes(kw)) return true;
+    if(/^[a-z0-9]+$/.test(kw)){ const pb = brandPy(it); if(pb.full.includes(kw) || pb.abbr.includes(kw)) return true; }
+    return false;
+  }
+  if(mode === 'tag'){
+    return itemAllTags(it).some(t=>String(t).toLowerCase().includes(kw));
+  }
   if(name.includes(kw) || brand.includes(kw) || comment.includes(kw) || note.includes(kw) || tags.includes(kw)) return true;
   if(/^[a-z0-9]+$/.test(kw)){
     let py = pyCache.get(it);
@@ -1450,13 +1477,14 @@ function matchKeyword(it, kw){
 function filteredItems(){
   return items.filter(it=>{
     if(activeCat !== '全部' && it.category !== activeCat) return false;
-    if(activeTag){
-      if(!itemAllTags(it).includes(activeTag)) return false;
+    if(activeTags.length){
+      const mine = itemAllTags(it);
+      if(!activeTags.some(t=>mine.includes(t))) return false;
     }
     if(activeRating && (it.rating || 0) !== activeRating) return false;
     if(activeSource && inferSource(it) !== activeSource) return false;
     if(activeStatus && (it.status || '未填') !== activeStatus) return false;
-    if(!matchKeyword(it, keyword)) return false;
+    if(!matchKeyword(it, keyword, searchMode)) return false;
     return true;
   });
 }
@@ -1626,17 +1654,20 @@ function renderTags(){
   entries.forEach(([k,n])=>{ (brandSet.has(k.toLowerCase()) ? brands : custom).push([k,n]); });
   const btn = ([k,n], extra)=>{
     const size = n >= 10 ? 14 : n >= 5 ? 13 : 12;
-    return `<button class="brand-tag ${extra} ${k===activeTag?'active':''}" data-tag="${esc(k)}" style="font-size:${size}px">
+    const on = activeTags.includes(k) ? 'active' : '';
+    return `<button class="brand-tag ${extra} ${on}" data-tag="${esc(k)}" style="font-size:${size}px">
       <span class="bl">${esc(k)}</span><span class="bc">${n}</span></button>`;
   };
   wrap.innerHTML = custom.map(e=> btn(e, 'custom-tag')).join('') + brands.map(e=> btn(e, '')).join('');
   wrap.querySelectorAll('.brand-tag').forEach(el=>{
     el.addEventListener('click', ()=>{
-      activeTag = el.dataset.tag === activeTag ? '' : el.dataset.tag;
+      const tag = el.dataset.tag;
+      const idx = activeTags.indexOf(tag);
+      if(idx >= 0) activeTags.splice(idx, 1); else activeTags.push(tag);
       render(); closeSidebar();
     });
   });
-  $('resetBrand').hidden = !activeTag;
+  $('resetBrand').hidden = !activeTags.length;
 }
 
 function renderRatings(){
@@ -1738,13 +1769,13 @@ let keepScrollOnce = false;
 function filterChips(){
   const c = [];
   if(activeCat !== '全部') c.push(['cat', '分类：' + activeCat]);
-  if(activeTag) c.push(['tag', '标签：' + activeTag]);
+  activeTags.forEach(t=> c.push(['tag', '标签：' + t, t]));
   if(activeRating) c.push(['rate', '星级：' + activeRating + ' 星']);
   if(activeSource) c.push(['src', '来源：' + activeSource]);
   if(activeStatus) c.push(['status', '状态：' + activeStatus]);
-  if(keyword) c.push(['kw', '搜索：' + keyword]);
+  if(keyword){ const lab = searchMode==='brand' ? '品牌：'+keyword : searchMode==='tag' ? '标签：'+keyword : '搜索：'+keyword; c.push(['kw', lab]); }
   if(!c.length) return '';
-  return ' · ' + c.map(x=>`<button type="button" class="filter-chip" data-clear="${x[0]}" title="清除该筛选">${esc(x[1])} <span aria-hidden="true">✕</span></button>`).join('');
+  return ' · ' + c.map(x=>`<button type="button" class="filter-chip" data-clear="${x[0]}" data-val="${esc(x[2] || '')}" title="清除该筛选">${esc(x[1])} <span aria-hidden="true">✕</span></button>`).join('');
 }
 /* 仅刷新顶部统计行（批量计数 / 总数 / 筛选标签），不重建网格卡片，供进入退出批量与点选局部调用 */
 function renderStatLine(){
@@ -1820,7 +1851,9 @@ $('grid').addEventListener('click', e=>{
     }else if(tag.dataset.statusTag !== undefined){
       activeStatus = activeStatus === tag.dataset.statusTag ? '' : tag.dataset.statusTag;
     }else{
-      activeTag = activeTag === tag.dataset.tag ? '' : tag.dataset.tag;
+      const val = tag.dataset.tag;
+      const idx = activeTags.indexOf(val);
+      if(idx >= 0) activeTags.splice(idx, 1); else activeTags.push(val);
     }
     render();
     return;
@@ -2018,11 +2051,11 @@ $('statLine').addEventListener('click', e=>{
   if(!b) return;
   const k = b.dataset.clear;
   if(k === 'cat') activeCat = '全部';
-  else if(k === 'tag') activeTag = '';
+  else if(k === 'tag') activeTags = activeTags.filter(x=>x!==b.dataset.val);
   else if(k === 'rate') activeRating = 0;
   else if(k === 'src') activeSource = '';
   else if(k === 'status') activeStatus = '';
-  else if(k === 'kw'){ keyword = ''; const si = $('searchInput'); if(si) si.value = ''; syncClearBtn(); }
+  else if(k === 'kw'){ keyword = ''; searchMode = ''; const si = $('searchInput'); if(si) si.value=''; renderHighlight(); syncClearBtn(); }
   render();
 });
 
@@ -3275,6 +3308,21 @@ $('importFile').addEventListener('change', async e=>{
 let searchHasRealInput = false;
 const searchEl = $('searchInput');
 const clearBtnEl = $('searchClear');
+const hlEl = $('searchHighlight');
+/* 倒影层：把输入文本复制到底层，给前缀词分色（品牌蓝 / 标签红），input 文字透明 */
+function renderHighlight(){
+  if(!hlEl) return;
+  const raw = searchEl.value;
+  const m = raw.match(/^(\s*(?:品牌|brand|标签|tag)\s+)(.*)$/i);
+  let html;
+  if(m){
+    const cls = /品牌|brand/i.test(m[1]) ? 'ph-brand' : 'ph-tag';
+    html = `<span class="${cls}">${esc(m[1])}</span>${esc(m[2])}`;
+  }else{
+    html = esc(raw);
+  }
+  hlEl.innerHTML = html;
+}
 /* 随机 name 配合 new-password，避免浏览器沿用旧的输入历史。 */
 searchEl.setAttribute('name', 'q' + Math.random().toString(36).slice(2, 8));
 searchEl.defaultValue = '';
@@ -3284,7 +3332,8 @@ function syncClearBtn(){ if(clearBtnEl) clearBtnEl.hidden = !searchEl.value; }
 function clearSearch(doRender){
   const had = searchEl.value.length > 0;
   searchHasRealInput = false;
-  searchEl.value = ''; keyword = '';
+  searchEl.value = ''; keyword = ''; searchMode = '';
+  renderHighlight();
   syncClearBtn();
   if(had && doRender !== false) renderGrid();
 }
@@ -3300,7 +3349,9 @@ searchEl.addEventListener('input', e=>{
   /* Chrome 选择输入历史时常用 insertReplacementText，不能当成用户键入。 */
   if(isAutoFillInput(e)){ clearSearch(); return; }
   searchHasRealInput = true;
-  keyword = e.target.value.trim();
+  const { mode, q } = parseSearch(e.target.value);
+  searchMode = mode; keyword = q;
+  renderHighlight();
   if(!searchEl.value) searchHasRealInput = false;
   syncClearBtn();
   renderGrid();
@@ -3332,8 +3383,8 @@ window.addEventListener('pageshow', ()=>{
   setTimeout(killGhostSearch, 2500);
 });
 /* 离开前把表单值清空，避免刷新、后退/前进时浏览器恢复旧搜索词。 */
-window.addEventListener('pagehide', ()=>{ searchHasRealInput = false; searchEl.value = ''; keyword = ''; syncClearBtn(); });
-window.addEventListener('beforeunload', ()=>{ searchEl.value = ''; keyword = ''; });
+window.addEventListener('pagehide', ()=>{ searchHasRealInput = false; searchEl.value = ''; keyword = ''; searchMode = ''; syncClearBtn(); });
+window.addEventListener('beforeunload', ()=>{ searchEl.value = ''; keyword = ''; searchMode = ''; });
 /* 首次加载完成后，再清一次延迟出现的自动回填 */
 window.addEventListener('load', ()=>{ setTimeout(killGhostSearch, 0); setTimeout(killGhostSearch, 500); });
 clearSearch(false);
@@ -3345,7 +3396,7 @@ $('fDate').addEventListener('change', ()=>{
   const d = $('fDate').value;
   $('fExpiry').value = d ? defaultExpiry(d) : '';
 });
-$('resetBrand').addEventListener('click', ()=>{ activeTag = ''; render(); });
+$('resetBrand').addEventListener('click', ()=>{ activeTags = []; render(); });
 $('brandToggle').addEventListener('click', ()=>{
   const collapsed = $('brandCloud').hidden;
   $('brandCloud').hidden = !collapsed;
@@ -3375,9 +3426,10 @@ function openSidebar(){ sidebarEl.classList.add('open'); $('sideBackdrop').class
 function closeSidebar(){ sidebarEl.classList.remove('open'); $('sideBackdrop').classList.remove('show'); }
 /* 点左上角 logo：回到首页（清除全部筛选与搜索词，回到顶部） */
 function goHome(){
-  activeCat='全部'; activeTag=''; activeRating=0; activeSource=''; activeStatus='';
-  keyword='';
+  activeCat='全部'; activeTags=[]; activeRating=0; activeSource=''; activeStatus='';
+  keyword=''; searchMode='';
   if(searchEl) searchEl.value='';
+  renderHighlight();
   syncClearBtn();
   render();
   window.scrollTo(0,0);
@@ -3423,7 +3475,7 @@ document.addEventListener('error', (e)=>{
   applyAuthUI();
   render();
   /* 首次加载时清掉浏览器自动恢复/回填的表单值，避免残留搜索词 */
-  searchEl.value=''; keyword=''; searchHasRealInput=false; syncClearBtn();
+  searchEl.value=''; keyword=''; searchMode=''; searchHasRealInput=false; renderHighlight(); syncClearBtn();
   // 完整物品优先；旧图片和评级清单仅用于兼容没有完整记录的历史数据。
   setTimeout(async()=>{ await pullItems(); await pullImages(); await pullRatings(); }, 1200);
 })();
