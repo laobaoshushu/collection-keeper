@@ -325,6 +325,9 @@
 | 13:40:00 | 界面 | 侧栏两处调整：① 标签云区分品牌标签与自定义（非品牌）标签，自定义标签以蓝色描边 + 浅蓝底排在最上方，品牌标签保持灰色样式，点击筛选与高亮逻辑不变；② 分类栏新增折叠按钮（⌄/⌃），与标签云折叠模式一致，可整体收起 / 展开分类列表与新增分类输入框，折叠不清空已选分类。 | [`6d3503aa6a`](https://github.com/laobaoshushu/collection-keeper/commit/6d3503aa6a) |
 | 13:42:00 | 文档 | README 与使用手册补充分类折叠、自定义标签蓝框置顶说明。 | [`2b2f5ae38c`](https://github.com/laobaoshushu/collection-keeper/commit/2b2f5ae38c) · [`41148c2386`](https://github.com/laobaoshushu/collection-keeper/commit/41148c2386) |
 
+| 14:20:00 | 功能 | 搜索框前缀限定 + 标签多选：① 输入 `品牌 ` / `brand ` 后仅搜品牌字段，输入 `标签 ` / `tag ` 后仅搜标签（品牌标签 + 自定义标签），前缀词在输入框内分色（品牌蓝、标签红，倒影层实现）；② 标签筛选由单选改为多选，可勾选多个标签，物品命中任一即列出（OR），卡片标签与侧栏标签云均可勾选 / 取消，顶部按标签逐个显示可清除 chip；修复卡片标签点击时内层变量遮蔽导致的报错。 | [`ed400f2b34`](https://github.com/laobaoshushu/collection-keeper/commit/ed400f2b34) |
+| 14:22:00 | 文档 | README、使用手册、设计文档同步搜索前缀限定与标签多选说明。 | [`d05a6e39b1`](https://github.com/laobaoshushu/collection-keeper/commit/d05a6e39b1) · [`b18e743baa`](https://github.com/laobaoshushu/collection-keeper/commit/b18e743baa) · [`82c95c3c2d`](https://github.com/laobaoshushu/collection-keeper/commit/82c95c3c2d) |
+
 ## 后续维护约定
 
 后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
