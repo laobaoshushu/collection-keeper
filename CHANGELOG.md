@@ -302,6 +302,7 @@
 | 08:46:32 | 界面 | 物品编辑弹窗调整排版：商品图与订单截图上传区从大图预览下方移到表单字段（名称、品牌、价格、日期、状态、分类、来源、评级、评语）之后，置于弹窗最下端；各上传控件与事件绑定不变。 | [`dab9e6a2d9`](https://github.com/laobaoshushu/collection-keeper/commit/dab9e6a2d9) |
 
 | 08:59:39 | 修复 | 同步鉴权：自动清洗令牌中混入的空白、换行与中英文引号，避免粘贴脏值被 GitHub 判为 Bad credentials；401 / 403 给出明确提示（令牌无效或过期请重新登录 / 无仓库权限），不再只显示笼统的 HTTP 状态码。 | [`59c41795b1`](https://github.com/laobaoshushu/collection-keeper/commit/59c41795b1) |
+| 09:02:46 | 界面 | 左上角「好物」logo 与副标题整体可点击：点击返回首页，一键清除分类、品牌、星级、来源、状态与搜索词等全部筛选条件并回到页面顶部；移动端同时收起侧栏抽屉。 | [`eae18e3215`](https://github.com/laobaoshushu/collection-keeper/commit/eae18e3215) |
 
 ## 后续维护约定
 
