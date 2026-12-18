@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:42:27.239Z",
+  "updatedAt": "2026-12-18T07:48:37.541Z",
   "entries": {
     "seed_new_318": {
       "rating": 3,
@@ -295,8 +295,8 @@
       "myNote": ""
     },
     "seed_new_266": {
-      "rating": 3,
-      "myNote": ""
+      "rating": 2,
+      "myNote": "颜色发灰"
     },
     "seed_new_312": {
       "rating": 1,
@@ -1525,6 +1525,22 @@
     },
     "it_mxsn57m05cveq": {
       "deleted": true
+    },
+    "seed_329": {
+      "rating": 3,
+      "myNote": "很实用，买来支撑康巴丝的钟"
+    },
+    "seed_356": {
+      "rating": 2,
+      "myNote": "单薄了一点"
+    },
+    "seed_new_223": {
+      "rating": 2,
+      "myNote": "好奇买来的，用处不大"
+    },
+    "seed_new_249": {
+      "rating": 1,
+      "myNote": "做出来的肠粉不好吃"
     }
   }
 }
