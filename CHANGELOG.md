@@ -322,6 +322,9 @@
 | 13:10:00 | 功能 | 搜索框优化：① 标签作为独立匹配维度，名称 / 品牌 / 标签 / 评论 / 备注任一命中即出结果；② 输入英文字母时，按名称、品牌的全拼子串与首字母缩写匹配中文物品（内联 1534 个当前用字的精简拼音字典，`WeakMap` 缓存拆分结果，未覆盖汉字回退原文包含匹配，不影响中文检索）。桌面回归：中文原名、品牌英文型号、全拼、首字母缩写、标签词命中正确，噪声词 0 结果，610 条中文名首两字 0 漏搜。 | [`e6c710b8a1`](https://github.com/laobaoshushu/collection-keeper/commit/e6c710b8a1) |
 | 13:12:00 | 文档 | README、使用手册搜索小节与设计文档补充标签维度、拼音全拼 / 首字母缩写匹配说明。 | [`8d3a50354c`](https://github.com/laobaoshushu/collection-keeper/commit/8d3a50354c) · [`a551efcae2`](https://github.com/laobaoshushu/collection-keeper/commit/a551efcae2) · [`cd5bfaf71a`](https://github.com/laobaoshushu/collection-keeper/commit/cd5bfaf71a) |
 
+| 13:40:00 | 界面 | 侧栏两处调整：① 标签云区分品牌标签与自定义（非品牌）标签，自定义标签以蓝色描边 + 浅蓝底排在最上方，品牌标签保持灰色样式，点击筛选与高亮逻辑不变；② 分类栏新增折叠按钮（⌄/⌃），与标签云折叠模式一致，可整体收起 / 展开分类列表与新增分类输入框，折叠不清空已选分类。 | [`6d3503aa6a`](https://github.com/laobaoshushu/collection-keeper/commit/6d3503aa6a) |
+| 13:42:00 | 文档 | README 与使用手册补充分类折叠、自定义标签蓝框置顶说明。 | [`2b2f5ae38c`](https://github.com/laobaoshushu/collection-keeper/commit/2b2f5ae38c) · [`41148c2386`](https://github.com/laobaoshushu/collection-keeper/commit/41148c2386) |
+
 ## 后续维护约定
 
 后续每次发布建议继续记录：北京时间、修改类型、具体内容、影响范围、验证方式和提交 SHA。功能修改、物品数据变更、用户评级同步和纯文档维护应分开标注，便于快速定位历史。
