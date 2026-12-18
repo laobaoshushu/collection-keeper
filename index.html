@@ -2457,9 +2457,15 @@ const API_BASE = `https://api.github.com/repos/${REPO}/contents/${RATINGS_PATH}`
 const IMAGES_API_BASE = `https://api.github.com/repos/${REPO}/contents/${IMAGES_PATH}`;
 const ITEMS_API_BASE = `https://api.github.com/repos/${REPO}/contents/${ITEMS_PATH}`;
 
-const getToken = ()=> localStorage.getItem('ck_token') || '';
+const cleanToken = t=> (t || '').replace(/\s|["'“”‘’]/g, '');
+const getToken = ()=> cleanToken(localStorage.getItem('ck_token'));
 const getUser  = ()=> localStorage.getItem('ck_user') || '';
 const isAdmin  = ()=> !!getToken();
+function authErr(status){
+  if(status === 401) return '访问令牌无效或已过期，请重新登录';
+  if(status === 403) return '令牌无本仓库权限或已被限制（HTTP 403）';
+  return null;
+}
 
 function applyAuthUI(){
   const admin = isAdmin();
@@ -2477,10 +2483,15 @@ function applyAuthUI(){
 }
 
 async function loginWithToken(token){
+  token = cleanToken(token);
   const r = await fetch('https://api.github.com/user', {
     headers:{ Authorization:`Bearer ${token}`, Accept:'application/vnd.github+json' }
   });
-  if(!r.ok) throw new Error('令牌无效或无网络（HTTP '+r.status+'）');
+  if(!r.ok){
+    if(r.status === 401) throw new Error('访问令牌无效或已过期，请重新生成后再登录');
+    if(r.status === 403) throw new Error('令牌无本仓库权限或已被限制（HTTP 403）');
+    throw new Error('令牌无效或无网络（HTTP '+r.status+'）');
+  }
   const u = await r.json();
   localStorage.setItem('ck_token', token);
   localStorage.setItem('ck_user', u.login || '管理员');
@@ -2585,7 +2596,7 @@ async function fetchRemoteManifest(apiBase, rawPath){
       if(r.ok) remote = await r.json();
     }
   }else if(g.status !== 404){
-    throw new Error(`读取清单失败 HTTP ${g.status}`);
+    throw new Error(authErr(g.status) || `读取清单失败 HTTP ${g.status}`);
   }
   return { remote, manifestSha };
 }
@@ -2605,12 +2616,12 @@ async function uploadImageToGitHub(id, dataUrl){
   const api = `https://api.github.com/repos/${REPO}/contents/${path}`;
   const exists = await fetch(api, {headers:githubHeaders(false)});
   if(exists.ok) return path; // 内容哈希相同，仓库已有此图，无需重复提交。
-  if(exists.status !== 404) throw new Error(`读取图片状态失败 HTTP ${exists.status}`);
+  if(exists.status !== 404) throw new Error(authErr(exists.status) || `读取图片状态失败 HTTP ${exists.status}`);
   const r = await fetch(api, {
     method:'PUT', headers:githubHeaders(true),
     body:JSON.stringify({message:`sync: 更新物品图片 ${safeId}`, content:match[2]})
   });
-  if(!r.ok) throw new Error(`上传图片失败 HTTP ${r.status}`);
+  if(!r.ok) throw new Error(authErr(r.status) || `上传图片失败 HTTP ${r.status}`);
   return path;
 }
 async function syncImages(){
@@ -2667,7 +2678,7 @@ async function syncImages(){
         ...(manifestSha ? {sha:manifestSha} : {})
       })
     });
-    if(!r.ok) throw new Error(`更新图片清单失败 HTTP ${r.status}`);
+    if(!r.ok) throw new Error(authErr(r.status) || `更新图片清单失败 HTTP ${r.status}`);
   }
   clearImageDirty(finished);
   return synced;
@@ -2842,7 +2853,7 @@ async function syncItems(){
         ...(manifestSha ? {sha:manifestSha} : {})
       })
     });
-    if(!r.ok) throw new Error(`写入完整物品清单失败 HTTP ${r.status}`);
+    if(!r.ok) throw new Error(authErr(r.status) || `写入完整物品清单失败 HTTP ${r.status}`);
   }
   clearItemDirty();
   cloudItemIds = new Set(Object.keys(entries).map(String));
@@ -2931,7 +2942,7 @@ async function pushRatings(){
       body: JSON.stringify(payload)
     });
   }catch(e){ return fail('同步失败：网络异常'); }
-  if(!r.ok){ return fail('同步失败 HTTP '+r.status); }
+  if(!r.ok){ return fail(authErr(r.status) || ('同步失败 HTTP '+r.status)); }
   btn.classList.remove('syncing');
   btn.classList.add('done');
   btn.title = '已同步';
