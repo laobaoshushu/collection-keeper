@@ -3,7 +3,7 @@
 > 面向后续维护者与二次开发者。说明项目的设计目标、分层结构、数据契约、本地持久化、GitHub 同步协议、关键算法、离线缓存策略与已知约束。
 > 面向使用者的操作说明见 [USER_MANUAL.md](USER_MANUAL.md)，项目定位与功能概览见 [README.md](README.md)，历史变更见 [CHANGELOG.md](CHANGELOG.md)。
 >
-> 当前版本：**V1.1**（2026-12-10）· 主页面 `index.html` · 线上仓库 `laobaoshushu/collection-keeper` · 站点 `https://laobaoshushu.github.io/collection-keeper/`
+> 当前版本：**V1.2**（2026-12-18）· 主页面 `index.html` · 线上仓库 `laobaoshushu/collection-keeper` · 站点 `https://laobaoshushu.github.io/collection-keeper/`
 
 ---
 
