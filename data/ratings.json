@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:04:56.543Z",
+  "updatedAt": "2026-12-18T07:42:27.239Z",
   "entries": {
     "seed_new_318": {
       "rating": 3,
@@ -1518,16 +1518,13 @@
       "deleted": true
     },
     "it_mxsn7i6vzr24l": {
-      "rating": 0,
-      "myNote": "[JD] 订单号 3084645458710835906。"
+      "deleted": true
     },
     "it_mxsn6j18yhwcp": {
-      "rating": 0,
-      "myNote": "[JD] 订单号 3060636771817835906。"
+      "deleted": true
     },
     "it_mxsn57m05cveq": {
-      "rating": 0,
-      "myNote": "[JD] 订单号 3045152844333835906。"
+      "deleted": true
     }
   }
 }
