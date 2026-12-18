@@ -33,6 +33,8 @@
   .sidebar{width:232px;background:var(--card);border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
   .main{flex:1;padding:26px 30px;min-width:0}
 
+  .home-link{cursor:pointer;border-radius:12px;margin:-6px -6px 4px;padding:6px;transition:background .15s}
+  .home-link:hover{background:var(--bg)}
   .logo{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
   .logo-icon{width:27px;height:27px;border-radius:8px;flex-shrink:0}
   .logo span{color:var(--brand)}
@@ -326,8 +328,10 @@
   <!-- ===== 侧栏：分类 ===== -->
   <aside class="sidebar">
     <button class="side-close" id="sideClose" aria-label="关闭菜单">✕</button>
-    <div class="logo"><img class="logo-icon" src="icons/icon-192.png" alt="">好<span>物</span></div>
-    <div class="sub">记录每一件入手之物</div>
+    <div id="homeLink" class="home-link" title="返回首页">
+      <div class="logo"><img class="logo-icon" src="icons/icon-192.png" alt="">好<span>物</span></div>
+      <div class="sub">记录每一件入手之物</div>
+    </div>
     <div class="rating-cloud">
       <div class="cloud-title"><span>星级评级</span></div>
       <div id="ratingList"></div>
@@ -3160,6 +3164,17 @@ $('addBtn').addEventListener('click', ()=>{ openModal(null); importClipboardProd
 const sidebarEl = $('catList').closest('.sidebar');
 function openSidebar(){ sidebarEl.classList.add('open'); $('sideBackdrop').classList.add('show'); }
 function closeSidebar(){ sidebarEl.classList.remove('open'); $('sideBackdrop').classList.remove('show'); }
+/* 点左上角 logo：回到首页（清除全部筛选与搜索词，回到顶部） */
+function goHome(){
+  activeCat='全部'; activeBrand=''; activeRating=0; activeSource=''; activeStatus='';
+  keyword='';
+  if(searchEl) searchEl.value='';
+  syncClearBtn();
+  render();
+  window.scrollTo(0,0);
+  closeSidebar();
+}
+$('homeLink').addEventListener('click', goHome);
 $('menuBtn').addEventListener('click', openSidebar);
 $('sideClose').addEventListener('click', closeSidebar);
 $('sideBackdrop').addEventListener('click', closeSidebar);
