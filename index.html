@@ -200,6 +200,15 @@
   .card-expiry.expired{color:var(--danger)}
   .card-name{font-size:15px;font-weight:600;line-height:1.4;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .card-brand{font-size:12px;color:var(--ink-3);margin-bottom:9px}
+  .card-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+  .card-tag{font-size:11px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer;transition:border-color .15s,color .15s}
+  .card-tag:hover{border-color:var(--brand);color:var(--brand)}
+  /* 详情页标签编辑区 */
+  .tag-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px;min-height:6px}
+  .tag-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 11px}
+  .tag-chip .x{cursor:pointer;color:var(--ink-3);font-size:13px;line-height:1;padding:0 3px;border-radius:50%}
+  .tag-chip .x:hover{color:var(--danger)}
+  .tag-hint{font-size:11px;color:var(--ink-3);margin-top:6px}
   .card-meta{display:flex;align-items:center;justify-content:space-between}
   .card-price{font-size:16px;font-weight:700;color:var(--ink)}
   .card-price small{font-size:12px;font-weight:400;color:var(--ink-3)}
@@ -344,7 +353,7 @@
       <button id="addCatBtn" title="添加分类">+</button>
     </div>
     <div class="brand-cloud">
-      <div class="cloud-title"><span>品牌标签</span><span class="cloud-actions"><button id="resetBrand" hidden>清除筛选</button><button id="brandToggle" aria-label="展开品牌标签" aria-expanded="false" title="展开品牌标签">⌄</button></span></div>
+      <div class="cloud-title"><span>标签</span><span class="cloud-actions"><button id="resetBrand" hidden>清除筛选</button><button id="brandToggle" aria-label="展开标签" aria-expanded="false" title="展开标签">⌄</button></span></div>
       <div id="brandCloud" class="brand-tags" hidden></div>
     </div>
     <div id="batchPanel">
@@ -355,6 +364,11 @@
           <label class="bp-lab" for="bpBrandOn">品牌</label>
           <input type="text" id="bpBrand" list="bpBrandList" placeholder="统一为该品牌" autocomplete="off">
           <datalist id="bpBrandList"></datalist>
+        </div>
+        <div class="bp-row">
+          <input type="checkbox" class="bp-toggle" id="bpTagOn">
+          <label class="bp-lab" for="bpTagOn">追加标签</label>
+          <input type="text" id="bpTag" placeholder="多个标签用逗号分隔，追加到已有标签" autocomplete="off">
         </div>
         <div class="bp-row">
           <input type="checkbox" class="bp-toggle" id="bpCatOn">
@@ -448,6 +462,12 @@
           <label>品牌</label>
           <input id="fBrand" placeholder="品牌（可留空）" autocomplete="off">
           <div id="brandSuggest" class="bsuggest" hidden></div>
+        </div>
+        <div class="field full">
+          <label>标签</label>
+          <div id="tagChips" class="tag-chips"></div>
+          <input id="fTags" placeholder="输入标签后回车，或用逗号 / 分号分隔" autocomplete="off">
+          <div class="tag-hint">品牌会自动作为一个标签；这里可补充其他自定义标签，用于侧边栏筛选。</div>
         </div>
         <div class="field">
           <label>购买价格（元）</label>
@@ -612,7 +632,7 @@ const DEFAULT_CATS = [
 let items = [];
 let cats = [...DEFAULT_CATS];
 let activeCat = '全部';
-let activeBrand = '';
+let activeTag = '';     // 标签筛选：命中品牌或自定义标签
 let activeRating = 0;
 let activeSource = '';   // 卡片来源标签：淘宝 / 京东 / 其他
 let activeStatus = '';   // 卡片状态标签：全新 / 使用 / 已用
@@ -631,7 +651,8 @@ let productImportToken = 0;
 const form = {
   imgProduct: null,
   textProduct: '',
-  rating: 0
+  rating: 0,
+  tags: []
 };
 
 /* ============================================================
@@ -642,6 +663,35 @@ const uid = ()=> 'it_' + Date.now().toString(36) + Math.random().toString(36).sl
 const esc = s=> String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function fmtDate(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+/* ===== 标签解析与归一化：支持中英文逗号、分号、顿号、换行分隔 ===== */
+function splitTags(input){
+  return String(input || '').split(/[,，;；、\n\r]+/);
+}
+function normTag(t){ return String(t || '').trim().replace(/\s+/g, ' '); }
+function dedupTags(arr){
+  const seen = new Set(), out = [];
+  for(const t of arr){
+    const n = normTag(t);
+    if(!n) continue;
+    const k = n.toLowerCase();
+    if(!seen.has(k)){ seen.add(k); out.push(n); }
+  }
+  return out;
+}
+/* 物品参与标签云展示的全部标签：品牌（若有）+ 自定义 tags */
+function itemAllTags(it){
+  const arr = [];
+  if((it.brand || '').trim()) arr.push(normTag(it.brand));
+  (it.tags || []).forEach(t=> arr.push(normTag(t)));
+  return dedupTags(arr);
+}
+/* 卡片上展示的自定义标签（品牌已在品牌行单独显示，不重复） */
+function tagChipsHtml(it){
+  const tags = dedupTags(it.tags || []);
+  if(!tags.length) return '';
+  return `<div class="card-tags">${tags.map(t=>`<span class="card-tag tag-click" data-tag="${esc(t)}" title="点击筛选标签「${esc(t)}」">${esc(t)}</span>`).join('')}</div>`;
+}
 // 购买日期 + 一年，作为到期日期默认值
 function defaultExpiry(dateStr){
   if(!dateStr) return '';
@@ -1302,15 +1352,14 @@ $('fileOrder').addEventListener('change', e=> handleOrderFile(e.target.files[0])
 function filteredItems(){
   return items.filter(it=>{
     if(activeCat !== '全部' && it.category !== activeCat) return false;
-    if(activeBrand){
-      const bk = (it.brand || '').trim() || '__none__';
-      if(bk !== activeBrand) return false;
+    if(activeTag){
+      if(!itemAllTags(it).includes(activeTag)) return false;
     }
     if(activeRating && (it.rating || 0) !== activeRating) return false;
     if(activeSource && inferSource(it) !== activeSource) return false;
     if(activeStatus && (it.status || '未填') !== activeStatus) return false;
     if(keyword){
-      const hay = `${it.name} ${it.brand} ${it.comment} ${it.myNote || ''}`.toLowerCase();
+      const hay = `${it.name} ${it.brand} ${(it.tags || []).join(' ')} ${it.comment} ${it.myNote || ''}`.toLowerCase();
       if(!hay.includes(keyword.toLowerCase())) return false;
     }
     return true;
@@ -1471,31 +1520,24 @@ function renderCats(){
   });
 }
 
-function brandKey(b){
-  const t = (b || '').trim();
-  if(!t || /^[—\-–_·\s]+$/.test(t)) return '__none__';
-  return t;
-}
-
-function renderBrands(){
+function renderTags(){
   const wrap = $('brandCloud');
   const base = items.filter(i=> activeCat === '全部' || i.category === activeCat);
   const counts = {};
-  base.forEach(i=>{ const k = brandKey(i.brand); counts[k] = (counts[k] || 0) + 1; });
+  base.forEach(i=>{ itemAllTags(i).forEach(k=>{ counts[k] = (counts[k] || 0) + 1; }); });
   const entries = Object.entries(counts).sort((a,b)=> b[1]-a[1] || a[0].localeCompare(b[0], 'zh'));
   wrap.innerHTML = entries.map(([k,n])=>{
-    const label = k === '__none__' ? '未填品牌' : k;
     const size = n >= 10 ? 14 : n >= 5 ? 13 : 12;
-    return `<button class="brand-tag ${k===activeBrand?'active':''}" data-brand="${esc(k)}" style="font-size:${size}px">
-      <span class="bl">${esc(label)}</span><span class="bc">${n}</span></button>`;
+    return `<button class="brand-tag ${k===activeTag?'active':''}" data-tag="${esc(k)}" style="font-size:${size}px">
+      <span class="bl">${esc(k)}</span><span class="bc">${n}</span></button>`;
   }).join('');
   wrap.querySelectorAll('.brand-tag').forEach(el=>{
     el.addEventListener('click', ()=>{
-      activeBrand = el.dataset.brand === activeBrand ? '' : el.dataset.brand;
+      activeTag = el.dataset.tag === activeTag ? '' : el.dataset.tag;
       render(); closeSidebar();
     });
   });
-  $('resetBrand').hidden = !activeBrand;
+  $('resetBrand').hidden = !activeTag;
 }
 
 function renderRatings(){
@@ -1578,6 +1620,7 @@ function cardHtml(g, stMap, today, coverHtml){
         ${it.status ? `<span class="card-status tag-click ${stMap[it.status]||''}${activeStatus === it.status ? ' tag-on' : ''}" data-status-tag="${esc(it.status)}" title="点击筛选「${esc(it.status)}」状态的物品">${esc(it.status)}</span>` : ''}
         <div class="card-name">${esc(it.name)}</div>
         <div class="card-brand">${esc(it.brand || '—')}</div>
+        ${tagChipsHtml(it)}
         <div class="card-meta">
           <div class="card-price">${it.price != null && it.price !== '' ? `¥${esc(it.price)}` : '<small>未填价格</small>'}</div>
           ${starsHtml(it.rating || 0)}
@@ -1596,7 +1639,7 @@ let keepScrollOnce = false;
 function filterChips(){
   const c = [];
   if(activeCat !== '全部') c.push(['cat', '分类：' + activeCat]);
-  if(activeBrand) c.push(['brand', '品牌：' + activeBrand]);
+  if(activeTag) c.push(['tag', '标签：' + activeTag]);
   if(activeRating) c.push(['rate', '星级：' + activeRating + ' 星']);
   if(activeSource) c.push(['src', '来源：' + activeSource]);
   if(activeStatus) c.push(['status', '状态：' + activeStatus]);
@@ -1663,15 +1706,17 @@ $('grid').addEventListener('click', e=>{
   }
   const hist = e.target.closest('.history-item');
   if(hist){ openModal(hist.dataset.hid); return; }
-  /* 卡片上的分类 / 来源 / 状态标签：点一下按该标签筛选，再点一下取消 */
-  const tag = e.target.closest('[data-cat-tag],[data-src-tag],[data-status-tag]');
+  /* 卡片上的分类 / 来源 / 状态 / 标签：点一下按该标签筛选，再点一下取消 */
+  const tag = e.target.closest('[data-cat-tag],[data-src-tag],[data-status-tag],[data-tag]');
   if(tag){
     if(tag.dataset.catTag !== undefined){
       activeCat = activeCat === tag.dataset.catTag ? '全部' : tag.dataset.catTag;
     }else if(tag.dataset.srcTag !== undefined){
       activeSource = activeSource === tag.dataset.srcTag ? '' : tag.dataset.srcTag;
-    }else{
+    }else if(tag.dataset.statusTag !== undefined){
       activeStatus = activeStatus === tag.dataset.statusTag ? '' : tag.dataset.statusTag;
+    }else{
+      activeTag = activeTag === tag.dataset.tag ? '' : tag.dataset.tag;
     }
     render();
     return;
@@ -1771,11 +1816,14 @@ async function applyBatch(){
   const useCat = $('bpCatOn').checked;
   const useRate = $('bpRateOn').checked;
   const useStatus = $('bpStatusOn').checked;
-  if(!useBrand && !useCat && !useRate && !useStatus){ toast('请至少勾选一项要修改的属性'); return; }
+  const useTag = $('bpTagOn').checked;
+  if(!useBrand && !useCat && !useRate && !useStatus && !useTag){ toast('请至少勾选一项要修改的属性'); return; }
   const brandVal = useBrand ? canonicalBrand($('bpBrand').value.trim()) : '';
   const catVal = useCat ? $('bpCat').value : '';
   const statusVal = useStatus ? $('bpStatus').value : '';
+  const addTags = useTag ? dedupTags(splitTags($('bpTag').value)) : [];
   if(useBrand && !brandVal){ toast('品牌内容不能为空；如需清空品牌请单条编辑'); return; }
+  if(useTag && !addTags.length){ toast('请填写要追加的标签'); return; }
   const visibleIds = new Set(filteredItems().map(i=> i.id));
   const targets = items.filter(i=> selectedIds.has(i.id) && visibleIds.has(i.id));
   if(!targets.length){ toast('所选物品已不在当前列表'); return; }
@@ -1783,6 +1831,7 @@ async function applyBatch(){
   const now = Date.now();
   for(const it of targets){
     if(useBrand) it.brand = brandVal;
+    if(useTag) it.tags = dedupTags([...(it.tags || []), ...addTags]);
     if(useCat) it.category = catVal;
     if(useRate) it.rating = bpRating;
     if(useStatus) it.status = statusVal;
@@ -1826,7 +1875,7 @@ $('bpStars').addEventListener('click', e=>{
   renderBpStars();
 });
 
-function render(){ renderCats(); renderBrands(); renderRatings(); renderGrid(); }
+function render(){ renderCats(); renderTags(); renderRatings(); renderGrid(); }
 
 /* 统计行里的筛选标签：点击清除对应条件 */
 $('statLine').addEventListener('click', e=>{
@@ -1835,7 +1884,7 @@ $('statLine').addEventListener('click', e=>{
   if(!b) return;
   const k = b.dataset.clear;
   if(k === 'cat') activeCat = '全部';
-  else if(k === 'brand') activeBrand = '';
+  else if(k === 'tag') activeTag = '';
   else if(k === 'rate') activeRating = 0;
   else if(k === 'src') activeSource = '';
   else if(k === 'status') activeStatus = '';
@@ -1902,7 +1951,7 @@ let modalReadonly = false;
 // 只读（访客）与可编辑（管理员）切换
 function setModalMode(readonly){
   modalReadonly = readonly;
-  ['fName','fBrand','fPrice','fDate','fExpiry','fComment'].forEach(k=>{
+  ['fName','fBrand','fTags','fPrice','fDate','fExpiry','fComment'].forEach(k=>{
     const el = $(k); if(!el) return;
     el.readOnly = readonly;
   });
@@ -1914,6 +1963,7 @@ function setModalMode(readonly){
   $('lblName').textContent = readonly ? '物品名称' : '物品名称 *';
   $('fComment').placeholder = readonly ? '暂无评语' : '仅自己的评价，不同步订单备注…';
   $('mask').classList.toggle('readonly', readonly);
+  renderTagChips();
 }
 
 function resetForm(){
@@ -1921,10 +1971,13 @@ function resetForm(){
   form.imgProduct = null;
   form.textProduct = '';
   form.rating = 0;
+  form.tags = [];
   infoOrder = {}; infoProduct = {};
   delete $('fComment').dataset.auto;
   delete $('fCategory').dataset.touched;
   $('fName').value = ''; $('fBrand').value = ''; $('fPrice').value = '';
+  $('fTags').value = '';
+  renderTagChips();
   $('fDate').value = ''; $('fExpiry').value = ''; $('fStatus').value = '全新';
   $('fSource').value = '其他';
   $('fComment').value = '';
@@ -2062,6 +2115,8 @@ function openModal(id){
     $('fSource').value = inferSource(it);
     form.rating = it.rating || 0;
     form.imgProduct = it.imgProduct || null;
+    form.tags = dedupTags(it.tags || []);
+    renderTagChips();
     if(it.imgProduct) $('previewProduct').innerHTML = `<img src="${it.imgProduct}">`;
     renderRate();
   }else{
@@ -2364,6 +2419,32 @@ $('brandSuggest').addEventListener('pointerdown', e=>{
 document.addEventListener('pointerdown', e=>{
   if(!e.target.closest('.field-brand')) $('brandSuggest').hidden = true;
 });
+
+/* ===== 详情页标签编辑：回车 / 逗号 / 分号 / 顿号加入，单个可删 ===== */
+function renderTagChips(){
+  const box = $('tagChips');
+  if(!box) return;
+  box.innerHTML = form.tags.map((t,i)=>
+    `<span class="tag-chip">${esc(t)}${modalReadonly ? '' : `<button type="button" class="x" data-i="${i}" title="删除该标签" aria-label="删除标签">✕</button>`}</span>`
+  ).join('');
+}
+function addTagFromInput(){
+  const inp = $('fTags');
+  const incoming = splitTags(inp.value);
+  form.tags = dedupTags([...form.tags, ...incoming]);
+  inp.value = '';
+  renderTagChips();
+}
+$('tagChips').addEventListener('click', e=>{
+  const x = e.target.closest('.x');
+  if(!x) return;
+  form.tags.splice(Number(x.dataset.i), 1);
+  renderTagChips();
+});
+$('fTags').addEventListener('keydown', e=>{
+  if(['Enter',',','，',';','；'].includes(e.key)){ e.preventDefault(); addTagFromInput(); }
+});
+$('fTags').addEventListener('blur', ()=>{ if($('fTags').value.trim()) addTagFromInput(); });
 $('mask').addEventListener('click', e=>{ if(e.target === $('mask')) closeModal(); });
 
 $('saveBtn').addEventListener('click', async ()=>{
@@ -2379,6 +2460,7 @@ $('saveBtn').addEventListener('click', async ()=>{
     id: editingId || uid(),
     name,
     brand: brandVal,
+    tags: form.tags,
     price: $('fPrice').value === '' ? '' : Number($('fPrice').value),
     purchaseDate: $('fDate').value,
     expiryDate: $('fExpiry').value,
@@ -3053,6 +3135,7 @@ $('importFile').addEventListener('change', async e=>{
     const delTimes = getDelTimes();
     for(const it of data.items){
       if(!it.id) it.id = uid();
+      it.tags = Array.isArray(it.tags) ? dedupTags(it.tags) : [];
       ds.delete(String(it.id));   // 导入即视为恢复，清掉删除墓碑
       delete delTimes[String(it.id)];
       it.updatedAt = Date.now(); // 导入是明确恢复操作，应成为可同步的最新版本。
@@ -3146,14 +3229,14 @@ $('fDate').addEventListener('change', ()=>{
   const d = $('fDate').value;
   $('fExpiry').value = d ? defaultExpiry(d) : '';
 });
-$('resetBrand').addEventListener('click', ()=>{ activeBrand = ''; render(); });
+$('resetBrand').addEventListener('click', ()=>{ activeTag = ''; render(); });
 $('brandToggle').addEventListener('click', ()=>{
   const collapsed = $('brandCloud').hidden;
   $('brandCloud').hidden = !collapsed;
   $('brandToggle').textContent = collapsed ? '⌃' : '⌄';
   $('brandToggle').setAttribute('aria-expanded', String(collapsed));
-  $('brandToggle').setAttribute('aria-label', collapsed ? '折叠品牌标签' : '展开品牌标签');
-  $('brandToggle').title = collapsed ? '折叠品牌标签' : '展开品牌标签';
+  $('brandToggle').setAttribute('aria-label', collapsed ? '折叠标签' : '展开标签');
+  $('brandToggle').title = collapsed ? '折叠标签' : '展开标签';
 });
 
 /* 回到顶端浮动按钮 */
@@ -3168,7 +3251,7 @@ function openSidebar(){ sidebarEl.classList.add('open'); $('sideBackdrop').class
 function closeSidebar(){ sidebarEl.classList.remove('open'); $('sideBackdrop').classList.remove('show'); }
 /* 点左上角 logo：回到首页（清除全部筛选与搜索词，回到顶部） */
 function goHome(){
-  activeCat='全部'; activeBrand=''; activeRating=0; activeSource=''; activeStatus='';
+  activeCat='全部'; activeTag=''; activeRating=0; activeSource=''; activeStatus='';
   keyword='';
   if(searchEl) searchEl.value='';
   syncClearBtn();
