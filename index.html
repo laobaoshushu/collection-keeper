@@ -184,6 +184,8 @@
   .mask,.modal,.modal-close,.img-slot .pick{ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none }
   .sel-box{position:fixed;border:1.5px solid var(--brand);background:rgba(47,107,255,.12);border-radius:6px;z-index:40;pointer-events:none}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  /* 批量管理为点选场景：禁用卡片 hover 上浮，避免选中 / 取消时位移回弹造成抖动，仅保留描边与阴影反馈 */
+  body.batch .card:hover{transform:none}
   .card-cover{height:168px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .card-cover img{width:100%;height:100%;object-fit:cover;object-position:top center}
   .card-cover .ph{color:var(--ink-3);font-size:13px}
