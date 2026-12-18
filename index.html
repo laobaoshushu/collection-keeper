@@ -428,24 +428,6 @@
         <img id="detailHeroImg" alt="" hidden>
         <span class="ph" id="detailHeroPh">暂无物品图片</span>
       </div>
-      <div class="img-row" id="uploadRow" hidden>
-        <div class="img-slot" id="slotProduct">
-          <label>更换商品图</label>
-          <div class="preview" id="previewProduct"><span class="ph">上传商品页图片</span></div>
-          <button type="button" class="pick" id="pickProduct" title="优先读取剪贴板图片；也可在修改页直接粘贴图片">选择图片</button>
-          <input type="file" id="fileProduct" accept="image/*">
-          <div class="paste-hint">支持截图后直接粘贴图片</div>
-          <div class="img-status" id="statusProduct"></div>
-        </div>
-        <div class="img-slot" id="slotOrder">
-          <label>订单截图（只用来识别，不当封面）</label>
-          <div class="preview" id="previewOrder"><span class="ph">粘贴淘宝 / 京东订单页截图</span></div>
-          <button type="button" class="pick" id="pickOrder" title="识别下单信息：标题、价格、日期、店铺、订单号">选择订单截图</button>
-          <input type="file" id="fileOrder" accept="image/*">
-          <div class="paste-hint">点这块区域后 Ctrl+V 粘贴；识别完请核对字段</div>
-          <div class="img-status" id="statusOrder"></div>
-        </div>
-      </div>
 
       <div class="form-grid" style="margin-top:16px">
         <div class="ocr-banner" id="ocrBanner" hidden>
@@ -501,6 +483,25 @@
         <div class="field full">
           <label>我的评语（使用感受、优缺点、是否推荐…）</label>
           <textarea id="fComment" placeholder="仅自己的评价，不同步订单备注…"></textarea>
+        </div>
+      </div>
+
+      <div class="img-row" id="uploadRow" hidden style="margin-top:16px">
+        <div class="img-slot" id="slotProduct">
+          <label>更换商品图</label>
+          <div class="preview" id="previewProduct"><span class="ph">上传商品页图片</span></div>
+          <button type="button" class="pick" id="pickProduct" title="优先读取剪贴板图片；也可在修改页直接粘贴图片">选择图片</button>
+          <input type="file" id="fileProduct" accept="image/*">
+          <div class="paste-hint">支持截图后直接粘贴图片</div>
+          <div class="img-status" id="statusProduct"></div>
+        </div>
+        <div class="img-slot" id="slotOrder">
+          <label>订单截图（只用来识别，不当封面）</label>
+          <div class="preview" id="previewOrder"><span class="ph">粘贴淘宝 / 京东订单页截图</span></div>
+          <button type="button" class="pick" id="pickOrder" title="识别下单信息：标题、价格、日期、店铺、订单号">选择订单截图</button>
+          <input type="file" id="fileOrder" accept="image/*">
+          <div class="paste-hint">点这块区域后 Ctrl+V 粘贴；识别完请核对字段</div>
+          <div class="img-status" id="statusOrder"></div>
         </div>
       </div>
     </div>
