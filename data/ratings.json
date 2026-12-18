@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T16:33:21.562Z",
+  "updatedAt": "2026-12-18T00:57:40.265Z",
   "entries": {
     "seed_new_407": {
       "rating": 4,
@@ -74,10 +74,6 @@
       "rating": 3,
       "myNote": "应急物品"
     },
-    "seed_new_539": {
-      "rating": 3,
-      "myNote": "应急物品"
-    },
     "seed_new_542": {
       "rating": 3,
       "myNote": "应急物品"
@@ -125,6 +121,10 @@
     "seed_new_611": {
       "rating": 1,
       "myNote": "正垃圾"
+    },
+    "seed_new_462": {
+      "rating": 2,
+      "myNote": "文青品"
     },
     "seed_new_461": {
       "rating": 2,
@@ -262,10 +262,6 @@
       "rating": 3,
       "myNote": ""
     },
-    "seed_new_345": {
-      "rating": 4,
-      "myNote": "在不同平台多次复购了"
-    },
     "seed_new_359": {
       "rating": 3,
       "myNote": ""
@@ -277,10 +273,6 @@
     "seed_new_373": {
       "rating": 5,
       "myNote": ""
-    },
-    "seed_new_462": {
-      "rating": 2,
-      "myNote": "文青品"
     },
     "seed_new_490": {
       "rating": 4,
@@ -454,6 +446,10 @@
       "rating": 1,
       "myNote": "太薄，勒裆，稍微潮湿一点就粘在身上，不舒服。"
     },
+    "seed_new_539": {
+      "rating": 3,
+      "myNote": "应急物品"
+    },
     "seed_new_533": {
       "rating": 3,
       "myNote": "应急物品"
@@ -565,6 +561,10 @@
     "seed_new_467": {
       "rating": 3,
       "myNote": "用来盖戳还行"
+    },
+    "seed_new_345": {
+      "rating": 4,
+      "myNote": "在不同平台多次复购了"
     },
     "seed_new_338": {
       "rating": 4,
@@ -1162,90 +1162,6 @@
       "rating": 3,
       "myNote": "壶型不错，出水流畅"
     },
-    "seed_new_002": {
-      "deleted": true
-    },
-    "seed_new_003": {
-      "deleted": true
-    },
-    "seed_new_011": {
-      "deleted": true
-    },
-    "seed_new_012": {
-      "deleted": true
-    },
-    "seed_new_013": {
-      "deleted": true
-    },
-    "seed_new_014": {
-      "deleted": true
-    },
-    "seed_new_015": {
-      "deleted": true
-    },
-    "seed_new_030": {
-      "deleted": true
-    },
-    "seed_379": {
-      "deleted": true
-    },
-    "seed_new_024": {
-      "deleted": true
-    },
-    "seed_389": {
-      "deleted": true
-    },
-    "seed_400": {
-      "deleted": true
-    },
-    "seed_new_163": {
-      "deleted": true
-    },
-    "seed_402": {
-      "deleted": true
-    },
-    "seed_new_191": {
-      "deleted": true
-    },
-    "seed_new_193": {
-      "deleted": true
-    },
-    "seed_new_198": {
-      "deleted": true
-    },
-    "seed_new_199": {
-      "deleted": true
-    },
-    "seed_new_220": {
-      "deleted": true
-    },
-    "seed_new_001": {
-      "deleted": true
-    },
-    "seed_new_004": {
-      "deleted": true
-    },
-    "seed_292": {
-      "deleted": true
-    },
-    "seed_new_005": {
-      "deleted": true
-    },
-    "seed_new_006": {
-      "deleted": true
-    },
-    "seed_new_007": {
-      "deleted": true
-    },
-    "seed_new_008": {
-      "deleted": true
-    },
-    "seed_new_009": {
-      "deleted": true
-    },
-    "seed_new_010": {
-      "deleted": true
-    },
     "it_mxfnvgsycqznn": {
       "deleted": true
     },
@@ -1253,6 +1169,9 @@
       "deleted": true
     },
     "seed_419": {
+      "deleted": true
+    },
+    "seed_jd_008": {
       "deleted": true
     },
     "seed_jd_014": {
@@ -1474,6 +1393,87 @@
     "seed_new_586": {
       "deleted": true
     },
+    "seed_new_002": {
+      "deleted": true
+    },
+    "seed_new_003": {
+      "deleted": true
+    },
+    "seed_new_011": {
+      "deleted": true
+    },
+    "seed_new_012": {
+      "deleted": true
+    },
+    "seed_new_013": {
+      "deleted": true
+    },
+    "seed_new_014": {
+      "deleted": true
+    },
+    "seed_new_015": {
+      "deleted": true
+    },
+    "seed_new_030": {
+      "deleted": true
+    },
+    "seed_379": {
+      "deleted": true
+    },
+    "seed_new_024": {
+      "deleted": true
+    },
+    "seed_389": {
+      "deleted": true
+    },
+    "seed_400": {
+      "deleted": true
+    },
+    "seed_new_163": {
+      "deleted": true
+    },
+    "seed_402": {
+      "deleted": true
+    },
+    "seed_new_191": {
+      "deleted": true
+    },
+    "seed_new_193": {
+      "deleted": true
+    },
+    "seed_new_198": {
+      "deleted": true
+    },
+    "seed_new_199": {
+      "deleted": true
+    },
+    "seed_new_220": {
+      "deleted": true
+    },
+    "seed_new_001": {
+      "deleted": true
+    },
+    "seed_new_004": {
+      "deleted": true
+    },
+    "seed_new_005": {
+      "deleted": true
+    },
+    "seed_new_006": {
+      "deleted": true
+    },
+    "seed_new_007": {
+      "deleted": true
+    },
+    "seed_new_008": {
+      "deleted": true
+    },
+    "seed_new_009": {
+      "deleted": true
+    },
+    "seed_new_010": {
+      "deleted": true
+    },
     "seed_new_025": {
       "deleted": true
     },
@@ -1486,7 +1486,7 @@
     "seed_415": {
       "deleted": true
     },
-    "seed_jd_008": {
+    "seed_292": {
       "deleted": true
     }
   }
