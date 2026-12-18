@@ -2,7 +2,7 @@
 
 **适用项目**：Collection Keeper / 好物  
 **在线地址**：https://laobaoshushu.github.io/collection-keeper/  
-**文档日期**：2026-12-09  
+**文档日期**：2026-12-18  
 **适用版本**：GitHub Pages 当前发布版
 
 ---
