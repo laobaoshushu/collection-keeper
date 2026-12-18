@@ -317,6 +317,7 @@
 | 12:12:00 | 样式 | 减弱批量管理点选抖动：批量模式下禁用卡片 hover 的 `translateY(-3px)` 上浮位移，避免选中 / 取消时上浮回弹造成抖动，仅保留描边与阴影反馈；普通浏览的 hover 上浮保持不变。 | [`67ac83c5d9`](https://github.com/laobaoshushu/collection-keeper/commit/67ac83c5d9) |
 | 12:26:00 | 性能 | 消除批量点选整列表重绘：点选 / 全选 / 清空原先每次触发全量 `render()` 重建网格，手机端反复重绘与图片重解码导致闪跳；抽出 `refreshSelectionUI()` 只局部切换卡片勾选样式与已选计数，不再重建网格 DOM。批量模式卡片过渡收紧为只保留 `box-shadow`，去掉残留 transform 过渡。点选 / 全选 / 清空 / 拉框多选回归通过。 | [`27525a144f`](https://github.com/laobaoshushu/collection-keeper/commit/27525a144f) |
 | 12:38:00 | 性能 | 拖拽拉框选择消除抖动：拉框进行中给 `body` 挂 `boxing` 标记并禁用卡片一切过渡，避免 `mousemove` 反复切换选中态触发阴影 / 位移动画；拖拽结束后由 `refreshSelectionUI()` 局部刷新选中态与计数，不再全量重建网格。完整拉框多选回归通过。 | [`6481830137`](https://github.com/laobaoshushu/collection-keeper/commit/6481830137) |
+| 12:52:00 | 性能 | 彻底取消批量模式动画：① 进入 / 退出批量不再全量 `render()` 重建网格，抽出 `renderStatLine()` 只刷新顶部统计行，配合 `refreshSelectionUI()` 局部同步卡片勾选样式，网格卡片 DOM 保持不变；② 批量模式下卡片及其操作按钮 `transition` 全部禁用，`transform` 置 none，不做位移 / 阴影闪动；拉框、点选、全选、清空回归通过。 | [`0336b2075d`](https://github.com/laobaoshushu/collection-keeper/commit/0336b2075d) |
 
 ## 后续维护约定
 
