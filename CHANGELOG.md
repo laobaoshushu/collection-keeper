@@ -304,6 +304,7 @@
 | 08:59:39 | 修复 | 同步鉴权：自动清洗令牌中混入的空白、换行与中英文引号，避免粘贴脏值被 GitHub 判为 Bad credentials；401 / 403 给出明确提示（令牌无效或过期请重新登录 / 无仓库权限），不再只显示笼统的 HTTP 状态码。 | [`59c41795b1`](https://github.com/laobaoshushu/collection-keeper/commit/59c41795b1) |
 | 09:02:46 | 界面 | 左上角「好物」logo 与副标题整体可点击：点击返回首页，一键清除分类、品牌、星级、来源、状态与搜索词等全部筛选条件并回到页面顶部；移动端同时收起侧栏抽屉。 | [`eae18e3215`](https://github.com/laobaoshushu/collection-keeper/commit/eae18e3215) |
 | 10:02:01 | 界面 | 调整 logo 入口悬停效果：移除灰底背景与变色反馈，鼠标移过仅显示可点击手型指针，配色保持不变。 | [`2400fc6d31`](https://github.com/laobaoshushu/collection-keeper/commit/2400fc6d31) |
+| 10:04:56 | 维护 | 页面头加入禁止缓存标记（no-cache / no-store），避免浏览器加载旧版 HTML，导致样式改动不生效。 | [`578d51f72f`](https://github.com/laobaoshushu/collection-keeper/commit/578d51f72f) |
 
 ## 后续维护约定
 
