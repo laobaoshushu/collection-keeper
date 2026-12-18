@@ -1819,22 +1819,25 @@ document.addEventListener('mousedown', e=>{
   dragging = true;
   dragMoved = false;
   dragStartX = e.clientX; dragStartY = e.clientY;
-  boxEl = document.createElement('div');
-  boxEl.className = 'sel-box';
-  document.body.appendChild(boxEl);
-  placeBox(e.clientX, e.clientY);
+  boxEl = null;   // 拉框元素延迟到第一次移动再创建，单击时不改动 DOM，避免触摸 click 合成丢失
 });
 document.addEventListener('mousemove', e=>{
-  if(!dragging || !boxEl) return;
+  if(!dragging) return;
+  if(!boxEl){
+    boxEl = document.createElement('div');
+    boxEl.className = 'sel-box';
+    document.body.appendChild(boxEl);
+  }
   placeBox(e.clientX, e.clientY);
   selectInBox();
 });
 document.addEventListener('mouseup', ()=>{
   if(!dragging) return;
   dragging = false;
+  // 只有发生拖拽位移（拉框）才框选并重渲染；单纯单击不重渲染，避免销毁即将接收 click 的卡片导致触摸 click 丢失
+  if(dragMoved && boxEl){ selectInBox(); render(); }
   dragMoved = false;
   if(boxEl){ boxEl.remove(); boxEl = null; }
-  render();
 });
 
 /* ===== 批量管理：面板填充 / 进入退出 / 应用 ===== */
