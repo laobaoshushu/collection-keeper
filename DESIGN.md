@@ -69,7 +69,7 @@ collection-keeper/
 
 ### 4.1 主收藏夹页 `index.html`
 
-用户日常使用的界面：侧栏（分类 / 星级 / 品牌云 / 工具）+ 主区（搜索 + 统计行 + 卡片网格）+ 编辑模态框 + 管理员登录模态框。
+用户日常使用的界面：侧栏（分类 / 星级 / 标签云 / 工具）+ 主区（搜索 + 统计行 + 卡片网格）+ 编辑模态框 + 管理员登录模态框。
 
 页面内部分为五个逻辑层（代码中以注释分块）：
 
@@ -122,7 +122,8 @@ collection-keeper/
 | --- | --- | --- | --- |
 | `id` | string | `seed_new_xxx` / `it_...` | 物品唯一标识，IndexedDB keyPath |
 | `name` | string | ≤90 字符 | 商品标题 |
-| `brand` | string | 可空；规范形态：纯中文 / 纯英文 / `中文(英文)` | 品牌，归一后写入 |
+| `brand` | string | 可空；规范形态：纯中文 / 纯英文 / `中文(英文)` | 品牌，归一后写入；自动作为一个标签参与标签筛选 |
+| `tags` | string[] | 可空数组；去重、去空 | 自定义标签；详情里回车或中英文逗号 / 分号 / 顿号分隔添加，可单个删除；批量追加去重不覆盖 |
 | `price` | number \| null | 单位元，两位小数 | 成交价；取不到留空，不猜测 |
 | `purchaseDate` | string \| `""` | `YYYY-MM-DD` | 购买日期 |
 | `expiryDate` | string \| `""` | `YYYY-MM-DD` | 到期日期（默认购买日 + 一年） |
@@ -375,7 +376,8 @@ collection-keeper/
 | 合并 | `mergeInfo / buildComment / fillFromOcr` | 两图信息合并、备注拼装、表单回填 |
 | 分组 | `groupKey / skuOf / normBrand / specsOf / mainName / bigramSet / coverRatio / statsOf / numPrint / sameProduct / byDateDesc / diffName / buildGroups` | 同款识别、指纹、历史聚合 |
 | 品牌 | `brandIndex / brandParts / canonicalBrand / brandMatches / renderBrandSuggest` | 品牌归一与输入建议 |
-| 筛选 | `filteredItems / inferSource / renderCats / renderBrands / renderRatings / renderGrid / cardHtml / filterChips` | 条件过滤与各区域渲染 |
+| 标签 | `splitTags / normTag / dedupTags / itemAllTags / tagChipsHtml / renderTagChips / addTagFromInput` | 标签解析、去重、聚合与详情编辑 |
+| 筛选 | `filteredItems / inferSource / renderCats / renderTags / renderRatings / renderGrid / cardHtml / filterChips` | 条件过滤与各区域渲染 |
 | 物品 | `openModal / closeModal / removeItem / persist / copyItemNamePrefix` | 详情/编辑/删除/本地缓存 |
 | 鉴权 | `getToken / getUser / isAdmin / applyAuthUI / loginWithToken / logout` | PAT 校验与管理员 UI |
 | 墓碑/dirty | `getDelSet / saveDelSet / getDelTimes / saveDelTimes / addDel / getItemDirtySet / markItemDirty / getImageDirtySet / markImageDirty / clearImageDirty` | 删除墓碑与待同步标记 |
