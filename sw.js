@@ -1,7 +1,7 @@
 /* 已购收藏夹 · Service Worker
    作用：把页面外壳（HTML、图标、清单）缓存到本机，让 iPhone 上的独立窗口能秒开、断网也能查看；
    数据与图片按「网络优先 / 缓存兜底」处理，不做任何写入拦截，同步逻辑仍由页面自己走 GitHub API。 */
-const VER = 'v1.1';
+const VER = 'v1.2';
 const CACHE = 'ck-' + VER;
 const SHELL = [
   './index.html',
@@ -75,15 +75,19 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 3) 商品图：缓存优先，命中直接用，未命中下载并留存
+  // 3) 商品图：网络优先，失败回退缓存。新图优先从仓库拉取，避免旧缓存长期占位；离线时才用本机缓存图。
   if (url.pathname.includes('/index_img/')) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE);
-      const hit = await c.match(req);
-      if (hit) return hit;
-      const r = await fetch(req);
-      if (r && r.ok) c.put(req, r.clone());
-      return r;
+      try {
+        const r = await fetch(req);
+        if (r && r.ok) c.put(req, r.clone());
+        return r;
+      } catch (_) {
+        const hit = await c.match(req);
+        if (hit) return hit;
+        throw _;
+      }
     })());
     return;
   }
