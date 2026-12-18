@@ -134,9 +134,9 @@
   .search-clear:hover{background:#e2e7ee;color:var(--ink)}
   .search-clear[hidden]{display:none!important}
   .topbar .spacer{flex:1}
-  .btn-primary{background:var(--brand);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow)}
+  .btn-primary{background:var(--brand);color:#fff;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   .btn-primary:hover{filter:brightness(1.06)}
-  .btn-secondary{background:var(--card);color:var(--brand);border:1px solid var(--brand-soft);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:600}
+  .btn-secondary{background:var(--card);color:var(--brand);border:1px solid var(--brand-soft);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:600;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   .btn-secondary:hover{background:var(--brand-soft)}
   .btn-ghost{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 15px;font-size:13px;color:var(--ink-2)}
   .btn-ghost:hover{background:var(--bg)}
@@ -181,6 +181,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:18px;user-select:none;-webkit-user-select:none}
   .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;user-select:none;-webkit-user-select:none}
   .card img{-webkit-user-drag:none;user-drag:none}
+  .mask,.modal,.modal-close,.img-slot .pick{ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none }
   .sel-box{position:fixed;border:1.5px solid var(--brand);background:rgba(47,107,255,.12);border-radius:6px;z-index:40;pointer-events:none}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
   .card-cover{height:168px;background:#f0f1f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -1804,6 +1805,11 @@ function selectInBox(){
     if(hit){ groupIds(card).forEach(id=> selectedIds.add(id)); card.classList.add('selected'); }
   });
 }
+/* 长按 / 右键不弹系统上下文与粘贴菜单；输入框、文本域、下拉仍保留原生菜单 */
+document.addEventListener('contextmenu', e=>{
+  if(e.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+  e.preventDefault();
+});
 document.addEventListener('mousedown', e=>{
   if(!batchMode || e.button !== 0) return;
   const el = document.elementFromPoint(e.clientX, e.clientY);
@@ -2229,10 +2235,18 @@ document.addEventListener('paste', e=>{
   if(!clipboard) return;
   const item = [...(clipboard.items || [])].find(x=> x.kind === 'file' && x.type.startsWith('image/'));
   const file = item ? item.getAsFile() : [...(clipboard.files || [])].find(f=> f.type.startsWith('image/'));
-  if(!file) return;
-  e.preventDefault();
-  toast('已粘贴图片，正在识别');
-  routeImage(file);
+  if(file){
+    e.preventDefault();
+    toast('已粘贴图片，正在识别');
+    routeImage(file);
+    return;
+  }
+  // 文本链接：在弹窗内直接粘贴，clipboardData 已随事件给出，无需 readText 授权，不弹系统粘贴菜单
+  const text = clipboard.getData('text') || '';
+  if(findProductLink(text)){
+    e.preventDefault();
+    importProductLink(text);
+  }
 });
 
 /* ===== 添加收藏：识别剪贴板中的淘宝 / 天猫 / 京东商品链接 ===== */
@@ -2371,10 +2385,8 @@ async function setProductImageFromUrl(url){
   $('previewProduct').innerHTML = `<img src="${esc(src)}" referrerpolicy="no-referrer">`;
   setHero(src);
 }
-async function importClipboardProduct(){
-  if(!isAdmin() || $('mask').hidden || editingId || !window.isSecureContext || !navigator.clipboard || !navigator.clipboard.readText) return;
-  let text = '';
-  try{ text = await navigator.clipboard.readText(); }catch(e){ return; }
+async function importProductLink(text){
+  if(!isAdmin() || $('mask').hidden || editingId) return;
   const url = findProductLink(text);
   if(!url || $('mask').hidden || editingId) return;
   const token = ++productImportToken;
@@ -3249,7 +3261,7 @@ $('brandToggle').addEventListener('click', ()=>{
 const backTop = $('backTop');
 window.addEventListener('scroll', ()=>{ backTop.hidden = window.scrollY < 240; }, {passive:true});
 backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
-$('addBtn').addEventListener('click', ()=>{ openModal(null); importClipboardProduct(); });
+$('addBtn').addEventListener('click', ()=>{ openModal(null); });
 
 /* ===== 移动端侧栏抽屉 ===== */
 const sidebarEl = $('catList').closest('.sidebar');
