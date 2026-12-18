@@ -308,6 +308,7 @@
 | 10:17:41 | 功能 | 品牌标签升级为通用标签体系：① 详情弹窗新增「标签」编辑区，回车或中英文逗号 / 分号 / 顿号即可添加，已有标签以可删除小标签（✕）移除；② 批量管理新增「追加标签」，勾选后可给所选物品批量追加标签，保留原有标签、不覆盖；③ 侧边栏「品牌标签」改为「标签」，标签云聚合品牌与自定义标签，点击按标签筛选，卡片标签也可点击筛选；④ 标签纳入搜索范围。旧数据无标签时自动兼容为空。 | [`aea25761f2`](https://github.com/laobaoshushu/collection-keeper/commit/aea25761f2) |
 | 10:36:25 | 功能 | 商品图与订单截图合并为一个多选上传入口：`#fileImages` 支持一次选多张，系统离线 OCR 后由 `classifyShot()` 按订单号、实付金额、待收货、物流等特征自动判定订单页 / 商品页，商品图作封面与详情大图，订单截图入缩略条仅用于识别金额、日期、订单号；判类 OCR 带 5 秒超时兜底，失败按「已有封面 → 订单，否则 → 商品」分流。同时修复移动端点击「选择图片」无反应：按钮不再先读剪贴板，直接拉起本地选图；上传区禁用文本选择与长按系统粘贴菜单（`user-select:none` / `contextmenu` 拦截 / `touch-action:manipulation`）。移除旧双区域 DOM、`orderPasteMode`、`chooseProductImage`、`readClipboardImage` 等遗留代码。 | [`233e84b6ba`](https://github.com/laobaoshushu/collection-keeper/commit/233e84b6ba) |
 | 10:37:58 | 文档 | README、使用手册、设计文档同步多选上传与自动判类分流说明，移除旧的「商品图 / 订单截图双区域」「点区域高亮等待粘贴」等过时描述。 | [`9c5682b6b9`](https://github.com/laobaoshushu/collection-keeper/commit/9c5682b6b9) · [`7a0e5814a3`](https://github.com/laobaoshushu/collection-keeper/commit/7a0e5814a3) · [`8962c92716`](https://github.com/laobaoshushu/collection-keeper/commit/8962c92716) |
+| 11:02:16 | 修复 | 排查手机端新物品封面暂显问号：核对云端清单与 `index_img/` 目录，747 个引用图片 0 缺失、文件完好，桌面端加载正常；判断为 GitHub Pages 新图发布延迟、边缘节点 503 与本地缓存所致。① 页面增加全局图片 `error` 捕获，加载失败 1.2 秒后自动重试一次（追加时间戳绕缓存），同图只重试一次；② Service Worker 商品图由缓存优先改为网络优先、失败回退缓存，避免旧缓存长期占位，缓存版本升至 v1.2。 | [`7048611c51`](https://github.com/laobaoshushu/collection-keeper/commit/7048611c51) · [`deae3fd5dd`](https://github.com/laobaoshushu/collection-keeper/commit/deae3fd5dd) |
 
 ## 后续维护约定
 
