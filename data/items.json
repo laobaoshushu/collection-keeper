@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T07:48:30.621Z",
+  "updatedAt": "2026-12-18T08:01:55.637Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -8104,7 +8104,10 @@
       "imgProduct": "index_img/seed_new_617_p.jpg",
       "imgCover": "index_img/seed_new_617_c.jpg",
       "createdAt": "2022-10-18",
-      "updatedAt": 1796811496822
+      "updatedAt": 1797580897688,
+      "tags": [
+        "智能手机"
+      ]
     },
     "seed_new_618": {
       "id": "seed_new_618",
