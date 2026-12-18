@@ -3626,7 +3626,7 @@ document.addEventListener('error', (e)=>{
    仅缓存页面外壳与已看过的图片；数据同步仍由页面自身走 GitHub API，不受影响。 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=1.2').catch(() => {});
   });
 }
 </script>
