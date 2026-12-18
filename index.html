@@ -2024,10 +2024,19 @@ function fillBatchPanel(){
 function renderBpStars(){
   $('bpStars').innerHTML = [1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" class="${v<=bpRating?'on':''}" title="${v} 星">★</button>`).join('');
 }
+function clearBatchForm(){
+  ['bpBrandOn','bpTagOn','bpCatOn','bpRateOn','bpStatusOn'].forEach(id=> $(id).checked = false);
+  $('bpBrand').value = '';
+  $('bpTag').value = '';
+  const cat = $('bpCat'); if(cat.options.length) cat.value = cat.options[0].value;
+  const st = $('bpStatus'); if(st.options.length) st.value = st.options[0].value;
+  bpRating = 0;
+  renderBpStars();
+}
 function setBatchMode(on){
   if(on && !isAdmin()){ toast('游客只读，请登录管理员后操作'); return; }
   batchMode = on;
-  if(!on) selectedIds.clear();
+  if(!on){ selectedIds.clear(); clearBatchForm(); }
   document.body.classList.toggle('batch', on);
   $('batchBtn').textContent = on ? '✓ 完成' : '☑ 批量管理';
   if(on) fillBatchPanel();
@@ -2838,7 +2847,7 @@ async function loginWithToken(token){
 function logout(){
   localStorage.removeItem('ck_token');
   localStorage.removeItem('ck_user');
-  batchMode = false; selectedIds.clear(); document.body.classList.remove('batch');
+  batchMode = false; selectedIds.clear(); clearBatchForm(); document.body.classList.remove('batch');
   applyAuthUI(); render(); toast('已退出登录，当前为只读浏览');
 }
 
