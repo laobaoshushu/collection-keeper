@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-19T23:08:43",
+ "updatedAt": "2026-12-20T09:25:12",
  "cats": [
   "数码电子",
   "服饰鞋包",
@@ -9112,6 +9112,23 @@
    "imgCover": "index_img/seed_new_664_c.jpg",
    "createdAt": "2026-12-19",
    "updatedAt": 1797692923615
+  },
+  "seed_new_665": {
+   "id": "seed_new_665",
+   "name": "Mac Mini M6（12+12）M4 16G+256G 国行原封零售版 全国联保",
+   "brand": "苹果(Apple)",
+   "price": 4380,
+   "purchaseDate": "",
+   "category": "数码电子",
+   "rating": 0,
+   "status": null,
+   "source": "其他",
+   "comment": "[PDD] 拼多多·信逸数码科技；券后 ¥4380（已优惠 8 元，本单再减 30、8 元关注券）；M4 芯片，16G+256G，国行原封零售版，全国联保，顺丰包邮。",
+   "myNote": "",
+   "imgProduct": "index_img/seed_new_665_p.jpg",
+   "imgCover": "index_img/seed_new_665_c.jpg",
+   "createdAt": "2026-12-20",
+   "updatedAt": 1797729912650
   }
  }
 }
