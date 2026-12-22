@@ -5,6 +5,7 @@
 const REPO = 'laobaoshushu/collection-keeper';
 const ORDERS_PATH = 'data/orders.json';
 const RAW_URL = `https://raw.githubusercontent.com/${REPO}/main/${ORDERS_PATH}`;
+const JSDL_URL = `https://cdn.jsdelivr.net/gh/${REPO}@main/${ORDERS_PATH}`;
 const API_URL = `https://api.github.com/repos/${REPO}/contents/${ORDERS_PATH}`;
 const LS_KEY = 'ck_orders_v1';
 const LS_DEL = 'ck_orders_deleted';
@@ -38,21 +39,30 @@ function toast(msg){
  * 云端读写
  * ============================================================ */
 async function loadRemote(){
-  // 优先走 GitHub API：无 CDN 缓存，改完立刻能读到（未登录 60 次/小时，登录后 5000 次）
-  try{
-    const h = {Accept:'application/vnd.github.raw'};
-    if(getToken()) h.Authorization = 'Bearer ' + getToken();
-    const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${ORDERS_PATH}`, {headers:h, cache:'no-store'});
-    if(r.ok){
-      const j = JSON.parse(await r.text());
-      return Array.isArray(j) ? j : (j.orders || []);
-    }
-  }catch(e){}
-  // 兜底：raw CDN（可能有 1–5 分钟缓存）
-  const r2 = await fetch(RAW_URL + '?t=' + Date.now(), {cache:'no-store'});
-  if(!r2.ok) throw new Error('HTTP ' + r2.status);
-  const j2 = await r2.json();
-  return Array.isArray(j2) ? j2 : (j2.orders || []);
+  // 已登录：走 GitHub API，无 CDN 缓存，限额 5000 次/小时
+  const tk = getToken();
+  if(tk){
+    try{
+      const r = await fetch(API_URL, {headers:{Accept:'application/vnd.github.raw', Authorization:'Bearer ' + tk}, cache:'no-store'});
+      if(r.ok){
+        const j = JSON.parse(await r.text());
+        return Array.isArray(j) ? j : (j.orders || []);
+      }
+    }catch(e){}
+  }
+  // 未登录：依次走 jsDelivr 镜像、raw CDN（都可能有缓存，jsDelivr 一般刷新更快；带时间戳绕过浏览器缓存）
+  const urls = [JSDL_URL + '?t=' + Date.now(), RAW_URL + '?t=' + Date.now()];
+  let lastErr = null;
+  for(const u of urls){
+    try{
+      const r = await fetch(u, {cache:'no-store'});
+      if(r.ok){
+        const j = await r.json();
+        return Array.isArray(j) ? j : (j.orders || []);
+      }
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error('读取云端数据失败');
 }
 
 function loadCache(){
