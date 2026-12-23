@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T10:20:49.476Z",
+  "updatedAt": "2026-12-23T05:22:38.636Z",
   "cats": [
     "数码电子",
     "服饰鞋包",
@@ -859,7 +859,10 @@
       "imgProduct": "index_img/seed_294_p.jpg",
       "imgCover": "index_img/seed_294_c.jpg",
       "createdAt": "2026-11-21",
-      "updatedAt": 1796792835554
+      "updatedAt": 1798003326587,
+      "tags": [
+        "潮州办公室"
+      ]
     },
     "seed_290": {
       "id": "seed_290",
@@ -9147,10 +9150,13 @@
       "id": "seed_new_648",
       "name": "新款彩屏温湿度计小型高精准室内家用婴儿房温度计数显干湿度计",
       "brand": "",
+      "tags": [
+        "潮州办公室"
+      ],
       "price": 10.5,
       "purchaseDate": "2026-12-08",
       "expiryDate": "2027-12-08",
-      "status": "全新",
+      "status": "使用",
       "category": "家居生活",
       "source": "淘宝",
       "rating": 0,
@@ -9159,7 +9165,9 @@
       "imgProduct": "index_img/seed_new_648_6971be53760b.jpg",
       "imgCover": "index_img/seed_new_648_6971be53760b.jpg",
       "createdAt": "2026-12-08",
-      "updatedAt": 1796864389268
+      "hidden": false,
+      "trashed": false,
+      "updatedAt": 1798003282103
     },
     "seed_new_649": {
       "id": "seed_new_649",
